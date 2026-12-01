@@ -503,13 +503,13 @@ body {
   }
 }
 
-/* Tooltips on the header buttons (reset, walkthrough, theme): the button's aria-label, so the
-   text and the accessible name are the same. Centred under the button; the last one lines up with
-   its button's right edge instead, so it never pokes out of the page. Shows on hover (after a short
-   pause) and on keyboard focus.
+/* Tooltip (.tip) on icon buttons: the header buttons (reset, walkthrough, theme) and the code
+   cards' Copy. It shows the button's aria-label, so the text and the accessible name are the same.
+   Centred under the button; the header's last one lines up with its button's right edge instead,
+   so it never pokes out of the page. Shows on hover (after a short pause) and on keyboard focus.
    The bubble is a pill balanced like the Optical Pills playground: the round ends take
    pill × (1 − π/4) from the space beside the text, so that much goes back on each side. */
-.app__action--tip {
+.tip {
   --_tip-opacity: 0;
   --_tip-shift: calc(var(--spacing-1) * -1);
   --_tip-delay: 0s;
@@ -523,7 +523,8 @@ body {
     --_tip-delay: 0.3s;
   }
 
-  &:last-child {
+  /* the header's last button sits at the page edge: line its tooltip up with the right side */
+  .app__actions > &:last-child {
     --_tip-start: auto;
     --_tip-end: 0;
     --_tip-x: 0;

@@ -138,8 +138,8 @@
   --_button-bg: transparent;
   --_button-color: var(--accent);
 
-  padding: var(--spacing-0-5) var(--spacing-2);
-  border: 1px solid var(--accent);
+  padding: var(--spacing-0-5) var(--_button-px, var(--spacing-2));
+  border: 1px solid var(--_button-line, var(--accent));
   border-radius: 6px;
   background: var(--_button-bg);
   color: var(--_button-color);
@@ -148,9 +148,41 @@
   cursor: pointer;
 
   &:hover {
-    --_button-bg: var(--accent);
-    --_button-color: var(--on-accent);
+    --_button-bg: var(--_button-hover-bg, var(--accent));
+    --_button-color: var(--_button-hover-color, var(--on-accent));
   }
+}
+
+/* Copy button: the usual two-sheets icon, a tick once copied, a cross if it failed
+   (the page script sets data-copied and the aria-label). One line tall, so it's the
+   same height as a text button. No border (it stays, transparent, to keep the size);
+   hover is a soft tint. */
+.card__button--icon {
+  --_button-px: var(--spacing-0-5);
+  --_button-line: transparent;
+  --_button-hover-bg: --transparent(var(--accent), 15%);
+  --_button-hover-color: var(--accent);
+
+  display: inline-grid;
+
+  &[data-copied="true"] {
+    --_copy-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  }
+
+  &[data-copied="false"] {
+    --_copy-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+  }
+}
+
+.card__icon {
+  inline-size: 1lh;
+  block-size: 1lh;
+  background: currentColor;
+  mask: var(
+    --_copy-icon,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='14' height='14' rx='2'/%3E%3Cpath d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/%3E%3C/svg%3E")
+  )
+    center / 80% no-repeat;
 }
 
 .card__code {
@@ -162,6 +194,82 @@
   @supports at-rule(@function) {
     --_font: --type(var(--text-xs), 400, 1.6, var(--font-mono));
   }
+}
+
+/* ---------- Code switch (HTML / React pills in a code card's head) ----------
+   Two radios styled as pills. CSS shows the checked view; shared/code-switch.js only points
+   the card's Copy button at it. */
+
+.card:has(.code-switch__input--html:checked) {
+  --_code-html: block;
+}
+
+.card:has(.code-switch__input--react:checked) {
+  --_code-react: block;
+}
+
+.code-switch {
+  display: inline-flex;
+  gap: var(--spacing-0-5);
+  padding: var(--spacing-0-5);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.code-switch__option {
+  --_option-bg: transparent;
+  --_option-color: var(--text-muted);
+  --_option-outline: transparent;
+
+  position: relative;
+  padding: var(--spacing-0-5) var(--spacing-2-5);
+  border-radius: 999px;
+  outline: 2px solid var(--_option-outline);
+  outline-offset: 2px;
+  background: var(--_option-bg);
+  color: var(--_option-color);
+  font: var(--_font, var(--type-label));
+  cursor: pointer;
+
+  @supports at-rule(@function) {
+    --_font: --type(var(--text-xs), 600, 1.5);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      color 0.15s,
+      background-color 0.15s;
+  }
+
+  &:hover {
+    --_option-color: var(--text);
+  }
+
+  &:has(:checked) {
+    --_option-bg: var(--accent);
+    --_option-color: var(--on-accent);
+  }
+
+  &:has(:focus-visible) {
+    --_option-outline: var(--accent);
+  }
+}
+
+/* The radio covers its pill: invisible, but still clickable and focusable */
+.code-switch__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.code-switch__panel--html {
+  display: var(--_code-html, none);
+}
+
+.code-switch__panel--react {
+  display: var(--_code-react, none);
 }
 
 /* ---------- Switch (checkbox + label) ---------- */

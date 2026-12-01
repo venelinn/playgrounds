@@ -270,12 +270,15 @@ sample.addEventListener("input", () => {
 copyButton.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(cssCode.textContent);
-    copyButton.textContent = "Copied";
+    copyButton.dataset.copied = "true";
+    copyButton.setAttribute("aria-label", "Copied");
   } catch {
-    copyButton.textContent = "Copy failed";
+    copyButton.dataset.copied = "false";
+    copyButton.setAttribute("aria-label", "Copy failed");
   }
   setTimeout(() => {
-    copyButton.textContent = "Copy";
+    delete copyButton.dataset.copied;
+    copyButton.setAttribute("aria-label", "Copy");
   }, 1400);
 });
 

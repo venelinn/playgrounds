@@ -138,18 +138,13 @@ function updateCode() {
 
   reactCode.textContent = `{/* cellNormal: a container can't be a subgrid */}
 <Row ${props.join(" ")}>
-  <Cell cellNormal className="offer-cell">
-    <article className="offer">…</article>
+  <Cell cellNormal>
+    <article className="card">…</article>
   </Cell>
   …
 </Row>
 
-/* CSS */
-.offer-cell {
-  display: grid;
-  grid-row: span 4;
-  grid-template-rows: subgrid;
-}`;
+{/* + the subgrid CSS from the CSS card */}`;
 }
 
 /* ---------- Controls ---------- */
@@ -206,12 +201,15 @@ for (const button of document.querySelectorAll("[data-copy]")) {
   button.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText($(button.dataset.copy).textContent);
-      button.textContent = "Copied";
+      button.dataset.copied = "true";
+      button.setAttribute("aria-label", "Copied");
     } catch {
-      button.textContent = "Copy failed";
+      button.dataset.copied = "false";
+      button.setAttribute("aria-label", "Copy failed");
     }
     setTimeout(() => {
-      button.textContent = "Copy";
+      delete button.dataset.copied;
+      button.setAttribute("aria-label", "Copy");
     }, 1400);
   });
 }

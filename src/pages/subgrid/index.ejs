@@ -23,6 +23,7 @@
     "/shared/tour.js",
     "/shared/info.js",
     "/shared/frame.js",
+    "/shared/code-switch.js",
     "/pages/subgrid/script.js",
   ],
 }) %>
@@ -117,17 +118,38 @@
         <div class="card">
           <div class="card__head">
             <span class="card__title">CSS</span>
-            <button class="card__button" type="button" data-copy="cards-code">Copy</button>
+            <button class="card__button card__button--icon tip" type="button" data-copy="cards-code" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
           </div>
           <pre class="card__code"><code id="cards-code"></code></pre>
         </div>
 
         <div class="card">
           <div class="card__head">
-            React
-            <button class="card__button" type="button" data-copy="react-code">Copy</button>
+            <div class="code-switch" role="radiogroup" aria-label="Markup">
+              <label class="code-switch__option">
+                <input class="code-switch__input code-switch__input--html" type="radio" name="code-view" value="html-code" checked>
+                HTML
+              </label>
+              <label class="code-switch__option">
+                <input class="code-switch__input code-switch__input--react" type="radio" name="code-view" value="react-code">
+                React
+              </label>
+            </div>
+            <button class="card__button card__button--icon tip" type="button" data-copy="html-code" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
           </div>
-          <pre class="card__code"><code id="react-code"></code></pre>
+          <pre class="card__code code-switch__panel code-switch__panel--html"><code id="html-code">&lt;!-- 4 rows: image, title, text, price --&gt;
+&lt;div class="grid"&gt;
+  &lt;div&gt;
+    &lt;article class="card"&gt;
+      &lt;img class="card__image" src="…" alt="…"&gt;
+      &lt;h3 class="card__title"&gt;…&lt;/h3&gt;
+      &lt;p class="card__text"&gt;…&lt;/p&gt;
+      &lt;p class="card__price"&gt;…&lt;/p&gt;
+    &lt;/article&gt;
+  &lt;/div&gt;
+  …
+&lt;/div&gt;</code></pre>
+          <pre class="card__code code-switch__panel code-switch__panel--react"><code id="react-code"></code></pre>
         </div>
       </div>
 
@@ -170,7 +192,7 @@
         <div class="card">
           <div class="card__head">
             CSS
-            <button class="card__button" type="button" data-copy="form-code">Copy</button>
+            <button class="card__button card__button--icon tip" type="button" data-copy="form-code" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
           </div>
           <pre class="card__code"><code id="form-code">.form {
   display: grid;

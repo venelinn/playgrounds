@@ -184,12 +184,15 @@ ${lines.join("\n")}
     button.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(code.textContent);
-        button.textContent = "Copied";
+        button.dataset.copied = "true";
+        button.setAttribute("aria-label", "Copied");
       } catch {
-        button.textContent = "Copy failed";
+        button.dataset.copied = "false";
+        button.setAttribute("aria-label", "Copy failed");
       }
       setTimeout(() => {
-        button.textContent = "Copy";
+        delete button.dataset.copied;
+        button.setAttribute("aria-label", "Copy");
       }, 1400);
     });
   }
