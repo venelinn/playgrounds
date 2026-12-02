@@ -24,7 +24,7 @@ Based on the CSSnippets video "New CSS Functions Explained: sibling-index() & si
 - **Info icons:** a small "i" next to each control and section; hover for a short explanation, click or tap to pin it (`../../shared/info.js`, same wording as the walkthrough).
 - **Walkthrough:** a 12-step guided tour on the first visit; replay it with the **?** button (`../../shared/tour.js`, driver.js). If driver.js can't load, the button is hidden.
 - Light and dark themes, plus a back button to the index.
-- **In the wild:** a menu that opens in order and closes in reverse, a hand of cards that fans around the middle one, an avatar stack with the first on top. Each runs on the CSS shown under it (`partials/wild.ejs`, `shared/wild.css` + `wild.js`); the card and avatar sliders add and remove real elements, since `sibling-count()` counts every sibling.
+- **In the wild:** a menu that opens in order and closes in reverse, a hand of cards that fans around the middle one, an avatar stack with the first on top, and a bar chart that scales itself (`sibling-index() / sibling-count() × 100%`, from the video at 16:55). Each runs on the CSS shown under it (`partials/wild.ejs`, `shared/wild.css` + `wild.js`); the card and avatar sliders add and remove real elements, since `sibling-count()` counts every sibling.
 
 ## Browser support
 
