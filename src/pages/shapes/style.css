@@ -1,0 +1,225 @@
+/* Shapes playground. Tokens, panel, controls, groups, stage and frame come from ../shared/; "In the wild" from
+   shared/wild.css (each example brings its own CSS, written in index.ejs).
+
+   The script sets on .corners: --radius (px), --shape (a corner-shape value) and --k (the superellipse number);
+   on .paths: --tip and --wave (px). Everything else is CSS. */
+
+.shapes-playground {
+  --app-width: 1200px;
+}
+
+/* Both groups full width: seven corner picks in a row, the two path sliders side by side */
+.group--corners,
+.group--paths {
+  --controls-min: 220px;
+
+  grid-column: 1 / -1;
+}
+
+/* ---------- Corner keyword picker (radio cards, seven in a wrapping grid) ---------- */
+
+.picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr));
+  gap: var(--spacing-2);
+}
+
+.pick {
+  --_pick-border: var(--line);
+  --_pick-name: var(--text);
+
+  position: relative;
+  display: grid;
+  gap: var(--spacing-0-5);
+  padding: var(--spacing-2) var(--spacing-2-5);
+  border: 1px solid var(--_pick-border);
+  border-radius: 10px;
+  background: var(--card);
+  cursor: pointer;
+
+  &:has(:checked) {
+    --_pick-border: var(--accent);
+    --_pick-name: var(--accent);
+  }
+
+  &:has(:focus-visible) {
+    --_pick-border: var(--accent);
+  }
+}
+
+/* The radio covers its card: invisible, but clickable and focusable */
+.pick__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pick__name {
+  color: var(--_pick-name);
+  font: var(--_font, var(--type-mono));
+
+  @supports at-rule(@function) {
+    --_font: --type(var(--text-sm), 700, normal, var(--font-mono));
+  }
+}
+
+.pick__text {
+  color: var(--text-muted);
+  font: var(--type-code);
+}
+
+/* ---------- Corners stage ---------- */
+
+/* Shown only where corner-shape isn't supported (Firefox for now) */
+.corners__note {
+  --_note-display: block;
+
+  display: var(--_note-display);
+  margin: 0;
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: 10px;
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  font: var(--type-note);
+
+  @supports (corner-shape: round) {
+    --_note-display: none;
+  }
+}
+
+.corners {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  align-items: center;
+  gap: var(--spacing-5);
+}
+
+/* Every shape here: the radius from the slider, a tinted fill and a border that follows the corner */
+.corners__main,
+.corners__item {
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--accent2);
+  border-radius: var(--radius);
+  background: --transparent(var(--accent2), 22%);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      border-radius 0.25s,
+      corner-shape 0.25s;
+  }
+}
+
+.corners__main {
+  min-block-size: 220px;
+  corner-shape: var(--shape);
+}
+
+.corners__label {
+  font: var(--_font, var(--type-title));
+
+  @supports at-rule(@function) {
+    --_font: --type(var(--text-lg), 700, normal, var(--font-mono));
+  }
+}
+
+.corners__all {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: var(--spacing-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.corners__item {
+  aspect-ratio: 1;
+  color: var(--text-muted);
+  font: var(--type-code);
+  corner-shape: var(--_item-shape);
+}
+
+.corners__item--round {
+  --_item-shape: round;
+}
+
+.corners__item--squircle {
+  --_item-shape: squircle;
+}
+
+.corners__item--bevel {
+  --_item-shape: bevel;
+}
+
+.corners__item--scoop {
+  --_item-shape: scoop;
+}
+
+.corners__item--notch {
+  --_item-shape: notch;
+}
+
+.corners__item--square {
+  --_item-shape: square;
+}
+
+.corners__item--superellipse {
+  --_item-shape: superellipse(var(--k));
+}
+
+/* ---------- Paths with shape() ---------- */
+
+.frame--paths {
+  --frame-min-height: 0;
+}
+
+.paths {
+  display: grid;
+  gap: var(--spacing-4);
+}
+
+.paths__arrow,
+.paths__wave {
+  display: grid;
+  align-content: center;
+  color: var(--text);
+  font: var(--type-title);
+}
+
+/* The tip is var(--tip) wide whatever the width: % for the box, px for the tip */
+.paths__arrow {
+  min-block-size: 88px;
+  padding-inline: var(--spacing-5) calc(var(--tip) + var(--spacing-3));
+  background: --transparent(var(--accent), 35%);
+  clip-path: shape(
+    from 0 0,
+    hline to calc(100% - var(--tip)),
+    line to 100% 50%,
+    line to calc(100% - var(--tip)) 100%,
+    hline to 0,
+    close
+  );
+}
+
+/* The sides stop var(--wave) above the bottom; the curve's control point is as far below it, so the wave's
+   lowest point is exactly the bottom edge */
+.paths__wave {
+  min-block-size: 140px;
+  padding: var(--spacing-5) var(--spacing-5) calc(var(--wave) + var(--spacing-5));
+  background: --transparent(var(--accent2), 40%);
+  clip-path: shape(
+    from 0 0,
+    hline to 100%,
+    vline to calc(100% - var(--wave)),
+    curve to 0 calc(100% - var(--wave)) with 50% calc(100% + var(--wave)),
+    close
+  );
+}
+
+/* ---------- In the wild ---------- */
+
+.frame--hero {
+  --frame-min-height: 0;
+}

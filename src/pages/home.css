@@ -21,10 +21,187 @@
 /* Subgrid: every tile spans 4 shared rows (preview, name, text, footer), so tiles in a row
    line up their names, text and tags. The <li> sits between grid and tile, so it needs it too. */
 .home__item {
-  display: grid;
+  display: var(--_item-display, grid);
   grid-row: span 4;
   grid-template-rows: subgrid;
   row-gap: 0;
+}
+
+/* The panel stays at the top, so filtering (fewer tiles, shorter page) doesn't move it up and down */
+body:has(.home) {
+  --page-align: start;
+}
+
+/* ---------- Quick filters ----------
+   Radio chips above the tiles. CSS only: the checked chip hides the tiles whose data-cat doesn't
+   list it (a tile can be in several). Filtered tiles come in together, not one after another. */
+
+/* Filters on the left, sort on the right; on narrow screens the sort drops under the filters */
+.home__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3) var(--spacing-6);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--spacing-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filter {
+  --_filter-bg: transparent;
+  --_filter-color: var(--text-muted);
+  --_filter-line: var(--line);
+  --_filter-outline: transparent;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1-5);
+  padding: var(--spacing-1-5) var(--spacing-3-5);
+  border-radius: 999px;
+  outline: 2px solid var(--_filter-outline);
+  outline-offset: 2px;
+  background: var(--_filter-bg);
+  box-shadow: inset 0 0 0 1px var(--_filter-line);
+  color: var(--_filter-color);
+  font: var(--type-label);
+  cursor: pointer;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      color 0.15s,
+      background-color 0.15s,
+      box-shadow 0.15s;
+  }
+
+  &:hover {
+    --_filter-color: var(--text);
+    --_filter-line: var(--text-muted);
+  }
+
+  &:has(:checked) {
+    --_filter-bg: var(--accent);
+    --_filter-color: var(--on-accent);
+    --_filter-line: var(--accent);
+  }
+
+  &:has(:focus-visible) {
+    --_filter-outline: var(--accent);
+  }
+}
+
+/* The radio covers its chip: invisible, but clickable and focusable (arrow keys move between chips) */
+.filter__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.filter__count {
+  opacity: 0.7;
+  font: var(--type-code);
+}
+
+.home:has(.filter__input[value="layout"]:checked) .home__item:not([data-cat~="layout"]),
+.home:has(.filter__input[value="text"]:checked) .home__item:not([data-cat~="text"]),
+.home:has(.filter__input[value="colour"]:checked) .home__item:not([data-cat~="colour"]),
+.home:has(.filter__input[value="components"]:checked) .home__item:not([data-cat~="components"]),
+.home:has(.filter__input[value="values"]:checked) .home__item:not([data-cat~="values"]) {
+  --_item-display: none;
+}
+
+.home:has(.filter__input:not([value="all"]):checked) .home__item {
+  --_reveal-stagger: 0ms;
+}
+
+/* ---------- Sort ----------
+   Three icon radios side by side (featured, newest, A–Z), with the shared tooltip. home.js re-orders the tiles. */
+
+.sort {
+  display: flex;
+  gap: var(--spacing-0-5);
+  min-width: 0;
+  margin: 0 0 0 auto; /* stays on the right, also when it wraps under the filters */
+  padding: var(--spacing-0-5);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.sort__option {
+  --_sort-bg: transparent;
+  --_sort-color: var(--text-muted);
+  --_sort-outline: transparent;
+
+  display: grid;
+  place-items: center;
+  inline-size: var(--spacing-8);
+  block-size: var(--spacing-8);
+  border-radius: 50%;
+  outline: 2px solid var(--_sort-outline);
+  outline-offset: 2px;
+  background: var(--_sort-bg);
+  color: var(--_sort-color);
+  cursor: pointer;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      color 0.15s,
+      background-color 0.15s;
+  }
+
+  &:hover {
+    --_sort-color: var(--text);
+  }
+
+  &:has(:checked) {
+    --_sort-bg: var(--accent);
+    --_sort-color: var(--on-accent);
+  }
+
+  &:has(:focus-visible) {
+    --_sort-outline: var(--accent);
+  }
+}
+
+/* The radio covers its icon: invisible, but clickable and focusable (arrow keys move between them) */
+.sort__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Icons drawn with a mask, so they take the option's colour */
+.sort__icon {
+  inline-size: var(--spacing-4);
+  block-size: var(--spacing-4);
+  background: currentColor;
+  mask: var(--_sort-icon) center / contain no-repeat;
+}
+
+.sort__icon--featured {
+  --_sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z'/%3E%3C/svg%3E");
+}
+
+.sort__icon--newest {
+  --_sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+}
+
+.sort__icon--az {
+  --_sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11 6.5 3 10 11M4.3 8h4.4M3 14h7l-7 7h7M17 4v16M13.5 16.5 17 20l3.5-3.5'/%3E%3C/svg%3E");
 }
 
 /* ---------- Brands section ---------- */
@@ -187,7 +364,26 @@
   .home__heading,
   .home__text {
     animation: tile-reveal 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc((sibling-index() - 1) * 80ms + var(--_reveal-after, 0ms));
+    animation-delay: calc((sibling-index() - 1) * var(--_reveal-stagger, 80ms) + var(--_reveal-after, 0ms));
+  }
+}
+
+/* "New" on the playgrounds added lately (isNew in index.ejs): amber, so it doesn't read as a selected filter */
+.tile__badge {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--spacing-3);
+  inset-inline-end: var(--spacing-3);
+  padding: var(--spacing-0-5) var(--spacing-2-5);
+  border-radius: 999px;
+  background: var(--pref);
+  box-shadow: 0 4px 12px -4px var(--shadow);
+  color: var(--_badge-text, var(--on-accent));
+  font: var(--type-label);
+
+  /* black or white, whichever reads better on the amber (Colour playground) */
+  @supports (color: contrast-color(red)) {
+    --_badge-text: contrast-color(var(--pref));
   }
 }
 
@@ -594,4 +790,152 @@
   border: 2px solid currentColor;
   font-size: 0.75em;
   font-weight: 800;
+}
+
+/* Progress tile: a bar at 0.6, its fill turning from the accent towards green like the playground's tiles */
+.progress-mini {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--spacing-3);
+  inline-size: min(100%, 220px);
+}
+
+.progress-mini__fill {
+  block-size: var(--spacing-2-5);
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, var(--accent), var(--min)) 0 / 60% 100% no-repeat,
+    --transparent(var(--text), 12%);
+}
+
+.progress-mini__value {
+  color: var(--accent);
+  font: var(--_font, var(--type-mono));
+
+  @supports at-rule(@function) {
+    --_font: --type(var(--text-lg), 600, 1, var(--font-mono));
+  }
+}
+
+/* Shapes tile: three corner-shape keywords side by side (round corners where unsupported) */
+.shapes-mini {
+  display: flex;
+  gap: var(--spacing-3);
+}
+
+.shapes-mini__item {
+  inline-size: 44px;
+  block-size: 44px;
+  border: 2px solid var(--accent2);
+  border-radius: 14px;
+  background: --transparent(var(--accent2), 25%);
+  corner-shape: var(--_mini-shape);
+}
+
+.shapes-mini__item--squircle {
+  --_mini-shape: squircle;
+}
+
+.shapes-mini__item--bevel {
+  --_mini-shape: bevel;
+}
+
+.shapes-mini__item--scoop {
+  --_mini-shape: scoop;
+}
+
+/* Gap Lines tile: a 3×2 grid with lines in the gaps (drawn with gradients, so every browser shows them) */
+.gaps-mini {
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  gap: var(--spacing-3);
+  padding: var(--spacing-1);
+  background:
+    linear-gradient(var(--accent2), var(--accent2)) 50% 50% / 100% 2px no-repeat,
+    linear-gradient(
+      90deg,
+      transparent calc(33.33% - 1px),
+      var(--accent2) 0 calc(33.33% + 1px),
+      transparent 0 calc(66.66% - 1px),
+      var(--accent2) 0 calc(66.66% + 1px),
+      transparent 0
+    );
+}
+
+.gaps-mini__cell {
+  block-size: 30px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text) 9%, var(--card));
+}
+
+/* Colour tile: one colour, its contrast-color() text and an alpha() tint */
+.colour-mini {
+  --_c: var(--accent2);
+
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.colour-mini__solid {
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 40px;
+  border-radius: 10px;
+  background: var(--_c);
+  color: contrast-color(var(--_c));
+  font: var(--type-title-lg);
+}
+
+.colour-mini__tint {
+  padding: var(--spacing-0-5) var(--spacing-2-5);
+  border: 1px solid alpha(from var(--_c) / 40%);
+  border-radius: 999px;
+  background: alpha(from var(--_c) / 12%);
+  color: var(--_c);
+  font: var(--type-label);
+}
+
+/* Underlines tile: a word with a thick underline, trimmed at both ends */
+.underline-mini {
+  text-decoration: underline 0.12em var(--accent);
+  text-underline-offset: 0.15em;
+  text-decoration-inset: 0.3em;
+  font: var(--_font, var(--type-title-lg));
+
+  @supports at-rule(@function) {
+    --_font: --type(var(--text-2xl), 700, 1.4);
+  }
+}
+
+/* Accordion tile: two rows, the first open with a short body under it */
+.accordion-mini {
+  display: grid;
+  inline-size: min(100%, 220px);
+  font: var(--type-label);
+}
+
+.accordion-mini__row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-2) 0;
+  border-block-end: 1px solid var(--line);
+  color: var(--_row-color, var(--text));
+}
+
+.accordion-mini__row--open {
+  --_row-color: var(--accent);
+}
+
+.accordion-mini__icon {
+  color: var(--accent);
+}
+
+.accordion-mini__body {
+  block-size: var(--spacing-5);
+  margin-block: var(--spacing-1-5);
+  border-radius: 4px;
+  background: --transparent(var(--text), 10%);
 }

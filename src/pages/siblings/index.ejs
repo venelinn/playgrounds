@@ -1,8 +1,164 @@
+<%
+  // "In the wild" examples (partials/wild.ejs). Each CSS string runs the demo and is the code people copy.
+  const fanCards = [["A", "♠"], ["K", "♥"], ["Q", "♣"], ["J", "♦"], ["10", "♠"], ["9", "♥"], ["8", "♣"], ["7", "♦"]];
+  const people = ["AL", "BK", "CJ", "DM", "EP", "FR", "GS", "HT"];
+  const wild = [
+    {
+      id: "menu",
+      title: "Menu that opens in order, closes in reverse",
+      text: "Opening, each item waits <code>sibling-index()</code> steps: top first. Closing, it waits <code>sibling-count() − sibling-index()</code> steps: bottom first. Add an item and the timing still works.",
+      css: `.menu {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  font: 500 15px / 1.4 system-ui, sans-serif;
+}
+
+/* A checkbox styled as a button opens the menu: no JavaScript */
+.menu__toggle {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #7c3aed;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.menu__toggle:has(:focus-visible) {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+}
+
+.menu__check {
+  position: absolute;
+  opacity: 0;
+}
+
+.menu__list {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 240px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu__item {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: light-dark(#ffffff, #1b1f2a);
+  color: light-dark(#1f2937, #e5e7eb);
+  opacity: 0;
+  translate: 0 -8px;
+}
+
+.menu:has(.menu__check:checked) .menu__item {
+  opacity: 1;
+  translate: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu__item {
+    transition: opacity 0.25s, translate 0.25s;
+    /* closing: the last item leaves first */
+    transition-delay: calc((sibling-count() - sibling-index()) * 50ms);
+  }
+
+  .menu:has(.menu__check:checked) .menu__item {
+    /* opening: the first item arrives first */
+    transition-delay: calc((sibling-index() - 1) * 50ms);
+  }
+}`,
+      html: `
+              <div class="menu">
+                <label class="menu__toggle"><input class="menu__check" type="checkbox"> ☰ Toggle menu</label>
+                <ul class="menu__list">
+                  <li class="menu__item">🏠 Dashboard</li>
+                  <li class="menu__item">📈 Analytics</li>
+                  <li class="menu__item">👥 Customers</li>
+                  <li class="menu__item">💬 Messages</li>
+                  <li class="menu__item">⚙️ Settings</li>
+                </ul>
+              </div>`,
+    },
+    {
+      id: "fan",
+      title: "A hand of cards",
+      text: "Each card works out how far it is from the middle, <code>sibling-index() − (sibling-count() + 1) / 2</code>, and turns by that much. More cards, smaller steps: the fan stays centred and the same width.",
+      css: `.fan {
+  display: grid;
+  justify-items: center;
+  padding: 8px 0 48px;
+}
+
+.fan__card {
+  /* -2, -1, 0, 1, 2 with five cards: 0 is the middle one */
+  --offset: calc(sibling-index() - (sibling-count() + 1) / 2);
+
+  /* all cards on one spot; the turn spreads them */
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  width: 64px;
+  aspect-ratio: 5 / 7;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 6px 16px -6px #00000080;
+  color: #111827;
+  font: 700 16px / 1 system-ui, sans-serif;
+  /* more cards, smaller steps: the fan keeps its width */
+  rotate: calc(var(--offset) * min(12deg, 60deg / sibling-count()));
+  /* turn around a point far below the card, so the fan curves */
+  transform-origin: 50% 220%;
+}
+
+.fan__card--red {
+  color: #dc2626;
+}`,
+      html: `
+              <div class="fan">
+${fanCards.map(([rank, suit]) => `                <span class="fan__card${"♥♦".includes(suit) ? " fan__card--red" : ""}">${rank}${suit}</span>`).join("\n")}
+              </div>`,
+      control: { label: "Cards", min: 2, max: 8, step: 1, value: 5, count: ".fan" },
+    },
+    {
+      id: "avatars",
+      title: "Avatar stack",
+      text: "The first avatar sits on top: <code>z-index: sibling-count() − sibling-index()</code>. Colours are spread evenly around the colour wheel, however many people there are.",
+      css: `.avatars {
+  display: flex;
+  padding-inline-start: 12px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  aspect-ratio: 1;
+  margin-inline-start: -12px;
+  border: 3px solid light-dark(#ffffff, #1b1f2a);
+  border-radius: 50%;
+  /* the first one sits on top */
+  z-index: calc(sibling-count() - sibling-index());
+  /* one colour each, spread around the wheel */
+  background: hsl(calc(360deg / sibling-count() * sibling-index()) 65% 48%);
+  color: #ffffff;
+  font: 700 14px / 1 system-ui, sans-serif;
+}`,
+      html: `
+              <div class="avatars">
+${people.map((p) => `                <span class="avatar">${p}</span>`).join("\n")}
+              </div>`,
+      control: { label: "People", min: 2, max: 8, step: 1, value: 5, count: ".avatars" },
+    },
+  ];
+-%>
 <%- include("/partials/head", {
   nav: [
     { id: "settings", label: "Settings" },
     { id: "demo", label: "Cards" },
     { id: "code", label: "Code" },
+    { id: "in-the-wild", label: "In the wild" },
     { id: "browser-support", label: "Browser support" },
   ],
   title: "Siblings Playground",
@@ -14,12 +170,14 @@
     "/shared/compat.css",
     "/shared/tour.css",
     "/shared/info.css",
+    "/shared/wild.css",
     "/pages/siblings/style.css",
   ],
   scripts: [
     "/shared/compat.js",
     "/shared/tour.js",
     "/shared/info.js",
+    "/shared/wild.js",
     "/pages/siblings/script.js",
   ],
 }) %>
@@ -108,6 +266,8 @@
           <p class="card__hint">Hover or focus a card to see its values.</p>
         </div>
       </div>
+
+<%- include("/partials/wild", { examples: wild }) %>
 
 <%- include("/partials/footer", {
   features: [

@@ -1,0 +1,189 @@
+/* AccordionNative: the component library's CSS (AccordionNative.module.scss), as plain nested CSS.
+   Self-contained on purpose (system colours, no project tokens), like scroll-carousel/carousel.css: it is the
+   component itself, and the playground only sets its public --accordion-* variables.
+
+   Public API: set --accordion-* on the accordion, one item, or any ancestor. The component reads them through
+   private --_ vars declared on the part that uses them. Fallbacks are brand-neutral (system colours, currentColor).
+
+   Item      --accordion-border-width (1px), --accordion-border-color (CanvasText 15%),
+             --accordion-item-border-top / -bottom, --accordion-item-spacing (-border-width: collapses the
+             double border), --accordion-item-radius (0), --accordion-item-bg / -item-open-bg (transparent)
+   Trigger   --accordion-trigger-width (100%), --accordion-trigger-padding (1rem 0), --accordion-trigger-color /
+             -hover-color (inherit), --accordion-trigger-bg / -hover-bg (transparent), --accordion-focus-ring
+             (2px solid Highlight), --accordion-focus-offset (0)
+   Heading   --accordion-heading-gap (1rem), -justify (space-between), -margin (0), -font-weight (bold)
+   Icon      --accordion-icon-size (1.25rem), --accordion-icon-color / -open-color (currentColor),
+             --accordion-icon-open-rotate (180deg), --accordion-icon-duration (0.2s), --accordion-icon-easing
+   Content   --accordion-content-padding (0 0 1rem), -color, -bg, -font-size (inherit),
+             --accordion-content-duration (0.3s, opening and closing), --accordion-content-easing
+   Toggle    --accordion-toggle-all-margin (0 0 1rem auto), -gap (0.5rem), -color / -hover-color,
+             -font-size, -font-weight (inherit), --accordion-toggle-all-icon-size (1rem)
+
+   Differences from the library: closing animates too (the library's transition is only on [open]); motion lives in @media (prefers-reduced-motion: no-preference) instead of a
+   --_motion multiplier, and the toggle-all button styles itself (no shared Button). */
+
+.accordion-native__item {
+  --_border-width: var(--accordion-border-width, 1px);
+  --_border-color: var(--accordion-border-color, color-mix(in srgb, CanvasText 15%, transparent));
+  --_item-border: var(--_border-width) solid var(--_border-color);
+  --_item-spacing: var(--accordion-item-spacing, calc(var(--_border-width) * -1));
+
+  margin-block-start: var(--_item-margin, var(--_item-spacing));
+  border-block-start: var(--accordion-item-border-top, var(--_item-border));
+  border-block-end: var(--accordion-item-border-bottom, var(--_item-border));
+  border-radius: var(--accordion-item-radius, 0);
+  background: var(--_item-bg, var(--accordion-item-bg, transparent));
+
+  &:first-child {
+    --_item-margin: 0;
+  }
+
+  &[open] {
+    --_item-bg: var(--accordion-item-open-bg, var(--accordion-item-bg, transparent));
+  }
+
+  /* Closed: no height, see-through. Open: its own height. The transition is on both states, so it animates
+     opening and closing. content-visibility (allow-discrete) keeps the content showing while it closes.
+     Without calc-size() the height can't animate to auto, so it just opens and closes. */
+  &::details-content {
+    block-size: var(--_content-size, 0);
+    overflow: hidden;
+    opacity: var(--_content-opacity, 0);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        block-size var(--accordion-content-duration, 0.3s) var(--accordion-content-easing, ease),
+        opacity var(--accordion-content-duration, 0.3s) var(--accordion-content-easing, ease),
+        content-visibility var(--accordion-content-duration, 0.3s) allow-discrete;
+    }
+  }
+
+  &[open]::details-content {
+    --_content-size: var(--_open-size, auto);
+    --_content-opacity: 1;
+
+    @supports (block-size: calc-size(auto, size)) {
+      --_open-size: calc-size(auto, size);
+    }
+  }
+}
+
+.accordion-native__trigger {
+  --_trigger-color: var(--accordion-trigger-color, inherit);
+  --_trigger-bg: var(--accordion-trigger-bg, transparent);
+
+  display: block;
+  width: var(--accordion-trigger-width, 100%);
+  padding: var(--accordion-trigger-padding, 1rem 0);
+  background: var(--_trigger-bg);
+  color: var(--_trigger-color);
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (any-hover: hover) {
+    &:hover {
+      --_trigger-color: var(--accordion-trigger-hover-color, var(--accordion-trigger-color, inherit));
+      --_trigger-bg: var(--accordion-trigger-hover-bg, var(--accordion-trigger-bg, transparent));
+    }
+  }
+
+  &:focus-visible {
+    outline: var(--accordion-focus-ring, 2px solid Highlight);
+    outline-offset: var(--accordion-focus-offset, 0);
+  }
+}
+
+.accordion-native__heading {
+  display: flex;
+  align-items: center;
+  justify-content: var(--accordion-heading-justify, space-between);
+  gap: var(--accordion-heading-gap, 1rem);
+  margin: var(--accordion-heading-margin, 0);
+  font-weight: var(--accordion-heading-font-weight, bold);
+  text-align: start;
+}
+
+.accordion-native__icon {
+  --_icon-color: var(--accordion-icon-color, currentColor);
+
+  display: block;
+  flex-shrink: 0;
+  color: var(--_icon-color);
+  font-size: var(--accordion-icon-size, 1.25rem);
+  transform: var(--_icon-transform, none);
+  transform-origin: center;
+
+  [open] > .accordion-native__trigger & {
+    --_icon-color: var(--accordion-icon-open-color, var(--accordion-icon-color, currentColor));
+    --_icon-transform: rotate(var(--accordion-icon-open-rotate, 180deg));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform var(--accordion-icon-duration, 0.2s) var(--accordion-icon-easing, ease);
+  }
+}
+
+.accordion-native__svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+}
+
+.accordion-native__content {
+  padding: var(--accordion-content-padding, 0 0 1rem);
+  background: var(--accordion-content-bg, transparent);
+  color: var(--accordion-content-color, inherit);
+  font-size: var(--accordion-content-font-size, inherit);
+}
+
+/* Expand / collapse all (multiple only) */
+.accordion-native__toggle-all {
+  --_toggle-all-color: var(--accordion-toggle-all-color, inherit);
+
+  display: var(--_toggle-all-display, flex);
+  align-items: center;
+  gap: var(--accordion-toggle-all-gap, 0.5rem);
+  margin: var(--accordion-toggle-all-margin, 0 0 1rem auto);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--_toggle-all-color);
+  font: inherit;
+  font-size: var(--accordion-toggle-all-font-size, inherit);
+  font-weight: var(--accordion-toggle-all-font-weight, inherit);
+  cursor: pointer;
+
+  &[hidden] {
+    --_toggle-all-display: none;
+  }
+
+  @media (any-hover: hover) {
+    &:hover {
+      --_toggle-all-color: var(--accordion-toggle-all-hover-color, var(--accordion-toggle-all-color, inherit));
+    }
+  }
+
+  &:focus-visible {
+    outline: var(--accordion-focus-ring, 2px solid Highlight);
+    outline-offset: var(--accordion-focus-offset, 0);
+  }
+}
+
+.accordion-native__toggle-all-icon {
+  display: block;
+  flex-shrink: 0;
+  font-size: var(--accordion-toggle-all-icon-size, 1rem);
+  transform: var(--_toggle-all-icon-transform, none);
+
+  [data-state="open"] > & {
+    --_toggle-all-icon-transform: rotate(var(--accordion-icon-open-rotate, 180deg));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform var(--accordion-icon-duration, 0.2s) var(--accordion-icon-easing, ease);
+  }
+}

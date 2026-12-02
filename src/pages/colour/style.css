@@ -1,0 +1,213 @@
+/* Colour playground. Tokens, panel, controls, groups and stage come from ../shared/; "In the wild" from
+   shared/wild.css (each example brings its own CSS, written in index.ejs).
+
+   The script sets on .kit: --c (the brand colour) and --bg-tint, --line-tint, --hover-tint, --ring-tint
+   (percentages). Everything in the box is CSS: contrast-color() for text on the colour, alpha() for every tint.
+   This page uses alpha() on purpose (it's the subject); the rest of the project uses --transparent(). */
+
+.colour-playground {
+  --app-width: 1200px;
+}
+
+/* ---------- Controls: each group on a row of its own, the four tints in one line ---------- */
+
+.group--brand,
+.group--tints {
+  grid-column: 1 / -1;
+}
+
+.group--tints {
+  --controls-min: 170px;
+}
+
+/* ---------- Brand colour ---------- */
+
+.brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.brand__input {
+  inline-size: 56px;
+  block-size: 40px;
+  padding: var(--spacing-0-5);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  cursor: pointer;
+}
+
+.brand__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+
+/* --preset is set from data-colour by the script */
+.brand__preset {
+  --_preset-ring: transparent;
+
+  inline-size: var(--spacing-7);
+  block-size: var(--spacing-7);
+  padding: 0;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  background: var(--preset, var(--line));
+  box-shadow: 0 0 0 2px var(--_preset-ring);
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    --_preset-ring: var(--text-muted);
+  }
+
+  &[aria-pressed="true"] {
+    --_preset-ring: var(--text);
+  }
+}
+
+/* ---------- The kit: one colour, everything follows ---------- */
+
+.kit {
+  display: grid;
+  gap: var(--spacing-4);
+}
+
+.kit__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.kit__button {
+  padding: var(--spacing-2-5) var(--spacing-4);
+  border: 0;
+  border-radius: 10px;
+  background: var(--c);
+  color: contrast-color(var(--c));
+  font: var(--type-label);
+  cursor: pointer;
+}
+
+.kit__ghost {
+  --_ghost-bg: transparent;
+
+  padding: var(--spacing-2-5) var(--spacing-4);
+  border: 1px solid alpha(from var(--c) / var(--line-tint));
+  border-radius: 10px;
+  background: var(--_ghost-bg);
+  color: var(--c);
+  font: var(--type-label);
+  cursor: pointer;
+
+  &:hover {
+    --_ghost-bg: alpha(from var(--c) / var(--hover-tint));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 0.15s;
+  }
+}
+
+.kit__badge {
+  padding: var(--spacing-0-5) var(--spacing-2-5);
+  border: 1px solid alpha(from var(--c) / var(--line-tint));
+  border-radius: 999px;
+  background: alpha(from var(--c) / var(--bg-tint));
+  color: var(--c);
+  font: var(--type-label);
+}
+
+/* Drawn as if focused, so the ring is always visible */
+.kit__field {
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 1px solid var(--c);
+  border-radius: 8px;
+  background: var(--field);
+  box-shadow: 0 0 0 4px alpha(from var(--c) / var(--ring-tint));
+  color: var(--text-muted);
+  font: var(--type-note);
+}
+
+.kit__alert {
+  margin: 0;
+  padding: var(--spacing-3) var(--spacing-4);
+  border: 1px solid alpha(from var(--c) / var(--line-tint));
+  border-inline-start: 4px solid var(--c);
+  border-radius: 10px;
+  background: alpha(from var(--c) / var(--bg-tint));
+  font: var(--type-body);
+}
+
+.kit__alert-title {
+  color: var(--c);
+}
+
+/* ---------- Tint swatches ---------- */
+
+.tints {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+  gap: var(--spacing-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tint {
+  display: grid;
+  gap: var(--spacing-2);
+  min-width: 0;
+}
+
+/* Checkerboard under the chip, so you can see how see-through it is */
+.tint__chip {
+  display: grid;
+  place-items: center;
+  block-size: 64px;
+  border-radius: 10px;
+  background:
+    linear-gradient(var(--_tint-bg), var(--_tint-bg)),
+    repeating-conic-gradient(--transparent(var(--text), 14%) 0 25%, transparent 0 50%) 0 0 / 16px 16px;
+  box-shadow: var(--_tint-shadow, none);
+}
+
+.tint--solid {
+  --_tint-bg: var(--c);
+}
+
+.tint--bg {
+  --_tint-bg: alpha(from var(--c) / var(--bg-tint));
+}
+
+.tint--line {
+  --_tint-bg: transparent;
+  --_tint-shadow: inset 0 0 0 3px alpha(from var(--c) / var(--line-tint));
+}
+
+.tint--hover {
+  --_tint-bg: alpha(from var(--c) / var(--hover-tint));
+}
+
+.tint--ring {
+  --_tint-bg: transparent;
+  --_tint-shadow: inset 0 0 0 8px alpha(from var(--c) / var(--ring-tint));
+}
+
+.tint__text {
+  color: contrast-color(var(--c));
+  font: var(--type-title-lg);
+}
+
+.tint__name {
+  color: var(--text-muted);
+  font: var(--type-note);
+}
+
+.tint__value {
+  color: var(--text);
+  font: var(--type-mono);
+}

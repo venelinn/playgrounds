@@ -1,0 +1,258 @@
+<%
+  // "In the wild" examples (partials/wild.ejs). Each CSS string runs the demo and is the code people copy.
+  const wild = [
+    {
+      id: "nav",
+      title: "Nav links that grow from the middle",
+      text: "The underline starts at <code>text-decoration-inset: 50%</code> (nothing left) and opens to <code>0</code> on hover or focus. No <code>::after</code>, no <code>scaleX()</code>. Firefox doesn't take percentages here yet: it shows the full line, no animation.",
+      css: `.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: light-dark(#ffffff, #1b1f2a);
+  font: 600 17px / 1.4 system-ui, sans-serif;
+}
+
+.nav__link {
+  color: light-dark(#1f2937, #e5e7eb);
+  text-decoration: underline 3px #8b5cf6;
+  text-underline-offset: 8px;
+  /* 50% from each end: no line yet */
+  text-decoration-inset: 50%;
+}
+
+.nav__link:hover,
+.nav__link:focus-visible {
+  text-decoration-inset: 0%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav__link {
+    transition: text-decoration-inset 0.3s ease-out;
+  }
+}`,
+      html: `
+              <nav class="nav" aria-label="Example">
+                <a class="nav__link" href="#in-the-wild">Home</a>
+                <a class="nav__link" href="#in-the-wild">Courses</a>
+                <a class="nav__link" href="#in-the-wild">Blog</a>
+                <a class="nav__link" href="#in-the-wild">About</a>
+              </nav>`,
+    },
+    {
+      id: "marker",
+      title: "Highlighter pen",
+      text: "A thick, see-through underline pulled up behind the words (<code>text-underline-offset</code> below zero) and a little longer than the text (<code>text-decoration-inset</code> below zero). It wraps line by line, like a real marker.",
+      css: `.note {
+  margin: 0;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: light-dark(#ffffff, #1b1f2a);
+  color: light-dark(#1f2937, #e5e7eb);
+  font: 400 18px / 1.8 Georgia, serif;
+}
+
+.note__mark {
+  text-decoration: underline 0.5em light-dark(#facc15aa, #c026d3aa);
+  /* pull it up behind the letters */
+  text-underline-offset: -0.35em;
+  /* and past both ends of the words */
+  text-decoration-inset: -0.2em;
+  text-decoration-skip-ink: none;
+}`,
+      html: `
+              <p class="note">
+                Learning CSS is easier than ever. <span class="note__mark">Modern features remove most of the hacks you used to need,</span>
+                so you can focus on building things people actually want to use.
+              </p>`,
+    },
+    {
+      id: "tags",
+      title: "Hashtags that touch",
+      text: "Links written right next to each other share one long underline. <code>text-decoration-inset: auto</code> leaves a small gap at each end, so you can see where one link stops and the next one starts.",
+      css: `.tags {
+  display: grid;
+  gap: 6px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: light-dark(#ffffff, #1b1f2a);
+  color: light-dark(#6b7280, #9ca3af);
+  font: 400 13px / 1.4 system-ui, sans-serif;
+}
+
+.tags__row {
+  margin: 0 0 8px;
+  font: 600 20px / 1.4 system-ui, sans-serif;
+}
+
+.tags__link {
+  color: #7c3aed;
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+
+/* a small gap at both ends of each link */
+.tags__row--auto .tags__link {
+  text-decoration-inset: auto;
+}`,
+      html: `
+              <div class="tags">
+                <span>default (0)</span>
+                <p class="tags__row"><a class="tags__link" href="#in-the-wild">#css</a><a class="tags__link" href="#in-the-wild">#html</a><a class="tags__link" href="#in-the-wild">#webdev</a></p>
+                <span>text-decoration-inset: auto</span>
+                <p class="tags__row tags__row--auto"><a class="tags__link" href="#in-the-wild">#css</a><a class="tags__link" href="#in-the-wild">#html</a><a class="tags__link" href="#in-the-wild">#webdev</a></p>
+              </div>`,
+    },
+  ];
+-%>
+<%- include("/partials/head", {
+  nav: [
+    { id: "settings", label: "Settings" },
+    { id: "demo", label: "Preview" },
+    { id: "code", label: "CSS and tips" },
+    { id: "in-the-wild", label: "In the wild" },
+    { id: "browser-support", label: "Browser support" },
+    { id: "reference", label: "Reference" },
+  ],
+  title: "Underlines Playground",
+  description: "text-decoration-inset makes an underline shorter or longer than its text, and animates. With thickness, offset and skip-ink, the underline can do what used to need a ::after.",
+  appClass: "underlines-playground",
+  tour: true,
+  styles: [
+    "/shared/controls.css",
+    "/shared/compat.css",
+    "/shared/tour.css",
+    "/shared/info.css",
+    "/shared/groups.css",
+    "/shared/grid.css",
+    "/shared/wild.css",
+    "/pages/underlines/style.css",
+  ],
+  scripts: [
+    "/shared/compat.js",
+    "/shared/tour.js",
+    "/shared/info.js",
+    "/shared/wild.js",
+    "/pages/underlines/script.js",
+  ],
+}) %>
+      <p class="app__intro">
+        An underline used to be all or nothing: as long as the text, under the text. Now it's yours to shape.
+        <code>text-decoration-inset</code> makes it <strong>shorter or longer</strong> than the words (and animates), and
+        thickness, offset and skip-ink do the rest. Most fancy underlines don't need a <code>::after</code> any more.
+      </p>
+
+      <div class="groups" id="settings">
+        <fieldset class="group group--length">
+          <legend class="group__title" id="length-title">Length <span class="group__hint">positive = shorter, negative = longer</span></legend>
+          <div class="controls">
+            <%- include("/components/control/control", {
+              id: "start", label: "Start", min: -0.5, max: 1, step: 0.05, value: 0, unit: "em", inputmode: "decimal"
+            }) %>
+            <%- include("/components/control/control", {
+              id: "end", label: "End", min: -0.5, max: 1, step: 0.05, value: 0, unit: "em", inputmode: "decimal"
+            }) %>
+          </div>
+        </fieldset>
+
+        <fieldset class="group group--look">
+          <legend class="group__title" id="look-title">Look</legend>
+          <div class="controls">
+            <%- include("/components/control/control", {
+              id: "thick", label: "Thickness", min: 0.02, max: 0.5, step: 0.01, value: 0.08, unit: "em", inputmode: "decimal"
+            }) %>
+            <%- include("/components/control/control", {
+              id: "offset", label: "Offset", min: -0.6, max: 0.6, step: 0.02, value: 0.12, unit: "em", inputmode: "decimal"
+            }) %>
+            <%- include("/components/control/control", {
+              id: "hue", label: "Colour", min: 0, max: 359, step: 1, value: 340, unit: "°"
+            }) %>
+          </div>
+          <div class="look-switches">
+            <label class="switch">
+              <input class="switch__input" type="checkbox" id="skip" checked>
+              <span class="switch__label">Skip ink (gaps around g, p, y)</span>
+            </label>
+            <label class="switch">
+              <input class="switch__input" type="checkbox" id="grow">
+              <span class="switch__label">Grow from the middle on hover</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+
+      <section class="stage" aria-labelledby="stage-title" id="demo">
+        <div class="stage__bar">
+          <h2 class="stage__heading" id="stage-title">Preview</h2>
+          <span class="stage__hint" id="hint">The coloured line is the underline</span>
+        </div>
+        <p class="stage__check" id="support" role="status" hidden>
+          Your browser doesn't know <code>text-decoration-inset</code> yet: the underlines stay as long as the text. Everything else still works.
+        </p>
+
+        <div class="sample" id="sample">
+          <p class="sample__word"><a class="sample__link" href="#demo">Typography</a></p>
+          <p class="sample__text">
+            Good underlines are easy to miss and hard to get right. This paragraph has <a class="sample__link" href="#demo">a link
+            that wraps onto the next line</a> and <a class="sample__link" href="#demo">a short one</a>, so you can see how each
+            setting behaves at body size too.
+          </p>
+        </div>
+      </section>
+
+      <div class="compare" id="code">
+        <div class="card">
+          <div class="card__head">
+            <span class="card__title">CSS</span>
+            <button class="card__button card__button--icon tip" type="button" id="copy" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+          </div>
+          <pre class="card__code"><code id="css-code"></code></pre>
+        </div>
+        <div class="card">
+          <div class="card__head"><span class="card__title">Good to know</span></div>
+          <ul class="tips">
+            <li><strong>One value or two:</strong> <code>text-decoration-inset: 0.2em</code> trims both ends, <code>0.2em -0.4em</code> is start then end (start is the left in English, the right in Arabic).</li>
+            <li><strong>Positive shortens, negative lengthens:</strong> below zero the line runs past the first and last letter.</li>
+            <li><strong>Percentages are of the text's width:</strong> <code>50%</code> from both ends leaves nothing, so animating to <code>0%</code> grows the line from the middle.</li>
+            <li><strong><code>auto</code></strong> leaves a small gap at each end, so links that touch don't look like one long link.</li>
+            <li><strong>Use <code>em</code></strong> for thickness, offset and inset, so the underline keeps its shape at every text size.</li>
+            <li><strong>Without support</strong> the underline is simply full length. It never breaks, so you can use it today. Firefox has lengths and <code>auto</code> but not percentages yet.</li>
+          </ul>
+        </div>
+      </div>
+
+<%- include("/partials/wild", { examples: wild }) %>
+
+<%- include("/partials/footer", {
+  features: [
+    {
+      feature: "text-decoration-inset",
+      label: "text-decoration-inset",
+      test: "text-decoration-inset: 1px",
+      caniuse: "text-decoration-inset",
+      note: "Without it the underline is full length",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-decoration-inset"
+    },
+    {
+      feature: "text-underline-offset",
+      label: "text-underline-offset",
+      test: "text-underline-offset: 1px",
+      caniuse: "text-underline-offset",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-underline-offset"
+    },
+  ],
+  references: [
+    {
+      title: "Use These 16 New CSS Features Instead of JavaScript (video)",
+      url: "https://www.youtube.com/watch?v=mUdAoSwJ8Uw",
+      source: "Web Dev Simplified"
+    },
+    {
+      title: "text-decoration-inset",
+      url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-decoration-inset",
+      source: "MDN"
+    },
+  ],
+}) %>

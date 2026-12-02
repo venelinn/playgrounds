@@ -1,0 +1,341 @@
+/* "In the wild": small product UIs built with the page's feature, under the playground itself.
+   Each example's CSS is written once in the page template and used twice: as a <style> that runs the
+   demo and as the code in the card, so what you copy is exactly what you see. That CSS is self-contained
+   (its own colours, light-dark() for the themes), not project tokens, because people paste it elsewhere.
+   The code panel reuses .card__code and the Copy button from controls.css.
+   Public: --wild-min (narrowest example column, default 400px). Markup: partials/wild.ejs. */
+
+.wild {
+  display: grid;
+  gap: var(--spacing-3-5);
+}
+
+.wild__head {
+  display: grid;
+  gap: var(--spacing-1);
+}
+
+.wild__title {
+  margin: 0;
+  font: var(--type-title-lg);
+}
+
+.wild__text {
+  max-width: 80ch;
+  margin: 0;
+  color: var(--text-muted);
+  font: var(--type-body);
+}
+
+/* Cards in a row are equal height (the code opens in a dialog, so nothing inside a card changes size) */
+.wild__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--wild-min, 400px)), 1fr));
+  gap: var(--spacing-3);
+}
+
+.wild-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--spacing-3);
+  min-width: 0;
+  padding: var(--spacing-4);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+/* An example that needs room to show what it does (e.g. something that follows its container's width) */
+.wild-card--wide {
+  grid-column: 1 / -1;
+}
+
+.wild-card__head {
+  display: grid;
+  gap: var(--spacing-1);
+}
+
+.wild-card__title {
+  margin: 0;
+  font: var(--type-title);
+}
+
+.wild-card__text {
+  margin: 0;
+  color: var(--text-muted);
+  font: var(--type-note);
+
+  & code {
+    color: var(--accent);
+    font-size: var(--text-xs);
+  }
+}
+
+/* Where the example lives: a quiet surface, so the example's own colours read as "a product".
+   Content at the top: when a neighbour grows (equal heights), the extra space goes below, nothing jumps. */
+.wild-card__demo {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  min-height: 200px;
+  padding: var(--spacing-4);
+  border-radius: 10px;
+  background: --transparent(var(--text), 5%);
+}
+
+/* The demo's own slider (stands in for the app setting the value), under the example */
+.wild-card__control {
+  display: grid;
+  gap: var(--spacing-1);
+  margin-top: var(--spacing-4);
+}
+
+.wild-card__control-label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-muted);
+  font: var(--type-note);
+}
+
+.wild-card__output {
+  color: var(--text);
+  font: var(--type-mono);
+}
+
+/* ---------- "Show CSS": a button in the card's foot opens the code in a dialog ---------- */
+
+.wild-card__foot {
+  padding-top: var(--spacing-3);
+  border-top: 1px solid var(--line);
+}
+
+.wild-card__show {
+  --_show-color: var(--accent);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1-5);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--_show-color);
+  font: var(--type-label);
+  cursor: pointer;
+
+  &:hover {
+    --_show-color: var(--text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* A </> code icon, drawn with a mask so it takes the button's colour */
+.wild-card__show-icon {
+  inline-size: 1lh;
+  block-size: 1lh;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16'/%3E%3C/svg%3E")
+    center / 80% no-repeat;
+}
+
+/* The dialog wears the site's panel: frosted glass, the cyan-to-violet edge, a soft coloured glow */
+.wild-dialog {
+  --_dialog-opacity: 0;
+  --_dialog-shift: var(--spacing-4);
+  --_dialog-scale: 0.98;
+
+  display: var(--_dialog-display, none);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  inline-size: min(900px, 100vw - var(--spacing-8));
+  max-block-size: min(82dvh, 920px);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 20px;
+  background: var(--panel);
+  backdrop-filter: blur(15px);
+  box-shadow:
+    0 30px 80px -20px var(--shadow),
+    -30px -20px 70px -30px --transparent(var(--accent), 30%),
+    30px 30px 70px -30px --transparent(var(--accent2), 35%);
+  color: var(--text);
+  opacity: var(--_dialog-opacity);
+  translate: 0 var(--_dialog-shift);
+  scale: var(--_dialog-scale);
+
+  &[open] {
+    --_dialog-display: grid;
+    --_dialog-opacity: 1;
+    --_dialog-shift: 0;
+    --_dialog-scale: 1;
+  }
+
+  /* the same gradient edge as the main panel (a masked layer, so the glass stays see-through) */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(120deg, --transparent(var(--accent), 45%), --transparent(var(--accent2), 45%));
+    mask:
+      linear-gradient(var(--text) 0 0) content-box exclude,
+      linear-gradient(var(--text) 0 0);
+    pointer-events: none;
+  }
+
+  &::backdrop {
+    background: --transparent(var(--bg), 75%);
+    backdrop-filter: blur(6px);
+    opacity: var(--_dialog-opacity);
+  }
+
+  /* fades, rises and grows in; fades back out (display and overlay stay until the fade ends) */
+  @media (prefers-reduced-motion: no-preference) {
+    &,
+    &::backdrop {
+      transition:
+        opacity 0.22s ease,
+        translate 0.22s ease,
+        scale 0.22s ease,
+        display 0.22s allow-discrete,
+        overlay 0.22s allow-discrete;
+    }
+
+    @starting-style {
+      &[open] {
+        --_dialog-opacity: 0;
+        --_dialog-shift: var(--spacing-4);
+        --_dialog-scale: 0.98;
+      }
+    }
+  }
+}
+
+.wild-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  padding: var(--spacing-5) var(--spacing-5) var(--spacing-4);
+}
+
+.wild-dialog__heading {
+  display: grid;
+  gap: var(--spacing-0-5);
+  min-width: 0;
+}
+
+.wild-dialog__eyebrow {
+  margin: 0;
+  color: var(--text-muted);
+  font: var(--type-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* the page title's gradient */
+.wild-dialog__title {
+  margin: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  background-clip: text;
+  color: transparent;
+  font: var(--type-title-lg);
+}
+
+.wild-dialog__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1-5);
+}
+
+/* Round icon buttons, like the header's */
+.wild-dialog__action {
+  --_action-bg: transparent;
+
+  place-items: center;
+  inline-size: var(--action-size);
+  block-size: var(--action-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--_action-bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    --_action-bg: var(--card);
+  }
+}
+
+.wild-dialog__close {
+  display: inline-grid;
+}
+
+.wild-dialog__close-icon {
+  inline-size: var(--spacing-4);
+  block-size: var(--spacing-4);
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* The code sits in an inset card and scrolls on its own; the head and hint stay put.
+   The box around it holds the Copy button in its top-right corner, so the button doesn't scroll away. */
+.wild-dialog__code-box {
+  position: relative;
+  display: grid;
+  min-block-size: 0;
+  margin-inline: var(--spacing-5);
+}
+
+.wild-dialog__body {
+  min-block-size: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+/* room on the right, so the first lines don't run under the Copy button */
+.wild-dialog__code {
+  padding: var(--spacing-4) calc(var(--spacing-10) + var(--spacing-6)) var(--spacing-4) var(--spacing-5);
+}
+
+.wild-dialog__copy {
+  --_copy-bg: var(--field);
+
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--spacing-3);
+  inset-inline-end: var(--spacing-3);
+  place-items: center;
+  inline-size: var(--spacing-10);
+  block-size: var(--spacing-10);
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--_copy-bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--accent);
+  line-height: 1.375rem; /* the icon is one line: 22px */
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    --_copy-bg: --transparent(var(--accent), 15%);
+  }
+}
+
+.wild-dialog__hint {
+  margin: 0;
+  padding: var(--spacing-3) var(--spacing-5) var(--spacing-4);
+  color: var(--text-muted);
+  font: var(--type-note);
+  text-align: center;
+}

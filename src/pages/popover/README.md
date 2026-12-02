@@ -14,6 +14,7 @@ Based on the component library's `Popover` primitive (`Popover.module.scss`) and
 - **Escapes `overflow: hidden`:** a popover inside a clipped box isn't cut off.
 - **Info icons:** a small "i" next to each control and section; hover for a short explanation, click or tap to pin it (`../../shared/info.js`, same wording as the walkthrough).
 - **Walkthrough** (13 steps) and **Browser support** for popover, anchor positioning, `popover="hint"` and `@starting-style`.
+- **In the wild:** dropdown menus in an app bar (at least as wide as their button: `anchor-size(width)`), and a note that follows a highlighted word in scrolling text, flips, and hides when the word scrolls away (`position-visibility`). Each runs on the CSS shown under it (`partials/wild.ejs`, `shared/wild.css` + `wild.js`).
 
 ## How placement works
 

@@ -1,4 +1,285 @@
 <%
+  // "In the wild" examples (partials/wild.ejs). Each CSS string runs the demo and is the code people copy.
+  const wild = [
+    {
+      id: "chips",
+      title: "Filter chips",
+      text: "Text, icons and counts at either end, all balanced by the same few rules. Click to select; the counts are little pills of their own.",
+      css: `/* The balanced pill: the same math as the playground above */
+.chip {
+  --py: 0.4em;
+  --px: 0.9em;
+  --pill: calc(var(--py) + 0.5lh); /* half the height */
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap, var(--py));
+  padding: var(--py) var(--px);
+  border-radius: var(--pill);
+}
+
+/* gap measured to the capitals (no cap unit: --py) */
+@supports (width: 1cap) {
+  .chip {
+    --gap: max(var(--py), var(--px) - (1lh - 1cap) / 2);
+  }
+}
+
+/* first and last child move by their --edge */
+.chip > :first-child {
+  margin-inline-start: var(--edge, 0px);
+}
+
+.chip > :last-child {
+  margin-inline-end: var(--edge, 0px);
+}
+
+/* text at an edge gets back what the curve takes */
+.chip__label {
+  --edge: calc(var(--pill) * (1 - pi / 4));
+}
+
+/* an icon or a count at an edge sits in the middle of the round end */
+.chip__icon,
+.chip__count {
+  --edge: calc(var(--py) - var(--px));
+
+  display: grid;
+  place-items: center;
+  min-inline-size: 1lh;
+  block-size: 1lh;
+}
+
+.chip {
+  background: light-dark(#f3f4f6, #252b38);
+  color: light-dark(#374151, #d1d5db);
+  font: 500 14px / 1.4 system-ui, sans-serif;
+}
+
+/* The checkbox sits in a wrapper, so the chip's first and last child are what you see */
+.chip-option {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.chip__count {
+  padding-inline: 0.3em;
+  border-radius: 1lh;
+  background: light-dark(#e5e7eb, #374151);
+  font-size: 0.8em;
+}
+
+.chip__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip-option:has(:checked) .chip {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+.chip-option:has(:checked) .chip__count {
+  background: #ffffff33;
+}
+
+.chip-option:has(:focus-visible) .chip {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}`,
+      html: `
+              <div class="chips">
+                <label class="chip-option"><input class="chip__input" type="checkbox" checked><span class="chip"><span class="chip__label">Hotels</span><span class="chip__count">24</span></span></label>
+                <label class="chip-option"><input class="chip__input" type="checkbox"><span class="chip"><span class="chip__icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="chip__label">Flights</span></span></label>
+                <label class="chip-option"><input class="chip__input" type="checkbox"><span class="chip"><span class="chip__label">All-inclusive</span><span class="chip__count">8</span></span></label>
+                <label class="chip-option"><input class="chip__input" type="checkbox"><span class="chip"><span class="chip__label">Adults only</span></span></label>
+              </div>`,
+    },
+    {
+      id: "toolbar",
+      title: "Toolbar",
+      text: "With only an icon, the icon is first <strong>and</strong> last child, so it moves on both sides and the button becomes a circle. The Share button uses the same class.",
+      css: `/* The balanced pill: the same math as the playground above */
+.tool {
+  --py: 0.5em;
+  --px: 1em;
+  --pill: calc(var(--py) + 0.5lh); /* half the height */
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap, var(--py));
+  padding: var(--py) var(--px);
+  border-radius: var(--pill);
+}
+
+/* gap measured to the capitals (no cap unit: --py) */
+@supports (width: 1cap) {
+  .tool {
+    --gap: max(var(--py), var(--px) - (1lh - 1cap) / 2);
+  }
+}
+
+/* first and last child move by their --edge */
+.tool > :first-child {
+  margin-inline-start: var(--edge, 0px);
+}
+
+.tool > :last-child {
+  margin-inline-end: var(--edge, 0px);
+}
+
+.tool__icon {
+  --edge: calc(var(--py) - var(--px));
+
+  display: grid;
+  place-items: center;
+  inline-size: 1lh;
+  block-size: 1lh;
+}
+
+.tool__label {
+  --edge: calc(var(--pill) * (1 - pi / 4));
+}
+
+.tool {
+  border: 0;
+  background: light-dark(#f3f4f6, #252b38);
+  color: light-dark(#1f2937, #e5e7eb);
+  font: 500 14px / 1.4 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.tool:hover {
+  background: light-dark(#e5e7eb, #2f3646);
+}
+
+.tool--primary,
+.tool--primary:hover {
+  background: #0e7490;
+  color: #ffffff;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: light-dark(#ffffff, #1b1f2a);
+}
+
+.toolbar__spacer {
+  flex: 1;
+}`,
+      html: `
+              <div class="toolbar">
+                <button class="tool" type="button" aria-label="Bold"><span class="tool__icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/></svg></span></button>
+                <button class="tool" type="button" aria-label="Italic"><span class="tool__icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4h-9M14 20H5M15 4 9 20"/></svg></span></button>
+                <button class="tool" type="button" aria-label="Link"><span class="tool__icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span></button>
+                <span class="toolbar__spacer"></span>
+                <button class="tool tool--primary" type="button"><span class="tool__icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg></span><span class="tool__label">Share</span></button>
+              </div>`,
+    },
+    {
+      id: "tags",
+      title: "Removable tags",
+      text: "The ✕ is an icon at the end: centred in the round end, with its own round hover. Remove a few (Reset brings them back).",
+      css: `/* The balanced pill: the same math as the playground above */
+.tag {
+  --py: 0.35em;
+  --px: 0.8em;
+  --pill: calc(var(--py) + 0.5lh); /* half the height */
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap, var(--py));
+  padding: var(--py) var(--px);
+  border-radius: var(--pill);
+}
+
+/* gap measured to the capitals (no cap unit: --py) */
+@supports (width: 1cap) {
+  .tag {
+    --gap: max(var(--py), var(--px) - (1lh - 1cap) / 2);
+  }
+}
+
+/* first and last child move by their --edge */
+.tag > :first-child {
+  margin-inline-start: var(--edge, 0px);
+}
+
+.tag > :last-child {
+  margin-inline-end: var(--edge, 0px);
+}
+
+.tag__label {
+  --edge: calc(var(--pill) * (1 - pi / 4));
+}
+
+/* the remove button: an icon at the end, centred in the round end */
+.tag__remove {
+  --edge: calc(var(--py) - var(--px));
+
+  display: grid;
+  place-items: center;
+  inline-size: 1lh;
+  block-size: 1lh;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.tag__remove:hover {
+  background: light-dark(#0e749033, #67e8f933);
+}
+
+.tag__remove:has(:focus-visible) {
+  outline: 2px solid #0e7490;
+}
+
+/* a hidden checkbox does the removing: no JavaScript */
+.tag__check {
+  position: absolute;
+  opacity: 0;
+}
+
+.tag {
+  display: var(--display, inline-flex);
+  background: light-dark(#cffafe, #164e63);
+  color: light-dark(#155e75, #cffafe);
+  font: 500 14px / 1.4 system-ui, sans-serif;
+}
+
+.tag:has(.tag__check:checked) {
+  --display: none;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}`,
+      html: `
+              <div class="tags">
+                <span class="tag"><span class="tag__label">Design</span><label class="tag__remove" aria-label="Remove Design"><input class="tag__check" type="checkbox"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></label></span>
+                <span class="tag"><span class="tag__label">CSS</span><label class="tag__remove" aria-label="Remove CSS"><input class="tag__check" type="checkbox"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></label></span>
+                <span class="tag"><span class="tag__label">Accessibility</span><label class="tag__remove" aria-label="Remove Accessibility"><input class="tag__check" type="checkbox"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></label></span>
+                <span class="tag"><span class="tag__label">Travel</span><label class="tag__remove" aria-label="Remove Travel"><input class="tag__check" type="checkbox"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></label></span>
+              </div>`,
+    },
+  ];
+-%>
+<%
   // One pill. The plain one is styled in style.css; the balanced one by the CSS the script writes
   // (classes button, button__icon, button__label: the same names as the CSS card).
   const pill = (balanced) => `
@@ -25,6 +306,7 @@
     { id: "settings", label: "Settings" },
     { id: "demo", label: "Plain vs balanced" },
     { id: "code", label: "CSS and the math" },
+    { id: "in-the-wild", label: "In the wild" },
     { id: "browser-support", label: "Browser support" },
     { id: "reference", label: "Reference" },
   ],
@@ -39,12 +321,14 @@
     "/shared/info.css",
     "/shared/groups.css",
     "/shared/grid.css",
+    "/shared/wild.css",
     "/pages/optical-pills/style.css",
   ],
   scripts: [
     "/shared/compat.js",
     "/shared/tour.js",
     "/shared/info.js",
+    "/shared/wild.js",
     "/pages/optical-pills/script.js",
   ],
 }) %>
@@ -160,6 +444,8 @@
           </ul>
         </div>
       </div>
+
+<%- include("/partials/wild", { examples: wild }) %>
 
 <%- include("/partials/footer", {
   features: [

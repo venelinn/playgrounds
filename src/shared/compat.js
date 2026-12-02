@@ -61,6 +61,135 @@
         safari_ios: { version: "15.4" },
       },
     },
+    "progress-function": {
+      name: "progress()",
+      baseline: { status: "newly", low_date: "2026-09-01" },
+      browser_implementations: {
+        chrome: { version: "138" },
+        edge: { version: "138" },
+        firefox: { version: "155" },
+        safari: { version: "26" },
+        chrome_android: { version: "138" },
+        firefox_android: { version: "155" },
+        safari_ios: { version: "26" },
+      },
+    },
+    "shape-function": {
+      name: "shape()",
+      baseline: { status: "newly", low_date: "2026-02-24" },
+      browser_implementations: {
+        chrome: { version: "135" },
+        edge: { version: "135" },
+        firefox: { version: "148" },
+        safari: { version: "18.4" },
+        chrome_android: { version: "135" },
+        firefox_android: { version: "148" },
+        safari_ios: { version: "18.4" },
+      },
+    },
+    "corner-shape": {
+      name: "corner-shape",
+      baseline: { status: "limited" },
+      browser_implementations: {
+        chrome: { version: "139" },
+        edge: { version: "139" },
+        chrome_android: { version: "139" },
+      },
+    },
+    "gap-decorations": {
+      name: "Gap decorations",
+      baseline: { status: "limited" },
+      browser_implementations: {
+        chrome: { version: "149" },
+        edge: { version: "149" },
+        chrome_android: { version: "149" },
+      },
+    },
+    "contrast-color": {
+      name: "contrast-color()",
+      baseline: { status: "newly", low_date: "2026-04-10" },
+      browser_implementations: {
+        chrome: { version: "147" },
+        edge: { version: "147" },
+        firefox: { version: "146" },
+        safari: { version: "26" },
+        chrome_android: { version: "147" },
+        firefox_android: { version: "146" },
+        safari_ios: { version: "26" },
+      },
+    },
+    alpha: {
+      name: "alpha()",
+      baseline: { status: "newly", low_date: "2026-09-14" },
+      browser_implementations: {
+        chrome: { version: "152" },
+        edge: { version: "152" },
+        firefox: { version: "155" },
+        safari: { version: "27" },
+        chrome_android: { version: "152" },
+        firefox_android: { version: "155" },
+        safari_ios: { version: "27" },
+      },
+    },
+    "text-decoration-inset": {
+      name: "text-decoration-inset",
+      baseline: { status: "limited" },
+      browser_implementations: {
+        chrome: { version: "157" },
+        edge: { version: "157" },
+        firefox: { version: "146" },
+        chrome_android: { version: "157" },
+        firefox_android: { version: "146" },
+      },
+    },
+    "text-underline-offset": {
+      name: "text-underline-offset",
+      baseline: { status: "widely", low_date: "2020-11-19", high_date: "2023-05-19" },
+      browser_implementations: {
+        chrome: { version: "87" },
+        edge: { version: "87" },
+        firefox: { version: "70" },
+        safari: { version: "12.1" },
+        chrome_android: { version: "87" },
+        firefox_android: { version: "79" },
+        safari_ios: { version: "12.2" },
+      },
+    },
+    "details-name": {
+      name: "Mutually exclusive <details> elements",
+      baseline: { status: "newly", low_date: "2024-09-03" },
+      browser_implementations: {
+        chrome: { version: "120" },
+        edge: { version: "120" },
+        firefox: { version: "130" },
+        safari: { version: "17.2" },
+        chrome_android: { version: "120" },
+        firefox_android: { version: "130" },
+        safari_ios: { version: "17.2" },
+      },
+    },
+    "details-content": {
+      name: "::details-content",
+      baseline: { status: "newly", low_date: "2025-09-16" },
+      browser_implementations: {
+        chrome: { version: "131" },
+        edge: { version: "131" },
+        firefox: { version: "143" },
+        safari: { version: "18.4" },
+        chrome_android: { version: "131" },
+        firefox_android: { version: "143" },
+        safari_ios: { version: "18.4" },
+      },
+    },
+    "calc-size": {
+      name: "calc-size()",
+      baseline: { status: "limited" },
+      browser_implementations: {
+        chrome: { version: "129" },
+        edge: { version: "129" },
+        chrome_android: { version: "129" },
+      },
+    },
     "min-max-clamp": {
       name: "min(), max(), and clamp()",
       baseline: { status: "widely", low_date: "2020-07-28", high_date: "2023-01-28" },
@@ -306,6 +435,8 @@
   // or "dom:name" for one of the DOM checks below.
   const DOM_TESTS = {
     popover: () => "popover" in HTMLElement.prototype,
+    "details-name": () => "name" in HTMLDetailsElement.prototype,
+    "details-content": () => CSS.supports("selector(::details-content)"),
     scrollend: () => "onscrollend" in window,
     // CSS.supports can't test an @container condition: set a property on a parent and see if a child's query matches.
     "style-queries": () => {

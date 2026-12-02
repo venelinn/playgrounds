@@ -1,0 +1,79 @@
+# New CSS features: what we build, and what waits for Baseline
+
+Where the playground ideas come from, which ones are done, and which ones wait until browsers catch up. Update the
+**Status** column when something lands, and re-check the **Waiting** list every few months.
+
+Support is from MDN's browser-compat data (checked **2026-12-02**). "All three" means Chrome/Edge, Firefox and Safari.
+Re-check with the MDN key in the last column before building.
+
+## Source
+
+**"Use These 16 New CSS Features Instead of JavaScript"** (Web Dev Simplified, YouTube `mUdAoSwJ8Uw`, autumn 2026).
+Each feature gets a simple demo, then 1–3 real-world examples. That second part is what our playgrounds were missing:
+see [In the wild](#in-the-wild-sections) below.
+
+## Build now
+
+Works in all three browsers, or falls back without breaking the page.
+
+| #   | Feature                                              | Playground                                               | Support                                                                                                   | Status  | MDN key                                                      |
+| --- | ---------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------ |
+| 1   | `progress()`                                         | **Progress**: one number drives many styles              | All three (Chrome 138, Safari 26, Firefox 155)                                                            | ✅ Done | `css.types.progress`                                         |
+| 2   | `shape()` + `corner-shape`                           | **Shapes**: arrows, waves, tickets, notches              | `shape()` all three. `corner-shape` Chrome 139, Safari 27.3, Firefox preview                              | ✅ Done | `css.types.basic-shape.shape`, `css.properties.corner-shape` |
+| 3   | `contrast-color()` + `alpha()`                       | **Colour from one variable**                             | All three (`alpha()` since Sep 2026)                                                                      | ✅ Done | `css.types.color.contrast-color`, `css.types.color.alpha`    |
+| 4   | Gap decorations (`rule`, `row-rule`)                 | **Gap lines**: dividers with no borders                  | Chrome 149 only. Without it: no lines, layout unchanged                                                   | ✅ Done | `css.properties.row-rule`                                    |
+| 6   | `<details name>`, `::details-content`, `calc-size()` | **Accordion**: our component library's `AccordionNative` | `name` and `::details-content` in all three; `calc-size()` Chrome only (opening isn't animated elsewhere) | ✅ Done | `html.elements.details.name`                                 |
+| 5   | `text-decoration-inset`                              | **Underlines**: shorter, longer, animated                | Chrome 157, Firefox 146 (lengths only, no %), Safari 27.3 (not released yet)                              | ✅ Done | `css.properties.text-decoration-inset`                       |
+
+**Add to existing playgrounds**
+
+| Feature                                                     | Where    | What to add                                                                              | Status  |
+| ----------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------- | ------- |
+| `sibling-index()` / `sibling-count()`                       | Siblings | Card fan, staggered menu (open in order, close in reverse)                               | ✅ Done |
+| Anchor positioning (`anchor-size()`, `position-visibility`) | Popover  | Dropdown at least as wide as its button; a note that follows a highlight while scrolling | ✅ Done |
+
+**Our own CSS:** `alpha(from var(--c) / 12%)` does what our `--transparent()` `@function` does, and works in Firefox.
+Swapping it in would bring the tints back in Firefox (only `--type()` would still need `@function`).
+
+## Waiting for Baseline
+
+Good ideas, but one or more browsers don't have them yet. Build when they do.
+
+| Feature                     | What it does                                                   | Missing in (Dec 2026)   | Notes                                 |
+| --------------------------- | -------------------------------------------------------------- | ----------------------- | ------------------------------------- |
+| `random()`                  | Random sizes, angles, colours, delays (sticky notes, snowfall) | Firefox (in beta)       | Presenter's top 3. Fun for decoration |
+| `symbols()` in `list-style` | Custom markers: ① ② ③, `* † ‡`, emoji steps                    | Safari                  | Falls back to normal numbers          |
+| `text-overflow: "string"`   | Own cut-off text (`" […]"`, `" →"`), both ends while scrolling | Safari (in beta)        | Falls back to clipping                |
+| `margin-trim`               | Container drops its first/last child's outer margin            | Firefox; Chrome partial | `gap` usually does the job            |
+
+## Skipped
+
+| Feature                               | Why                                                                    |
+| ------------------------------------- | ---------------------------------------------------------------------- |
+| `scroll-snap-type: pair`              | Too niche (pannable maps), Chrome only                                 |
+| `:playing` / `:paused` / `:buffering` | Only useful for custom video players                                   |
+| `light-dark()` with images            | Useful, but small: a line in the theming docs rather than a playground |
+
+## In the wild sections
+
+Every playground shows the mechanism well (controls, the math, browser support), but not where you'd use it in a
+product. Each playground gets an **In the wild** section: 2–3 small product UIs (cart bar, profile card, ticket…)
+built with the feature, each with its CSS and a Copy button.
+
+| Playground | In the wild | Notes                                                                                   |
+| ---------- | ----------- | --------------------------------------------------------------------------------------- |
+| Progress   | ✅          | First one, sets the pattern                                                             |
+| Siblings   | ✅          | Staggered menu (open in order, close in reverse), card fan, avatar stack                |
+| Popover    | ✅          | Dropdowns as wide as their button (`anchor-size()`), a note that follows scrolling text |
+| Others     | ⏳          | One by one                                                                              |
+
+## Done
+
+| Date       | What                                                                                                                                                             |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-02 | **Progress** playground + the shared **In the wild** section (`shared/wild.css`, `wild.js`, `partials/wild.ejs`)                                                 |
+| 2026-12-02 | **Shapes**, **Gap Lines**, **Colour**, **Underlines** and **Accordion** (our `AccordionNative`) playgrounds                                                      |
+| 2026-12-02 | In the wild on **Siblings** and **Popover** (the video's examples)                                                                                               |
+| 2026-12-02 | Home: **New** badges (amber, `isNew` in the `tiles` map), sort icons on the right (Newest first by default, Featured, A–Z; `home.js`), filters on the left, no Reset button |
+| 2026-12-02 | Home panel pinned to the top (`--page-align: start`), so filtering doesn't move it                                                                               |
+| 2026-12-02 | Home page **quick filters**: Layout, Text, Colour & shape, Components, Values & math (CSS only, `tiles` map in `index.ejs`)                                      |

@@ -6,7 +6,7 @@
   description  meta description (optional)
   styles       stylesheets after shared/base.css, e.g. ["/shared/controls.css", "/pages/clamp/style.css"]
   scripts      module scripts after shared/theme.js, e.g. ["/shared/tour.js", "/pages/clamp/script.js"]
-               (shared/reset.js always loads last: the header's reset button, shown on pages with controls)
+               (shared/reset.js always loads last: the header's reset button, shown on pages with controls; not on home)
   tour         true = load driver.js and show the "?" walkthrough button
   home         true = the gallery page (no back link)
   back         back link to the gallery, relative to the page; default "../index.html"
@@ -91,9 +91,11 @@
       </nav>
 <% } -%>
       <div class="app__actions">
+<% if (!_home) { -%>
         <button class="app__action tip" type="button" id="reset" aria-label="Reset all controls" hidden>
           <svg class="app__icon app__icon--reset" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg>
         </button>
+<% } -%>
 <% if (_tour) { -%>
         <button class="app__action tip" type="button" id="tour-start" aria-label="Show the walkthrough">
           <svg class="app__icon app__icon--help" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"/><path d="M12 17.2h.01"/></svg>

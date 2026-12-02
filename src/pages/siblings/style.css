@@ -26,6 +26,7 @@
 .siblings {
   --app-width: 1240px;
   --compare-card-min: 320px;
+  --wild-min: 300px; /* three examples in a row (shared/wild.css) */
 }
 
 .support {

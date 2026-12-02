@@ -8,6 +8,7 @@
 
 .pills-playground {
   --app-width: 1200px;
+  --wild-min: 300px; /* three examples in a row (shared/wild.css) */
 }
 
 /* ---------- Controls ---------- */

@@ -11,6 +11,7 @@ Part of [CSS Playgrounds](../../../README.md).
 - **Corrections** (balanced pill only, each one on/off): icon centred in the round end, make up for the curve (π), gap measured to the letters. **Show guides** draws the striped space beside the text, a dashed line where it looks like it starts, and the ring of the round end around the icon.
 - Checks per side (`✓ concentric, 8 all around`, `✗ looks like 12, not 16`) and the measured start · gap · end.
 - **CSS:** the balanced pill runs on exactly this CSS (generated from the controls). **The math** and **Good to know**, browser support (pi, lh, cap) with the WestJet row, walkthrough, info icons, on-page nav.
+- **In the wild:** filter chips (text, icon or count at either end), a toolbar (icon-only buttons become circles), removable tags (the ✕ centred in the round end; removing is a hidden checkbox, no JS). Each runs on the CSS shown under it, a self-contained copy of the balanced-pill rules.
 
 ## The three corrections
 

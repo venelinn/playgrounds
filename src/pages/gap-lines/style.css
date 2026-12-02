@@ -1,0 +1,64 @@
+/* Gap Lines playground. Tokens, panel, controls, groups and stage come from ../shared/; "In the wild" from
+   shared/wild.css (each example brings its own CSS, written in index.ejs).
+
+   The script sets these on .lines (the demo grid), straight from the controls:
+     --gap, --col-width, --row-width (0px turns a direction off), --rule-style, --rule-color,
+     --rule-break, --rule-inset, --rule-junction (a length or overlap-join), --rule-visibility, --rule-overlap.
+   Browsers without gap decorations ignore every rule-* line: same grid, no lines. */
+
+.gap-lines-playground {
+  --app-width: 1200px;
+}
+
+.group--lines,
+.group--ends {
+  --controls-min: 190px;
+}
+
+/* "Chrome and Edge only": shown until the browser understands row-rule */
+.gl-notice {
+  display: var(--_gl-notice, block);
+  margin: 0;
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: 8px;
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  font: var(--type-note);
+  text-align: center;
+
+  @supports (row-rule: 1px solid) {
+    --_gl-notice: none;
+  }
+}
+
+/* ---------- The demo grid ---------- */
+
+.lines {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap, 24px);
+  column-rule-width: var(--col-width, 6px);
+  row-rule-width: var(--row-width, 6px);
+  rule-style: var(--rule-style, solid);
+  rule-color: var(--rule-color, var(--accent2));
+  rule-break: var(--rule-break, normal);
+  rule-inset-cap: var(--rule-inset, 0px);
+  rule-inset-junction: var(--rule-junction, 0px);
+  rule-visibility-items: var(--rule-visibility, all);
+  rule-overlap: var(--rule-overlap, row-over-column);
+}
+
+.lines__cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 72px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  font: var(--type-title-lg);
+}
+
+.lines__cell--wide {
+  grid-column: span 2;
+}

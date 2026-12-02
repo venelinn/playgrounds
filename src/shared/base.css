@@ -83,24 +83,26 @@
   color-scheme: var(--scheme);
 
   &[data-theme="light"] {
-    --bg: #eef1f8;
-    --bg-glow-1: #c7d2fe;
-    --bg-glow-2: #bae6fd;
-    --panel: #ffffffd9;
-    --card: #f5f7fb;
+    /* Indigo + pink. Contrast on white (WCAG AA is 4.5 for small text): accent 6.3, accent2 4.6, muted text 7.6,
+       min 5.0, max 6.5, pref 4.9. Cards are a cool grey so they stand off the white panel. */
+    --bg: #e8ecf4;
+    --bg-glow-1: #fbcfe8;
+    --bg-glow-2: #c7d2fe;
+    --panel: #ffffffe6;
+    --card: #edf1f7;
     --field: #ffffff;
-    --line: #d5dce8;
-    --accent: #0891b2;
-    --accent2: #7c3aed;
+    --line: #c3cddc;
+    --accent: #4f46e5;
+    --accent2: #db2777;
     --on-accent: #ffffff;
     --text: #0f172a;
-    --text-muted: #5b6a80;
-    --min: #16a34a;
-    --max: #dc2626;
-    --pref: #ca8a04;
+    --text-muted: #475569;
+    --min: #15803d;
+    --max: #b91c1c;
+    --pref: #a16207;
     --warning-bg: #fef3c7;
     --warning-text: #78350f;
-    --shadow: #0f172a26;
+    --shadow: #0f172a33;
 
     --westjet: #017f7c; /* wvi color.teal.400: readable on light */
     --on-westjet: #ffffff;
@@ -146,6 +148,9 @@ body {
   min-height: 100dvh;
   display: grid;
   place-items: center;
+  /* Public: --page-align. Default: the panel sits in the middle of a short page.
+     start: pinned to the top, so it doesn't move when its height changes (home page filters). */
+  align-content: var(--page-align, normal);
   gap: var(--spacing-4);
   padding: clamp(var(--spacing-4), 3vw, var(--spacing-8));
   font-family: var(--font-ui);
@@ -523,7 +528,8 @@ body {
     --_tip-delay: 0.3s;
   }
 
-  /* the header's last button sits at the page edge: line its tooltip up with the right side */
+  /* the header's last button (and any .tip--end) sits at an edge: line its tooltip up with the right side */
+  &.tip--end,
   .app__actions > &:last-child {
     --_tip-start: auto;
     --_tip-end: 0;

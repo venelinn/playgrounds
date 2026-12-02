@@ -1,0 +1,41 @@
+/* Accordion playground. Tokens, panel, controls, groups and stage come from ../shared/; the accordion itself is
+   accordion-native.css (the component's CSS). This file only sets the component's public --accordion-* variables
+   to the playground's look, and lays out the controls. The script sets the variables the controls change
+   (border width, spacing, radius, padding, icon turn, open tint, duration) on #accordion. */
+
+.accordion-playground {
+  --app-width: 1200px;
+  --wild-min: 300px; /* three examples in a row (shared/wild.css) */
+}
+
+.group--look {
+  --controls-min: 200px;
+}
+
+.switches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--spacing-3) var(--spacing-5);
+  margin-top: var(--spacing-2);
+}
+
+/* The component, dressed in the playground's colours through its own public variables */
+.accordion-demo {
+  --accordion-border-color: var(--line);
+  --accordion-focus-ring: 2px solid var(--accent);
+  --accordion-focus-offset: 2px;
+  --accordion-trigger-hover-color: var(--accent);
+  --accordion-icon-open-color: var(--accent);
+  --accordion-content-color: var(--text-muted);
+  --accordion-toggle-all-color: var(--accent);
+  --accordion-heading-font-weight: 600;
+
+  max-width: 720px;
+  width: 100%;
+  margin-inline: auto;
+  font: var(--type-body);
+}
+
+.accordion-demo .accordion-native__heading {
+  font-size: var(--text-base);
+}

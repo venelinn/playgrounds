@@ -1,3 +1,40 @@
+<%
+  // Quick filters and sort above the tiles. Add a playground to `tiles` when its tile goes in:
+  // the chip counts, the filters, the sort and the New badge all come from it.
+  const categories = [
+    { id: "layout", label: "Layout" },
+    { id: "text", label: "Text" },
+    { id: "colour", label: "Colour & shape" },
+    { id: "components", label: "Components" },
+    { id: "values", label: "Values & math" },
+  ];
+  // One entry per playground tile:
+  //   cats   its categories for the filters (space-separated; a tile can be in several)
+  //   added  when it was added (sort: Newest first)
+  //   isNew  shows a "New" badge on the tile; remove it once the playground isn't new any more
+  const tiles = {
+    clamp: { cats: "text", added: "2026-11-26" },
+    siblings: { cats: "values", added: "2026-11-26" },
+    grid: { cats: "layout", added: "2026-11-26" },
+    subgrid: { cats: "layout", added: "2026-11-26" },
+    popover: { cats: "components", added: "2026-11-26" },
+    "cq-units": { cats: "layout text", added: "2026-11-26" },
+    "container-queries": { cats: "layout", added: "2026-11-27" },
+    "style-queries": { cats: "layout", added: "2026-11-27" },
+    "scroll-carousel": { cats: "components", added: "2026-11-27" },
+    "optical-pills": { cats: "components text", added: "2026-11-28" },
+    progress: { cats: "values", added: "2026-12-02", isNew: true },
+    shapes: { cats: "colour", added: "2026-12-02", isNew: true },
+    "gap-lines": { cats: "layout", added: "2026-12-02", isNew: true },
+    colour: { cats: "colour", added: "2026-12-02", isNew: true },
+    underlines: { cats: "text", added: "2026-12-02", isNew: true },
+    accordion: { cats: "components", added: "2026-12-02", isNew: true },
+  };
+  const count = (id) => Object.values(tiles).filter((t) => t.cats.split(" ").includes(id)).length;
+  // The <li> attributes and the badge for one tile
+  const item = (slug) => `data-cat="${tiles[slug].cats}" data-added="${tiles[slug].added}"`;
+  const badge = (slug) => (tiles[slug].isNew ? `<span class="tile__badge">New</span>` : "");
+-%>
 <%- include("/partials/head", {
   title: "CSS Playgrounds",
   description: "Small interactive playgrounds for modern CSS, for designers and developers.",
@@ -6,13 +43,32 @@
   styles: [
     "/pages/home.css",
   ],
-  scripts: [],
+  scripts: [
+    "/pages/home.js",
+  ],
 }) %>
       <p class="app__intro">Small interactive tools for modern CSS. Move a slider, see what changes, copy the code. Made for designers and developers.</p>
 
+      <div class="home__toolbar">
+        <fieldset class="filters">
+          <legend class="sr-only">Show playgrounds about</legend>
+          <label class="filter"><input class="filter__input" type="radio" name="category" value="all" checked> All <span class="filter__count"><%= Object.keys(tiles).length %></span></label>
+<% categories.forEach((c) => { -%>
+          <label class="filter"><input class="filter__input" type="radio" name="category" value="<%= c.id %>"> <%= c.label %> <span class="filter__count"><%= count(c.id) %></span></label>
+<% }) -%>
+        </fieldset>
+        <fieldset class="sort">
+          <legend class="sr-only">Sort the playgrounds</legend>
+          <label class="sort__option tip" aria-label="Newest first"><input class="sort__input" type="radio" name="sort" value="newest" aria-label="Newest first" checked><span class="sort__icon sort__icon--newest" aria-hidden="true"></span></label>
+          <label class="sort__option tip" aria-label="Featured"><input class="sort__input" type="radio" name="sort" value="featured" aria-label="Featured"><span class="sort__icon sort__icon--featured" aria-hidden="true"></span></label>
+          <label class="sort__option tip tip--end" aria-label="A to Z"><input class="sort__input" type="radio" name="sort" value="az" aria-label="A to Z"><span class="sort__icon sort__icon--az" aria-hidden="true"></span></label>
+        </fieldset>
+      </div>
+
       <ul class="home__grid">
-        <li class="home__item">
+        <li class="home__item" <%- item("clamp") %>>
           <a class="tile" href="./clamp/index.html">
+            <%- badge("clamp") %>
             <span class="tile__preview tile__preview--bottom" aria-hidden="true">
               <span class="aa aa--min">Aa</span><span class="aa aa--pref">Aa</span><span class="aa aa--max">Aa</span>
             </span>
@@ -24,8 +80,9 @@
             </span>
           </a>
         </li>
-        <li class="home__item">
+        <li class="home__item" <%- item("siblings") %>>
           <a class="tile" href="./siblings/index.html">
+            <%- badge("siblings") %>
             <span class="tile__preview" aria-hidden="true">
               <span class="sib-mini sib-mini--1"></span><span class="sib-mini sib-mini--2"></span><span class="sib-mini sib-mini--3"></span><span class="sib-mini sib-mini--4"></span><span class="sib-mini sib-mini--5"></span>
             </span>
@@ -37,8 +94,9 @@
             </span>
           </a>
         </li>
-        <li class="home__item">
+        <li class="home__item" <%- item("grid") %>>
           <a class="tile" href="./grid/index.html">
+            <%- badge("grid") %>
             <span class="tile__preview" aria-hidden="true">
               <span class="grid-mini"><span class="grid-mini__cell"></span><span class="grid-mini__cell"></span><span class="grid-mini__cell"></span><span class="grid-mini__cell"></span><span class="grid-mini__cell"></span><span class="grid-mini__cell"></span></span>
             </span>
@@ -50,8 +108,9 @@
             </span>
           </a>
         </li>
-        <li class="home__item">
+        <li class="home__item" <%- item("subgrid") %>>
           <a class="tile" href="./subgrid/index.html">
+            <%- badge("subgrid") %>
             <span class="tile__preview tile__preview--stretch" aria-hidden="true">
               <span class="mini"><span class="mini__img"></span><span class="mini__lines"><span class="mini__line"></span><span class="mini__line"></span></span><span class="mini__price"></span></span>
               <span class="mini"><span class="mini__img"></span><span class="mini__lines"><span class="mini__line"></span></span><span class="mini__price"></span></span>
@@ -65,8 +124,9 @@
             </span>
           </a>
         </li>
-        <li class="home__item">
+        <li class="home__item" <%- item("popover") %>>
           <a class="tile" href="./popover/index.html">
+            <%- badge("popover") %>
             <span class="tile__preview" aria-hidden="true">
               <span class="pop-mini">
                 <span class="pop-mini__button">Button</span>
@@ -81,8 +141,9 @@
             </span>
           </a>
         </li>
-        <li class="home__item">
+        <li class="home__item" <%- item("cq-units") %>>
           <a class="tile" href="./cq-units/index.html">
+            <%- badge("cq-units") %>
             <span class="tile__preview" aria-hidden="true">
               <span class="cq-mini cq-mini--wide"><span class="cq-mini__aa">Aa</span></span>
               <span class="cq-mini"><span class="cq-mini__aa">Aa</span></span>
@@ -95,8 +156,9 @@
             </span>
           </a>
         </li>
-        <li class="home__item">
+        <li class="home__item" <%- item("container-queries") %>>
           <a class="tile" href="./container-queries/index.html">
+            <%- badge("container-queries") %>
             <span class="tile__preview" aria-hidden="true">
               <span class="space-mini space-mini--wide"><span class="space-mini__img"></span><span class="space-mini__lines"><span class="space-mini__line"></span><span class="space-mini__line space-mini__line--short"></span><span class="space-mini__line space-mini__line--price"></span></span></span>
               <span class="space-mini"><span class="space-mini__img"></span><span class="space-mini__lines"><span class="space-mini__line"></span><span class="space-mini__line space-mini__line--short"></span><span class="space-mini__line space-mini__line--price"></span></span></span>
@@ -109,8 +171,9 @@
             </span>
           </a>
         </li>
-        <li class="home__item">
+        <li class="home__item" <%- item("style-queries") %>>
           <a class="tile" href="./style-queries/index.html">
+            <%- badge("style-queries") %>
             <span class="tile__preview" aria-hidden="true">
               <span class="sq-mini sq-mini--big"><span class="sq-mini__img"></span><span class="sq-mini__line"></span><span class="sq-mini__line"></span></span>
               <span class="sq-side">
@@ -127,8 +190,9 @@
             </span>
           </a>
         </li>
-        <li class="home__item">
+        <li class="home__item" <%- item("scroll-carousel") %>>
           <a class="tile" href="./scroll-carousel/index.html">
+            <%- badge("scroll-carousel") %>
             <span class="tile__preview" aria-hidden="true">
               <span class="carousel-mini">
               <span class="sc-mini">
@@ -147,8 +211,9 @@
             </span>
           </a>
         </li>
-        <li class="home__item">
+        <li class="home__item" <%- item("optical-pills") %>>
           <a class="tile" href="./optical-pills/index.html">
+            <%- badge("optical-pills") %>
             <span class="tile__preview" aria-hidden="true">
               <span class="pill-mini"><span class="pill-mini__icon">✓</span><span class="pill-mini__text">Approve</span></span>
             </span>
@@ -156,6 +221,90 @@
             <span class="tile__text">Pill buttons that look evenly spaced: the icon centred in the round end, and a little π for the space the curve takes from the text.</span>
             <span class="tile__footer">
               <span class="tile__tags"><code>pi</code><code>lh</code><code>cap</code></span>
+              <span class="tile__arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+        <li class="home__item" <%- item("progress") %>>
+          <a class="tile" href="./progress/index.html">
+            <%- badge("progress") %>
+            <span class="tile__preview" aria-hidden="true">
+              <span class="progress-mini"><span class="progress-mini__fill"></span><span class="progress-mini__value">0.6</span></span>
+            </span>
+            <span class="tile__name">Progress</span>
+            <span class="tile__text">How far along is it? One number from 0 to 1 that every style can read: widths, colours, angles. Plus a free-shipping bar and a card that grows with its space.</span>
+            <span class="tile__footer">
+              <span class="tile__tags"><code>progress()</code><code>round()</code></span>
+              <span class="tile__arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+        <li class="home__item" <%- item("shapes") %>>
+          <a class="tile" href="./shapes/index.html">
+            <%- badge("shapes") %>
+            <span class="tile__preview" aria-hidden="true">
+              <span class="shapes-mini"><span class="shapes-mini__item shapes-mini__item--squircle"></span><span class="shapes-mini__item shapes-mini__item--bevel"></span><span class="shapes-mini__item shapes-mini__item--scoop"></span></span>
+            </span>
+            <span class="tile__name">Shapes</span>
+            <span class="tile__text">New kinds of corners (squircle, bevel, scoop, notch) and clip-paths that stretch with their box. Tickets, cut-corner buttons, wavy heroes.</span>
+            <span class="tile__footer">
+              <span class="tile__tags"><code>corner-shape</code><code>shape()</code></span>
+              <span class="tile__arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+        <li class="home__item" <%- item("gap-lines") %>>
+          <a class="tile" href="./gap-lines/index.html">
+            <%- badge("gap-lines") %>
+            <span class="tile__preview" aria-hidden="true">
+              <span class="gaps-mini"><span class="gaps-mini__cell"></span><span class="gaps-mini__cell"></span><span class="gaps-mini__cell"></span><span class="gaps-mini__cell"></span><span class="gaps-mini__cell"></span><span class="gaps-mini__cell"></span></span>
+            </span>
+            <span class="tile__name">Gap Lines</span>
+            <span class="tile__text">Dividers drawn in the gaps of a grid or flex row: no borders, no first or last child fixes. Chrome and Edge for now.</span>
+            <span class="tile__footer">
+              <span class="tile__tags"><code>rule</code><code>row-rule</code></span>
+              <span class="tile__arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+        <li class="home__item" <%- item("colour") %>>
+          <a class="tile" href="./colour/index.html">
+            <%- badge("colour") %>
+            <span class="tile__preview" aria-hidden="true">
+              <span class="colour-mini"><span class="colour-mini__solid">Aa</span><span class="colour-mini__tint">Label</span></span>
+            </span>
+            <span class="tile__name">Colour</span>
+            <span class="tile__text">One colour drives a whole component: readable black or white text on it, and see-through tints for backgrounds, borders, hover and focus.</span>
+            <span class="tile__footer">
+              <span class="tile__tags"><code>contrast-color()</code><code>alpha()</code></span>
+              <span class="tile__arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+        <li class="home__item" <%- item("underlines") %>>
+          <a class="tile" href="./underlines/index.html">
+            <%- badge("underlines") %>
+            <span class="tile__preview" aria-hidden="true">
+              <span class="underline-mini">Underline</span>
+            </span>
+            <span class="tile__name">Underlines</span>
+            <span class="tile__text">Underlines you can shorten, lengthen and animate: nav links that grow from the middle, a highlighter pen, hashtags that touch. No ::after.</span>
+            <span class="tile__footer">
+              <span class="tile__tags"><code>text-decoration-inset</code><code>text-underline-offset</code></span>
+              <span class="tile__arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+        <li class="home__item" <%- item("accordion") %>>
+          <a class="tile" href="./accordion/index.html">
+            <%- badge("accordion") %>
+            <span class="tile__preview" aria-hidden="true">
+              <span class="accordion-mini"><span class="accordion-mini__row accordion-mini__row--open">Baggage <span class="accordion-mini__icon">⌃</span></span><span class="accordion-mini__body"></span><span class="accordion-mini__row">Seats <span class="accordion-mini__icon">⌄</span></span></span>
+            </span>
+            <span class="tile__name">Accordion</span>
+            <span class="tile__text">Our AccordionNative on plain details and summary: one open at a time with name, an opening animation, and its CSS variables.</span>
+            <span class="tile__footer">
+              <span class="tile__tags"><code>&lt;details name&gt;</code><code>::details-content</code></span>
               <span class="tile__arrow" aria-hidden="true">→</span>
             </span>
           </a>
