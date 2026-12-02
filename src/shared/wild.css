@@ -287,16 +287,54 @@
 
 /* The code sits in an inset card and scrolls on its own; the head and hint stay put.
    The box around it holds the Copy button in its top-right corner, so the button doesn't scroll away. */
+/* The parts scroll together; with one part it's just the code box */
+.wild-dialog__parts {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-3);
+  min-block-size: 0;
+  padding-inline: var(--spacing-5);
+  overflow: auto;
+}
+
+.wild-dialog__part-head {
+  display: grid;
+  gap: var(--spacing-0-5);
+  padding-block-start: var(--spacing-2);
+}
+
+.wild-dialog__part-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin: 0;
+  font: var(--type-heading);
+}
+
+.wild-dialog__part-number {
+  display: grid;
+  place-items: center;
+  inline-size: var(--spacing-5);
+  block-size: var(--spacing-5);
+  border-radius: 50%;
+  background: var(--title-gradient);
+  color: var(--on-accent);
+  font: var(--type-label);
+}
+
+.wild-dialog__part-text {
+  margin: 0;
+  color: var(--text-muted);
+  font: var(--type-note);
+}
+
 .wild-dialog__code-box {
   position: relative;
   display: grid;
-  min-block-size: 0;
-  margin-inline: var(--spacing-5);
 }
 
 .wild-dialog__body {
-  min-block-size: 0;
-  overflow: auto;
+  overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--card);

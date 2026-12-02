@@ -27,6 +27,49 @@
   row-gap: 0;
 }
 
+/* ---------- Wordmark (the home page title, partials/head.ejs) ----------
+   "{ css }" small and quiet over "playgrounds" in the title gradient; the "o" is a slider knob:
+   a ring in the same gradient (padding-box white, border-box gradient). */
+.wordmark {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-0-5);
+}
+
+.wordmark__css {
+  color: var(--text-muted);
+  font: var(--_font, var(--type-mono));
+  letter-spacing: 0.2em;
+
+  @supports at-rule(@function) {
+    --_font: --type(var(--text-base), 600, 1, var(--font-mono));
+  }
+}
+
+/* line-height 1.2 + a little padding: the gradient is painted inside the text's box, so it needs
+   room for the tails of p, y and g */
+.wordmark__word {
+  padding-block: 0 0.08em;
+  font: var(--_font, 800 3rem / 1.2 var(--font-ui));
+  letter-spacing: -0.03em;
+
+  @supports at-rule(@function) {
+    --_font: --type(clamp(2.5rem, 6.5vw, 3.5rem), 800, 1.2);
+  }
+}
+
+.wordmark__knob {
+  display: inline-block;
+  inline-size: 0.5em;
+  block-size: 0.5em;
+  margin-inline: 0.03em 0.04em;
+  border: 0.12em solid transparent;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--field), var(--field)) padding-box,
+    var(--title-gradient) border-box;
+}
+
 /* The panel stays at the top, so filtering (fewer tiles, shorter page) doesn't move it up and down */
 body:has(.home) {
   --page-align: start;
@@ -384,6 +427,31 @@ body:has(.home) {
   /* black or white, whichever reads better on the amber (Colour playground) */
   @supports (color: contrast-color(red)) {
     --_badge-text: contrast-color(var(--pref));
+  }
+}
+
+/* Where the main feature works, on tiles whose feature isn't Baseline yet (limited in index.ejs) */
+.tile__support {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--spacing-3);
+  inset-inline-start: var(--spacing-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1-5);
+  padding: var(--spacing-0-5) var(--spacing-2-5);
+  border-radius: 999px;
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  font: var(--type-label);
+
+  /* a small warning dot */
+  &::before {
+    content: "";
+    inline-size: var(--spacing-1-5);
+    block-size: var(--spacing-1-5);
+    border-radius: 50%;
+    background: currentColor;
   }
 }
 

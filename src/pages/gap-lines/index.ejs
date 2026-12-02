@@ -13,7 +13,16 @@ ${options.map(([v, l]) => `                <option value="${v}"${v === selected 
 
   // "In the wild" examples (partials/wild.ejs). Each CSS string runs the demo and is the code people copy.
   const days = Array.from({ length: 30 }, (_, i) => i + 1);
-  const events = { 5: "Record", 12: "Edit", 19: "Upload", 26: "Thanksgiving" };
+  // day: [label, colour]; today is the 2nd (the day this example was made)
+  const events = {
+    3: ["Design review", "violet"],
+    5: ["Record video", "amber"],
+    12: ["Edit", "cyan"],
+    17: ["Team lunch", "green"],
+    19: ["Upload", "violet"],
+    26: ["Thanksgiving", "amber"],
+  };
+  const today = 2;
   const wild = [
     {
       id: "stats",
@@ -95,56 +104,185 @@ ${options.map(([v, l]) => `                <option value="${v}"${v === selected 
       id: "calendar",
       wide: true,
       title: "Calendar grid",
-      text: "Thin lines between the days with <code>rule</code>, joined neatly where they cross (<code>overlap-join</code>), and no lines next to the empty days before the 1st (<code>rule-visibility-items: around</code>).",
-      css: `.calendar {
+      text: "Thin lines between the days with <code>rule</code>, joined neatly where they cross (<code>overlap-join</code>), and none next to the empty days before the 1st (<code>rule-visibility-items: around</code>). Square days (<code>aspect-ratio: 1</code>), and on a narrow calendar the event labels turn into dots: a container query.",
+      parts: [
+        {
+          title: "Grid and lines",
+          text: "What makes it a calendar: seven columns, square days, the gap lines, and the 1st in the right column.",
+          css: `/* The box is a container: the look (part 2) changes when it's narrow */
+.calendar-box {
+  container-type: inline-size;
+  /* a set width: a container can't shrink to its content */
+  width: min(100%, 760px);
+  justify-self: center;
+}
+
+.calendar {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 8px;
-  padding: 16px;
-  border-radius: 14px;
-  background: light-dark(#ffffff, #1b1f2a);
-  color: light-dark(#111827, #f3f4f6);
-  font: 14px / 1.3 system-ui, sans-serif;
+  gap: 1px;
 
-  rule: 1px solid light-dark(#e5e7eb, #374151);
+  rule: 1px solid light-dark(#e5e7eb, #313848);
   /* segments reach into the crossings and meet */
   rule-inset: overlap-join;
   /* lines only where at least one side has a day */
   rule-visibility-items: around;
 }
 
-.calendar__weekday {
-  color: light-dark(#6b7280, #9ca3af);
-  font-size: 12px;
-  font-weight: 600;
-  text-align: center;
-  text-transform: uppercase;
+/* the month heading spans the whole week */
+.calendar__head {
+  grid-column: 1 / -1;
 }
 
+/* square days, content at the top */
 .calendar__day {
   display: grid;
   align-content: start;
-  gap: 4px;
-  min-height: 56px;
+  min-width: 0;
+  aspect-ratio: 1;
 }
 
 /* November 2026 starts on a Sunday: the 1st goes in the last column */
 .calendar__day--first {
   grid-column-start: 7;
+}`,
+        },
+        {
+          title: "The look",
+          text: "Colours, spacing, the date circles and the event labels. Change these freely.",
+          css: `.calendar {
+  padding: 16px;
+  border-radius: 16px;
+  background: light-dark(#ffffff, #1b1f2a);
+  color: light-dark(#111827, #f3f4f6);
+  font: 14px / 1.3 system-ui, sans-serif;
 }
 
-.calendar__event {
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: #fde68a;
-  color: #78350f;
+.calendar__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 4px 12px;
+}
+
+.calendar__month {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.calendar__count {
+  color: light-dark(#6b7280, #9ca3af);
+  font-size: 13px;
+}
+
+.calendar__weekday {
+  padding-block: 8px;
+  color: light-dark(#6b7280, #9ca3af);
   font-size: 11px;
-  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.calendar__day {
+  gap: 6px;
+  padding: 8px;
+}
+
+.calendar__day--weekend {
+  background: light-dark(#f9fafb, #20252f);
+}
+
+/* the date: a small muted circle; today is filled */
+.calendar__date {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: light-dark(#f3f4f6, #2a3040);
+  color: light-dark(#6b7280, #9ca3af);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.calendar__day--today .calendar__date {
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+/* a label as wide as its text, never wider than the day */
+.calendar__event {
+  justify-self: start;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--event-bg);
+  color: var(--event-text);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.calendar__event--violet {
+  --event-bg: light-dark(#ede9fe, #3b2f63);
+  --event-text: light-dark(#5b21b6, #ddd6fe);
+}
+
+.calendar__event--amber {
+  --event-bg: light-dark(#fef3c7, #4a3a12);
+  --event-text: light-dark(#92400e, #fde68a);
+}
+
+.calendar__event--cyan {
+  --event-bg: light-dark(#cffafe, #134e5e);
+  --event-text: light-dark(#155e75, #a5f3fc);
+}
+
+.calendar__event--green {
+  --event-bg: light-dark(#dcfce7, #1e4630);
+  --event-text: light-dark(#166534, #bbf7d0);
+}
+
+/* narrow calendar: each label becomes a dot in its colour (the text stays for screen readers) */
+@container (width < 520px) {
+  .calendar {
+    padding: 10px;
+  }
+
+  .calendar__day {
+    padding: 4px;
+    justify-items: center;
+  }
+
+  .calendar__event {
+    justify-self: center;
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--event-text);
+    color: transparent;
+  }
 }`,
+        },
+      ],
       html: `
+              <div class="calendar-box">
               <div class="calendar">
+                <div class="calendar__head"><h4 class="calendar__month">November 2026</h4><span class="calendar__count">${Object.keys(events).length} events</span></div>
 ${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => `                <span class="calendar__weekday">${d}</span>`).join("\n")}
-${days.map((d) => `                <div class="calendar__day${d === 1 ? " calendar__day--first" : ""}">${d}${events[d] ? `<span class="calendar__event">${events[d]}</span>` : ""}</div>`).join("\n")}
+${days.map((d) => {
+  const weekday = (d + 5) % 7; // 0 = Mon … 6 = Sun (the 1st is a Sunday)
+  const cls = ["calendar__day", d === 1 && "calendar__day--first", weekday >= 5 && "calendar__day--weekend", d === today && "calendar__day--today"].filter(Boolean).join(" ");
+  const ev = events[d] ? `<span class="calendar__event calendar__event--${events[d][1]}">${events[d][0]}</span>` : "";
+  return `                <div class="${cls}"><span class="calendar__date">${d}</span>${ev}</div>`;
+}).join("\n")}
+              </div>
               </div>`,
     },
   ];
@@ -158,7 +296,7 @@ ${days.map((d) => `                <div class="calendar__day${d === 1 ? " calend
     { id: "browser-support", label: "Browser support" },
     { id: "reference", label: "Reference" },
   ],
-  title: "Gap Lines Playground",
+  title: "Gap Lines",
   description: "Lines in the gaps of a grid or flex row with rule, column-rule and row-rule: no borders, no pseudo-elements, no first and last child fixes.",
   appClass: "gap-lines-playground",
   tour: true,

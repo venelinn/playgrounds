@@ -86,7 +86,7 @@ src/
     tour.js         First-visit walkthrough (driver.js): window.setupTour({ key, steps })
     info.css
     groups.css      Bordered control groups (fieldset + legend) and radio cards (Container Units, Style Queries)
-    toc.css         "On this page" nav right of the panel (head option `nav`); highlights the current section in Chrome 140+
+    toc.css         "On this page" nav right of the panel from 1200px wide (head option `nav`); highlights the current section in Chrome 140+
     preview.css     Resizable text preview, card row and values list (Clamp, brands)
     info.js         Discreet "i" info icons with tooltips: window.setupInfoTips(steps), reusing the tour's wording
     grid.css        The component library's Row/Cell grid CSS + resizable demo stage (Grid, Subgrid)

@@ -19,6 +19,8 @@
   --warning-bg: #3a2a05;
   --warning-text: #fde68a;
   --shadow: #000000b3;
+  /* the logo's gradient: page titles and the home wordmark */
+  --title-gradient: linear-gradient(90deg, #22d3ee, #8b5cf6, #db2777);
 
   /* Spacing scale (Tailwind-like steps of 4px, with half steps). Use these for gap, padding, margin, inset. */
   --spacing-0-5: 0.125rem; /* 2px */
@@ -54,7 +56,7 @@
   --on-westjet: #010d1a; /* wvi color.slate.200 */
   --westjet-alt: #89c7c2; /* wvi color.teal.600: second gradient color */
 
-  --font-ui: "Inter", system-ui, sans-serif;
+  --font-ui: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
   /* Type scale (like the spacing scale): every font size comes from here */
@@ -103,6 +105,7 @@
     --warning-bg: #fef3c7;
     --warning-text: #78350f;
     --shadow: #0f172a33;
+    --title-gradient: linear-gradient(90deg, #0e7490, #4f46e5, #db2777); /* darker ends: readable on white */
 
     --westjet: #017f7c; /* wvi color.teal.400: readable on light */
     --on-westjet: #ffffff;
@@ -267,7 +270,10 @@ body {
 
 .app {
   position: relative;
-  width: min(var(--app-width, 1400px), 100%);
+  /* Public: --app-aside, room kept free on the right (the "On this page" menu, shared/toc.css).
+     The margin shifts the panel left, so panel + menu sit centred together. */
+  width: min(var(--app-width, 1400px), 100% - var(--app-aside, 0px));
+  margin-inline-end: var(--app-aside, 0px);
   display: grid;
   grid-template-columns: minmax(0, 1fr); /* the panel's width wins: content can't widen it */
   gap: var(--app-gap, var(--spacing-3-5));
@@ -414,9 +420,15 @@ body {
      set --app-title-gutter to one button + spacing */
   padding-inline: var(--app-title-gutter, calc(var(--action-size) * 2 + var(--spacing-3)));
   text-align: center;
-  background: linear-gradient(90deg, var(--accent), var(--accent2));
+}
+
+/* The gradient sits on the text itself (an inline span), so a short title still shows all of it;
+   box-decoration-break gives each wrapped line the whole gradient. */
+.app__title-text {
+  background: var(--title-gradient);
   background-clip: text;
   color: transparent;
+  box-decoration-break: clone;
 }
 
 /* Shown only where CSS custom functions aren't supported (Firefox for now): the --transparent() tints

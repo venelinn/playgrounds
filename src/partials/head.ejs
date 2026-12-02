@@ -2,7 +2,7 @@
   Page start: <head>, the panel, back link, tour + theme buttons and the title.
   Close it with partials/footer.
 
-  title        page title (also the <h1>)
+  title        the page's name, e.g. "Gap Lines" (the <h1>; the tab reads "Gap Lines · CSS Playgrounds")
   description  meta description (optional)
   styles       stylesheets after shared/base.css, e.g. ["/shared/controls.css", "/pages/clamp/style.css"]
   scripts      module scripts after shared/theme.js, e.g. ["/shared/tour.js", "/pages/clamp/script.js"]
@@ -28,13 +28,15 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><%= title %></title>
+    <title><%= _home ? title : `${title} · CSS Playgrounds` %></title>
 <% if (typeof description !== "undefined") { -%>
     <meta name="description" content="<%= description %>">
 <% } -%>
+    <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/shared/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400..900;1,400..700&display=swap">
 <% if (_tour) { -%>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css">
 <% } -%>
@@ -107,5 +109,14 @@
         </button>
       </div>
 
-      <h1 class="app__title"><%= title %></h1>
+<% if (_home) { -%>
+      <%# The wordmark: "{ css }" over "playgrounds", the "o" a slider knob. Read as the title. %>
+      <h1 class="app__title wordmark">
+        <span class="sr-only"><%= title %></span>
+        <span class="wordmark__css" aria-hidden="true">{ css }</span>
+        <span class="wordmark__word app__title-text" aria-hidden="true">playgr<span class="wordmark__knob"></span>unds</span>
+      </h1>
+<% } else { -%>
+      <h1 class="app__title"><span class="app__title-text"><%= title %></span></h1>
+<% } -%>
 

@@ -11,6 +11,14 @@ html:has(.toc) {
 }
 
 /* Hangs off the panel's right edge, full height, so the list can stick while the page scrolls */
+/* From 1200px wide (a 14" laptop is ~1512px), the panel keeps room for the menu on its right: it gets a bit
+   narrower and shifts left, so panel and menu sit centred together. Narrower screens: no menu. */
+.app:has(.toc) {
+  @media (width >= 1200px) {
+    --app-aside: calc(160px + var(--spacing-7)); /* the menu's width + its gap */
+  }
+}
+
 .toc {
   --_toc-display: none;
 
@@ -20,8 +28,7 @@ html:has(.toc) {
   display: var(--_toc-display);
   width: 160px;
 
-  @media (width >= 1800px) {
-    /* Only where there's room beside the widest panels (1440px) */
+  @media (width >= 1200px) {
     --_toc-display: block;
   }
 }

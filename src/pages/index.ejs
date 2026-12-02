@@ -12,6 +12,7 @@
   //   cats   its categories for the filters (space-separated; a tile can be in several)
   //   added  when it was added (sort: Newest first)
   //   isNew  shows a "New" badge on the tile; remove it once the playground isn't new any more
+  //   limited  the main feature isn't Baseline yet: a short label of where it works (remove once it is)
   const tiles = {
     clamp: { cats: "text", added: "2026-11-26" },
     siblings: { cats: "values", added: "2026-11-26" },
@@ -24,16 +25,18 @@
     "scroll-carousel": { cats: "components", added: "2026-11-27" },
     "optical-pills": { cats: "components text", added: "2026-11-28" },
     progress: { cats: "values", added: "2026-12-02", isNew: true },
-    shapes: { cats: "colour", added: "2026-12-02", isNew: true },
-    "gap-lines": { cats: "layout", added: "2026-12-02", isNew: true },
+    shapes: { cats: "colour", added: "2026-12-02", isNew: true, limited: "Corners: Chrome & Edge" },
+    "gap-lines": { cats: "layout", added: "2026-12-02", isNew: true, limited: "Chrome & Edge only" },
     colour: { cats: "colour", added: "2026-12-02", isNew: true },
-    underlines: { cats: "text", added: "2026-12-02", isNew: true },
+    underlines: { cats: "text", added: "2026-12-02", isNew: true, limited: "Not in Safari yet" },
     accordion: { cats: "components", added: "2026-12-02", isNew: true },
   };
   const count = (id) => Object.values(tiles).filter((t) => t.cats.split(" ").includes(id)).length;
   // The <li> attributes and the badge for one tile
   const item = (slug) => `data-cat="${tiles[slug].cats}" data-added="${tiles[slug].added}"`;
-  const badge = (slug) => (tiles[slug].isNew ? `<span class="tile__badge">New</span>` : "");
+  const badge = (slug) =>
+    (tiles[slug].isNew ? `<span class="tile__badge">New</span>` : "") +
+    (tiles[slug].limited ? `<span class="tile__support" title="Not Baseline yet">${tiles[slug].limited}</span>` : "");
 -%>
 <%- include("/partials/head", {
   title: "CSS Playgrounds",

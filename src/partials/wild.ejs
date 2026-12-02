@@ -4,6 +4,8 @@
   examples  [{ id, title, text, css, html, control?, wide? }]
     css       the example's CSS. Printed twice: as the <style> that runs the demo, and as the code people copy,
               so the demo always runs on exactly the code shown. Self-contained (own colours, light-dark()).
+    parts     optional, instead of css: [{ title, text?, css }], shown as separate code boxes in the dialog
+              (e.g. "what makes it work" and "the look"); the demo runs on all of them joined.
     html      the example's markup
     text      one or two sentences (HTML allowed)
     wide      true = the card spans the whole row (for examples that need room, e.g. container-based)
@@ -22,9 +24,11 @@
           <p class="wild__text">Where you'd use it in a product. Each example runs on the CSS under it: open it, copy it, paste it.</p>
         </div>
         <div class="wild__list">
-<% examples.forEach((ex) => { -%>
+<% examples.forEach((ex) => {
+     const parts = ex.parts || [{ css: ex.css }];
+     const allCss = parts.map((part) => part.css).join("\n\n"); -%>
           <article class="wild-card<%= ex.wide ? " wild-card--wide" : "" %>" id="wild-<%= ex.id %>">
-            <style><%- ex.css %></style>
+            <style><%- allCss %></style>
             <div class="wild-card__head">
               <h3 class="wild-card__title"><%= ex.title %></h3>
               <p class="wild-card__text"><%- ex.text %></p>
@@ -55,11 +59,23 @@
                   <button class="wild-dialog__action wild-dialog__close tip tip--end" type="button" commandfor="wild-<%= ex.id %>-dialog" command="close" aria-label="Close"><span class="wild-dialog__close-icon" aria-hidden="true"></span></button>
                 </div>
               </div>
-              <div class="wild-dialog__code-box">
-                <button class="wild-dialog__copy card__button--icon tip tip--end" type="button" data-copy="wild-<%= ex.id %>-code" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
-                <div class="wild-dialog__body">
-                  <pre class="card__code wild-dialog__code"><code id="wild-<%= ex.id %>-code"><%= ex.css %></code></pre>
+              <div class="wild-dialog__parts">
+<% parts.forEach((part, i) => { const codeId = `wild-${ex.id}-code${parts.length > 1 ? `-${i + 1}` : ""}`; -%>
+<% if (part.title) { -%>
+                <div class="wild-dialog__part-head">
+                  <h5 class="wild-dialog__part-title"><span class="wild-dialog__part-number"><%= i + 1 %></span><%= part.title %></h5>
+<% if (part.text) { -%>
+                  <p class="wild-dialog__part-text"><%= part.text %></p>
+<% } -%>
                 </div>
+<% } -%>
+                <div class="wild-dialog__code-box">
+                  <button class="wild-dialog__copy card__button--icon tip tip--end" type="button" data-copy="<%= codeId %>" aria-label="Copy<%= part.title ? ` ${part.title}` : "" %>"><span class="card__icon" aria-hidden="true"></span></button>
+                  <div class="wild-dialog__body">
+                    <pre class="card__code wild-dialog__code"><code id="<%= codeId %>"><%= part.css %></code></pre>
+                  </div>
+                </div>
+<% }) -%>
               </div>
               <p class="wild-dialog__hint">Esc or a click outside closes it</p>
             </dialog>
