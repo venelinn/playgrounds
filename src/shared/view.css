@@ -202,27 +202,22 @@
   }
 }
 
-/* The ready prompt, with Copy on the right */
+/* "Ask for it": the label on top with Copy beside it, the ready prompt under it in the code font, and a hint
+   on what it's for */
 .for-designers__ask {
-  --_ask-columns: auto minmax(0, 1fr) auto;
-  --_ask-areas: "label prompt copy";
-
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: var(--_ask-columns);
-  grid-template-areas: var(--_ask-areas);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "label copy"
+    "prompt prompt"
+    "hint hint";
   align-items: center;
   gap: var(--spacing-2) var(--spacing-3);
-  padding: var(--spacing-2) var(--spacing-2) var(--spacing-2) var(--spacing-4);
+  padding: var(--spacing-3) var(--spacing-3) var(--spacing-3-5) var(--spacing-4);
   border-radius: 12px;
   background: var(--field);
   box-shadow: inset 0 0 0 1px var(--line);
-
-  /* Narrow: the label on its own line, the prompt under it, Copy beside the label */
-  @media (width < 760px) {
-    --_ask-columns: minmax(0, 1fr) auto;
-    --_ask-areas: "label copy" "prompt prompt";
-  }
 
   & .card__button--icon {
     grid-area: copy;
@@ -231,13 +226,20 @@
 
 .for-designers__ask-label {
   grid-area: label;
-  font: var(--type-title);
 }
 
 .for-designers__prompt {
   grid-area: prompt;
   margin: 0;
-  font: 400 var(--text-md) / 1.55 var(--font-mono);
+  color: var(--text);
+  font: 400 var(--text-md) / 1.6 var(--font-mono);
+}
+
+.for-designers__hint {
+  grid-area: hint;
+  margin: 0;
+  color: var(--text-muted);
+  font: var(--type-note);
 }
 
 /* ---------- Code sections: invisible in the builder view, one bar in the designer view ---------- */

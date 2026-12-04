@@ -36,8 +36,9 @@ const promptId = `ask-${slug}`;
     <p class="for-designers__text">{freeWithIt}</p>
   </div>
   <div class="for-designers__ask">
-    <span class="for-designers__ask-label">Ask for it</span>
+    <h3 class="for-designers__label for-designers__ask-label">Ask for it</h3>
+    <button class="card__button card__button--icon tip tip--end" type="button" data-copy-text={promptId} aria-label="Copy the prompt"><span class="card__icon" aria-hidden="true"></span></button>
     <p class="for-designers__prompt" id={promptId}>{askForIt}</p>
-    <button class="card__button card__button--icon tip tip--end" type="button" data-copy-text={promptId} aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+    <p class="for-designers__hint">Paste it into an AI tool or a ticket, so you get this version, not the basic one.</p>
   </div>
 </section>
