@@ -29,7 +29,7 @@ const { title, intro, sample = "Your next getaway starts here" } = Astro.props;
     { id: "code", label: "CSS and scale" },
   ]}
 >
-  <p class="app__intro">{intro}</p>
+  <p class="app__intro" slot="intro">{intro}</p>
 
   <div class="controls" id="settings">
     <div class="control">

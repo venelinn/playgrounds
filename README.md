@@ -77,11 +77,12 @@ src/
   pages/            One file per page (the routes): clamp.astro → dist/clamp/index.html, index.astro → the gallery
     brands/         westjet.astro → dist/brands/westjet/index.html
   layouts/
-    Playground.astro  Every page: <head>, fonts, theme script, back link, tour + theme buttons, <h1>,
-                      the "Browser support" panel, references, footer
+    Playground.astro  Every page: <head>, fonts, theme script, the header ("‹ All playgrounds", reset / tour / theme,
+                      the title, the intro slot, "Show it for"), the "Browser support" panel, references, footer
     Brand.astro       A brand type-scale page (uses Playground)
   components/
     Control.astro     Slider + number box
+    HeaderActions.astro The round buttons top right: reset, walkthrough, theme
     WildSection.astro "In the wild" section; put WildExample components inside
     WildExample.astro One In the wild example: live demo, "Show CSS" dialog with the exact CSS (and JS) it runs on
     VideoDialog.astro The explainer video in a dialog; the layout's `video` prop adds a play button next to the
@@ -141,7 +142,7 @@ import "../playgrounds/clamp/style.css";
   features={[{ feature: "min-max-clamp", test: "width: clamp(1px, 1vw, 2px)", caniuse: "clamp", mdn: "https://…" }]}
   references={[{ title: "Article title", url: "https://…", source: "Author · Site" }]}
 >
-  <p class="app__intro">…</p>
+  <p class="app__intro" slot="intro">…</p> <!-- goes in the header, under the title -->
 
   <div class="controls" id="settings">
     <Control id="min" label="Min" min={8} max={80} step={1} value={20} unit="px" />
@@ -175,7 +176,7 @@ import faq from "../playgrounds/accordion/examples/faq.css?raw";
 
 1. Create `src/pages/my-thing.astro` and `src/playgrounds/my-thing/` with `style.css` and `script.js`.
 2. Wrap the page in the `Playground` layout (title, description, nav; import `../shared/controls.css` if it has sliders). The layout adds the back link, theme toggle and the theme script.
-3. Use `.app__intro` for the intro (set `--app-width` in the page CSS if needed) and the `Control` component for sliders.
+3. Use `<p class="app__intro" slot="intro">` for the intro (the layout puts it in the header, under the title) (set `--app-width` in the page CSS if needed) and the `Control` component for sliders.
 4. Use only the color tokens from `shared/base.css`, so light and dark both work.
 5. Add a "Browser support" panel: import `../shared/compat.css` and `../shared/compat.js`, and pass `features` to the layout (`feature` is the webstatus.dev feature ID; see the comment at the top of `compat.js`). Add the feature to its saved copy too.
 6. Optional walkthrough: pass `tour`, import `../shared/tour.css` and `../shared/tour.js`, and call `window.setupTour({ key, steps })` from the page script (see `siblings/script.js`).
@@ -183,6 +184,20 @@ import faq from "../playgrounds/accordion/examples/faq.css?raw";
 8. Write its `guide.md` (copy any other playground's: where designers use it, what they can ask for, what comes free, a ready prompt), pass `views` to the layout, put `<ForDesigners slug="my-thing" />` after the intro and wrap the code section in `<ForDevelopers>`.
 9. Write its `README.md` and specs in `src/playgrounds/my-thing/docs/specs/`.
 10. Run `pnpm lint` and `pnpm build`, and fix anything they report.
+
+## The AI skill
+
+`skill/css-playgrounds/` is a skill for the team's AI assistant (Claude Code, and any tool that reads Markdown
+instructions): which modern CSS to use, the code that works, the pitfalls, and browser support checked against
+WestJet's targets. It's generated, so it never drifts from the playgrounds:
+
+```sh
+pnpm skill    # src/playgrounds/*/guide.md + live webstatus.dev data → skill/css-playgrounds/
+```
+
+Each playground's `guide.md` is the one source: its frontmatter is the designer copy (the "I design" view), its body
+the notes for the AI. A guide with notes becomes a file in `skill/css-playgrounds/features/`. To use the skill in
+Claude Code, copy `skill/css-playgrounds/` into a project's `.claude/skills/` (or `~/.claude/skills/` for all projects).
 
 ## Browser support data
 

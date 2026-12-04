@@ -415,23 +415,13 @@ body {
 }
 
 .app__title {
-  /* room for the corner buttons: two on a side (help + theme) by default; pages with one per side
-     set --app-title-gutter to one button + spacing */
+  /* Centred with room for the corner buttons on the home page; a playground's header sets it flush left
+     (--_title-align, --app-title-gutter: 0) */
   --_title-gutter: var(--app-title-gutter, calc(var(--action-size) * 2 + var(--spacing-3)));
-  --_title-drop: 0px;
 
   margin: 0;
   padding-inline: var(--_title-gutter);
-  padding-block-start: var(--_title-drop);
-  text-align: center;
-
-  /* Phones: a long title doesn't fit between the corner buttons, so it goes under them, full width */
-  .app:has(.app__nav) & {
-    @media (width < 640px) {
-      --_title-gutter: 0px;
-      --_title-drop: calc(var(--action-size) + var(--spacing-3));
-    }
-  }
+  text-align: var(--_title-align, center);
 }
 
 /* The gradient sits on the text itself (an inline span), so a short title still shows all of it;
@@ -466,9 +456,9 @@ body {
 }
 
 .app__intro {
-  max-width: 90ch;
-  margin: calc(var(--spacing-1-5) * -1) auto var(--spacing-1);
-  text-align: center;
+  max-width: var(--_intro-width, 90ch);
+  margin: var(--_intro-margin, calc(var(--spacing-1-5) * -1) auto var(--spacing-1));
+  text-align: var(--_intro-align, center);
   font: var(--type-body);
   color: var(--text-muted);
   text-wrap: pretty;
@@ -491,7 +481,7 @@ body {
 /* ---------- Corner buttons (theme toggle, help, back) ---------- */
 
 .app__actions {
-  position: absolute;
+  position: var(--_actions-position, absolute);
   inset-block-start: clamp(var(--spacing-3), 2.5vw, var(--spacing-5-5));
   inset-inline-end: clamp(var(--spacing-3), 2.5vw, var(--spacing-5-5));
   display: flex;
@@ -640,11 +630,77 @@ body {
   --_icon-display: block;
 }
 
-/* Top-left "back to all playgrounds" button; same look as .app__action */
-.app__nav {
-  position: absolute;
-  inset-block-start: clamp(var(--spacing-3), 2.5vw, var(--spacing-5-5));
-  inset-inline-start: clamp(var(--spacing-3), 2.5vw, var(--spacing-5-5));
+/* ---------- A playground's header ----------
+   On top: "‹ All playgrounds" on the left, the round buttons on the right. Under them: the title (and the video
+   pill) with the intro under it, left-aligned, and "Show it for" on the right, level with the intro's last line.
+   Phones: one column, "Show it for" under the intro. */
+.app__head {
+  --_title-align: start;
+  --app-title-gutter: 0px;
+  --_intro-align: start;
+  --_intro-width: 95ch;
+  --_intro-margin: 0;
+  --_actions-position: static;
+
+  display: grid;
+  gap: var(--spacing-5);
+}
+
+.app__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+}
+
+/* "‹ All playgrounds": a quiet pill, the round buttons' outline and height */
+.app__back {
+  --_back-bg: transparent;
+  --_back-color: var(--text-muted);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1-5);
+  block-size: var(--action-size);
+  padding-inline: var(--spacing-2-5) var(--spacing-3-5);
+  border-radius: 999px;
+  background: var(--_back-bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--_back-color);
+  font: var(--type-label);
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    --_back-bg: var(--card);
+    --_back-color: var(--text);
+  }
+}
+
+.app__hero {
+  --_hero-columns: minmax(0, 1fr) auto;
+
+  display: grid;
+  grid-template-columns: var(--_hero-columns);
+  align-items: end;
+  gap: var(--spacing-4) var(--spacing-8);
+  margin-bottom: var(--spacing-4);
+
+  @media (width < 760px) {
+    --_hero-columns: minmax(0, 1fr);
+  }
+}
+
+.app__lead {
+  display: grid;
+  min-width: 0;
+}
+
+.app__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-2) var(--spacing-3-5);
 }
 
 .app__icon--back {

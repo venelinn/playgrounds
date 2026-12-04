@@ -21,7 +21,12 @@ for (const input of document.querySelectorAll("[data-wild-var], [data-wild-count
         else if (i >= n && item.isConnected) item.remove();
       });
     }
-    if (output) output.textContent = !unit ? input.value : "prefix" in input.dataset ? `${unit}${input.value}` : `${input.value} ${unit}`;
+    if (output)
+      output.textContent = !unit
+        ? input.value
+        : "prefix" in input.dataset
+          ? `${unit}${input.value}`
+          : `${input.value} ${unit}`;
   };
   input.addEventListener("input", show);
   show();

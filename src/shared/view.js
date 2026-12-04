@@ -14,9 +14,14 @@ function show(view) {
   for (const section of codeSections) section.open = view !== "design";
 }
 
+// Switching runs as a view transition: the guide box fades in or out and the sections under it slide, instead of
+// jumping (the names are set in view.css while it runs). Instant where reduced motion is asked for or unsupported.
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
 for (const input of inputs) {
   input.addEventListener("change", () => {
-    show(input.value);
+    if (document.startViewTransition && !calm.matches) document.startViewTransition(() => show(input.value));
+    else show(input.value);
     try {
       localStorage.setItem(VIEW_KEY, input.value);
     } catch {}

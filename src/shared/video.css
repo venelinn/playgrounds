@@ -1,70 +1,44 @@
-/* Explainer videos: a big play button next to the page title (a preview card on hover or focus), a link at the top
-   of the "On this page" sidebar, and the video in the site's dialog (.wild-dialog, shared/wild.css).
+/* Explainer videos: a "Watch the video" pill beside the page title (a preview card on hover or focus), a link under
+   the "On this page" sidebar, and the video in the site's dialog (.wild-dialog, shared/wild.css).
    Markup: layouts/Playground.astro (prop `video`) and components/VideoDialog.astro. Script: shared/video.js. */
 
-/* ---------- The play button: right of the title (anchor positioning keeps the title centred) ----------
-   On phones there's no room beside the title: it sits under it as "▶ Watch it · 52 s". Same where anchor
-   positioning isn't supported. */
+/* ---------- "▶ Watch the video": a pill beside the title ----------
+   In the title row (layouts/Playground.astro), so it wraps under the title when there's no room. */
 
 .title-play {
-  --_play-size: var(--spacing-12);
-  --_play-position: absolute;
-  --_play-gap: var(--spacing-4);
-  --_play-text: none;
-  --_play-scale: 1;
-  --_play-justify: start; /* beside the title: hug it */
+  --_play-bg: --transparent(var(--accent), 10%);
+  --_play-line: --transparent(var(--accent), 35%);
 
-  position: var(--_play-position);
-  position-anchor: --page-title;
-  position-area: right center;
   anchor-name: --title-play;
-  justify-self: var(--_play-justify);
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-2);
-  margin: 0 0 0 var(--_play-gap);
-  padding: 0;
+  padding: var(--spacing-1) var(--spacing-3-5) var(--spacing-1) var(--spacing-1); /* the dot sits evenly in the round end */
   border: 0;
   border-radius: 999px;
-  background: none;
+  background: var(--_play-bg);
+  box-shadow: inset 0 0 0 1px var(--_play-line);
   color: var(--text);
   font: var(--type-label);
   cursor: pointer;
 
   &:hover,
   &:focus-visible {
-    --_play-scale: 1.08;
-  }
-
-  @media (width < 640px) {
-    --_play-size: var(--action-size);
-    --_play-position: static;
-    --_play-gap: 0;
-    --_play-text: inline;
-    --_play-justify: center; /* under the title: centred */
-  }
-
-  @supports not (position-anchor: --a) {
-    --_play-position: static;
-    --_play-gap: 0;
-    --_play-text: inline;
-    --_play-justify: center;
+    --_play-bg: --transparent(var(--accent), 18%);
+    --_play-line: --transparent(var(--accent2), 50%);
   }
 }
 
+/* the round play dot, in the title's gradient */
 .title-play__icon {
   position: relative;
-  inline-size: var(--_play-size);
-  block-size: var(--_play-size);
+  inline-size: var(--spacing-6);
+  block-size: var(--spacing-6);
   border-radius: 50%;
   background: var(--title-gradient);
-  box-shadow: 0 10px 24px -10px --transparent(var(--accent2), 70%);
-  scale: var(--_play-scale);
 
+  /* a soft ring that pulses three times when the page opens, to say "watch me" */
   @media (prefers-reduced-motion: no-preference) {
-    transition: scale 0.2s ease;
-
-    /* a soft ring that pulses three times when the page opens, to say "watch me" */
     &::before {
       content: "";
       position: absolute;
@@ -81,8 +55,13 @@
   }
 
   to {
-    box-shadow: 0 0 0 16px --transparent(var(--accent), 0%);
+    box-shadow: 0 0 0 12px --transparent(var(--accent), 0%);
   }
+}
+
+.title-play__length {
+  color: var(--text-muted);
+  font: var(--type-note);
 }
 
 /* the play triangle (also the sidebar link's) */
@@ -124,7 +103,7 @@
   translate: 0 var(--_peek-shift);
   pointer-events: none;
 
-  .title-play:is(:hover, :focus-visible) + & {
+  .app:has(.title-play:is(:hover, :focus-visible)) & {
     --_peek-opacity: 1;
     --_peek-shift: 0;
   }
@@ -135,8 +114,8 @@
       translate 0.18s ease;
   }
 
-  /* where the button sits under the title (phones, no anchor positioning) the preview isn't needed */
-  @media (width < 640px) {
+  /* phones have no hover; and without anchor positioning it couldn't sit under the pill */
+  @media (hover: none) {
     --_peek-display: none;
   }
 

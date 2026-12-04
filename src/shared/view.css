@@ -1,24 +1,32 @@
-/* "I design / I build": the switch under the title (components/ViewSwitch.astro), "What this means for your designs"
+/* "I design / I build": the switch in a playground's header (components/ViewSwitch.astro), "What this means for your designs"
    (components/ForDesigners.astro) and the code sections that fold away for designers (components/ForDevelopers.astro).
    <html data-view="design"> is the designer view; anything else is the builder view, which is the page as it always was.
    Script: shared/view.js. Loaded by layouts/Playground.astro on pages that have a guide. */
 
-/* ---------- The switch: "Show it for" and two options in one pill, under the title ---------- */
+/* ---------- The switch: "Show it for" over two options in one pill ----------
+   In a playground's header (layouts/Playground.astro): right of the intro, or under it on phones. */
 
 .view-switch {
+  --_switch-align: end;
+
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-2) var(--spacing-2-5);
-  margin: calc(var(--spacing-1-5) * -1) 0 var(--spacing-1-5);
+  flex-direction: column;
+  align-items: var(--_switch-align);
+  gap: var(--spacing-2);
+  margin: 0;
   padding: 0;
   border: 0;
+
+  @media (width < 760px) {
+    --_switch-align: start;
+  }
 }
 
 .view-switch__label {
   color: var(--text-muted);
-  font: var(--type-note);
+  font: var(--type-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* the chosen option in the title's gradient */
@@ -304,5 +312,21 @@
 
   &::after {
     content: var(--_toggle-text);
+  }
+}
+
+/* ---------- Switching views: everything moves instead of jumping ----------
+   shared/view.js runs the switch as a view transition. While it runs, each block of the page gets its own name
+   (match-element), so the guide box fades in or out, the code folds, and the sections under them slide to their
+   new place. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:active-view-transition .app > :not(.toc, dialog, script, .title-play__peek) {
+    view-transition-name: match-element;
+    view-transition-class: view-part;
+  }
+
+  ::view-transition-group(*.view-part) {
+    animation-duration: 0.4s;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 }

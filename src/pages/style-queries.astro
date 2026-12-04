@@ -64,7 +64,7 @@ const SIDEBAR = [
     },
   ]}
 >
-  <p class="app__intro">
+  <p class="app__intro" slot="intro">
     Usually a card's look is a class on the card, like <code>.deal--compact</code>, added to every card by hand.
     With style queries the <strong>area</strong> holds a setting, <code>--deal-density: compact</code>, and every card
     inside reacts to it with <code>@container style(…)</code>. Same HTML everywhere: the area decides.

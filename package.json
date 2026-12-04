@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
-    "format": "biome format --write ."
+    "format": "biome format --write .",
+    "skill": "node scripts/build-skill.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
