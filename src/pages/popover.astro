@@ -1,5 +1,7 @@
 ---
 import Control from "../components/Control.astro";
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
 import WildExample from "../components/WildExample.astro";
 import WildSection from "../components/WildSection.astro";
 import Playground from "../layouts/Playground.astro";
@@ -20,6 +22,7 @@ import "../playgrounds/popover/style.css";
 
 <Playground
   title="Popover"
+  views
   description="Native popovers positioned with CSS anchor positioning: placements, flipping, animation, no JavaScript needed."
   appClass="popover-playground"
   appId="app"
@@ -69,6 +72,8 @@ import "../playgrounds/popover/style.css";
     <strong>anchor positioning</strong> places it next to its button. When there isn't room, it
     <strong>flips</strong> to the other side by itself.
   </p>
+
+  <ForDesigners slug="popover" />
   <p class="warning" id="support-note" role="status" hidden></p>
 
   <div class="controls" id="settings">
@@ -124,6 +129,7 @@ import "../playgrounds/popover/style.css";
     </div>
   </section>
 
+  <ForDevelopers>
   <div class="compare" id="code">
     <div class="card">
       <div class="card__head">
@@ -140,6 +146,7 @@ import "../playgrounds/popover/style.css";
       <pre class="card__code"><code id="css-code"></code></pre>
     </div>
   </div>
+  </ForDevelopers>
 
   <section class="stage" aria-labelledby="matrix-title" id="placements">
     <div class="stage__bar">

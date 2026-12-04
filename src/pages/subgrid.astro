@@ -1,5 +1,7 @@
 ---
 import Control from "../components/Control.astro";
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
 import Playground from "../layouts/Playground.astro";
 import "../shared/controls.css";
 import "../shared/compat.css";
@@ -11,6 +13,7 @@ import "../playgrounds/subgrid/style.css";
 
 <Playground
   title="Subgrid"
+  views
   description="Line up the parts of cards and form fields with CSS subgrid."
   appClass="subgrid-playground"
   tour
@@ -43,6 +46,8 @@ import "../playgrounds/subgrid/style.css";
     own, so the parts <strong>line up</strong> across the row. Click any title or text to edit it and watch the row
     adjust.
   </p>
+
+  <ForDesigners slug="subgrid" />
 
   <div class="controls" id="settings">
     <Control id="cols" label="Max columns" min={1} max={6} step={1} value={4} />
@@ -80,6 +85,7 @@ import "../playgrounds/subgrid/style.css";
     </div>
   </section>
 
+  <ForDevelopers>
   <div class="subgrid-info" id="how-it-works">
     <div class="card">
       <div class="card__head">How it works</div>
@@ -129,6 +135,7 @@ import "../playgrounds/subgrid/style.css";
       <pre class="card__code code-switch__panel code-switch__panel--react"><code id="react-code"></code></pre>
     </div>
   </div>
+  </ForDevelopers>
 
   <section class="stage stage--form" aria-labelledby="form-title" id="form-columns">
     <div class="stage__bar">

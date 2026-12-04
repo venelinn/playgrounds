@@ -1,5 +1,7 @@
 ---
 import Control from "../components/Control.astro";
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
 import Playground from "../layouts/Playground.astro";
 import "../shared/controls.css";
 import "../shared/compat.css";
@@ -15,6 +17,7 @@ const SLIDES = ["Lisbon", "Kyoto", "Reykjavík", "Cancún", "Rome", "Banff", "Pu
 
 <Playground
   title="Scroll Carousel"
+  views
   description="A carousel with native CSS scroll snap, arrows and dots. Tune its --scroll-carousel-* variables and copy the CSS and HTML."
   appClass="sc-playground"
   tour
@@ -47,6 +50,8 @@ const SLIDES = ["Lisbon", "Kyoto", "Reykjavík", "Cancún", "Rome", "Banff", "Pu
     <code>scroll-snap</code>, plus arrows and dots. Everything you see here is set with
     <code>--scroll-carousel-*</code> variables. Change them, swipe or click through, then copy the CSS and HTML.
   </p>
+
+  <ForDesigners slug="scroll-carousel" />
 
   <p class="sc-note" role="note">
     <strong>This is a playground.</strong> CSS does the layout and the snapping; a few lines of JavaScript run the
@@ -153,6 +158,7 @@ const SLIDES = ["Lisbon", "Kyoto", "Reykjavík", "Cancún", "Rome", "Banff", "Pu
     </div>
   </section>
 
+  <ForDevelopers>
   <div class="compare" id="code">
     <div class="card">
       <div class="card__head">
@@ -186,6 +192,7 @@ const SLIDES = ["Lisbon", "Kyoto", "Reykjavík", "Cancún", "Rome", "Banff", "Pu
       <p class="sc-extras-intro">Often asked for, and best left out: looping, autoplay. Also not here: mouse drag, pinch zoom.</p>
     </div>
   </div>
+  </ForDevelopers>
 
   <script>
     import "../shared/compat.js";

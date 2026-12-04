@@ -1,6 +1,7 @@
 ---
 import Control from "../components/Control.astro";
-import VideoButton from "../components/VideoButton.astro";
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
 import Playground from "../layouts/Playground.astro";
 import portrait from "../shared/videos/container-queries.mp4?url";
 import poster from "../shared/videos/container-queries-landscape.jpg?url";
@@ -40,6 +41,8 @@ const card = () => `
 
 <Playground
   title="Container Queries"
+  views
+  video={{ src: landscape, portrait, poster, title: "Container queries in 52 seconds", length: "52 seconds" }}
   description="The same card in a sidebar, a grid and a full-width section: each one picks its layout from its own width, not the screen."
   appClass="containers-playground"
   tour
@@ -67,19 +70,13 @@ const card = () => `
     },
   ]}
 >
-  <VideoButton
-    id="explainer"
-    src={landscape}
-    portrait={portrait}
-    poster={poster}
-    label="Watch it in 52 seconds"
-    title="Container queries in 52 seconds"
-  />
   <p class="app__intro">
     Screen breakpoints tell a component how big the <strong>screen</strong> is. A container query tells it how much
     <strong>space it has</strong>. Below, the same card sits in four places on one page, and each one picks
     <em>compact</em>, <em>intermediate</em> or <em>expanded</em> from its own width.
   </p>
+
+  <ForDesigners slug="container-queries" />
 
   <div class="groups" id="settings">
     <fieldset class="group group--mode">
@@ -159,6 +156,7 @@ const card = () => `
     <style is:inline id="live-css"></style>
   </section>
 
+  <ForDevelopers>
   <div class="compare" id="code">
     <div class="card">
       <div class="card__head">
@@ -187,6 +185,7 @@ const card = () => `
       </ul>
     </div>
   </div>
+  </ForDevelopers>
 
   <script>
     import "../shared/compat.js";

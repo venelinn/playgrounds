@@ -1,48 +1,220 @@
-/* Explainer videos (components/VideoButton.astro): a "Watch" pill under the page title, and the video in the site's
-   dialog (.wild-dialog, shared/wild.css; this file only sizes it for a portrait video). */
+/* Explainer videos: a big play button next to the page title (a preview card on hover or focus), a link at the top
+   of the "On this page" sidebar, and the video in the site's dialog (.wild-dialog, shared/wild.css).
+   Markup: layouts/Playground.astro (prop `video`) and components/VideoDialog.astro. Script: shared/video.js. */
 
-.video-button {
-  --_button-bg: transparent;
-  --_dot: var(--spacing-5-5);
-  --_py: var(--spacing-1);
+/* ---------- The play button: right of the title (anchor positioning keeps the title centred) ----------
+   On phones there's no room beside the title: it sits under it as "▶ Watch it · 52 s". Same where anchor
+   positioning isn't supported. */
 
-  display: flex;
+.title-play {
+  --_play-size: var(--spacing-12);
+  --_play-position: absolute;
+  --_play-gap: var(--spacing-4);
+  --_play-text: none;
+  --_play-scale: 1;
+  --_play-justify: start; /* beside the title: hug it */
+
+  position: var(--_play-position);
+  position-anchor: --page-title;
+  position-area: right center;
+  anchor-name: --title-play;
+  justify-self: var(--_play-justify);
+  display: inline-flex;
   align-items: center;
   gap: var(--spacing-2);
-  inline-size: fit-content;
-  margin: calc(var(--spacing-1-5) * -1) auto var(--spacing-3-5);
-  padding: var(--_py) var(--spacing-3-5) var(--_py) var(--_py); /* the dot sits evenly in the round end */
+  margin: 0 0 0 var(--_play-gap);
+  padding: 0;
   border: 0;
-  border-radius: calc(var(--_dot) / 2 + var(--_py));
-  background: var(--_button-bg);
-  box-shadow: inset 0 0 0 1px var(--line);
+  border-radius: 999px;
+  background: none;
   color: var(--text);
   font: var(--type-label);
   cursor: pointer;
 
   &:hover,
   &:focus-visible {
-    --_button-bg: --transparent(var(--accent), 12%);
+    --_play-scale: 1.08;
+  }
+
+  @media (width < 640px) {
+    --_play-size: var(--action-size);
+    --_play-position: static;
+    --_play-gap: 0;
+    --_play-text: inline;
+    --_play-justify: center; /* under the title: centred */
+  }
+
+  @supports not (position-anchor: --a) {
+    --_play-position: static;
+    --_play-gap: 0;
+    --_play-text: inline;
+    --_play-justify: center;
   }
 }
 
-/* The round play dot, in the title's gradient */
-.video-button__play {
+.title-play__icon {
   position: relative;
-  inline-size: var(--_dot);
-  block-size: var(--_dot);
+  inline-size: var(--_play-size);
+  block-size: var(--_play-size);
   border-radius: 50%;
   background: var(--title-gradient);
+  box-shadow: 0 10px 24px -10px --transparent(var(--accent2), 70%);
+  scale: var(--_play-scale);
 
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--on-accent);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 7.5v9l7-4.5z'/%3E%3C/svg%3E")
-      center / 100% no-repeat;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: scale 0.2s ease;
+
+    /* a soft ring that pulses three times when the page opens, to say "watch me" */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      animation: title-play-pulse 2.2s ease-out 0.8s 3;
+    }
   }
 }
+
+@keyframes title-play-pulse {
+  from {
+    box-shadow: 0 0 0 0 --transparent(var(--accent), 55%);
+  }
+
+  to {
+    box-shadow: 0 0 0 16px --transparent(var(--accent), 0%);
+  }
+}
+
+/* the play triangle (also the sidebar link's) */
+.title-play__icon::after,
+.toc__video-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--on-accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 7.5v9l7-4.5z'/%3E%3C/svg%3E")
+    center / 100% no-repeat;
+}
+
+.title-play__text {
+  display: var(--_play-text);
+}
+
+/* The preview: a still from the video under the button, while it's hovered or focused */
+.title-play__peek {
+  --_peek-display: grid;
+  --_peek-opacity: 0;
+  --_peek-shift: var(--spacing-1-5);
+
+  position: absolute;
+  z-index: 3;
+  position-anchor: --title-play;
+  position-area: bottom center;
+  display: var(--_peek-display);
+  gap: var(--spacing-2);
+  inline-size: 260px;
+  margin-block-start: var(--spacing-2-5);
+  padding: var(--spacing-2);
+  border-radius: 14px;
+  background: var(--field);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 20px 40px -18px var(--shadow);
+  opacity: var(--_peek-opacity);
+  translate: 0 var(--_peek-shift);
+  pointer-events: none;
+
+  .title-play:is(:hover, :focus-visible) + & {
+    --_peek-opacity: 1;
+    --_peek-shift: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 0.18s ease,
+      translate 0.18s ease;
+  }
+
+  /* where the button sits under the title (phones, no anchor positioning) the preview isn't needed */
+  @media (width < 640px) {
+    --_peek-display: none;
+  }
+
+  @supports not (position-anchor: --a) {
+    --_peek-display: none;
+  }
+}
+
+.title-play__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 9px;
+}
+
+.title-play__caption {
+  display: grid;
+  padding-inline: var(--spacing-1);
+  color: var(--text-muted);
+  font: var(--type-note);
+
+  & strong {
+    color: var(--text);
+    font: var(--type-label);
+  }
+}
+
+/* ---------- The sidebar link, under "On this page" ----------
+   The sidebar is narrow: the name on one line, the length under it */
+
+.toc__video {
+  --_toc-video-bg: --transparent(var(--accent), 10%);
+
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2-5);
+  inline-size: 100%;
+  margin-block-start: var(--spacing-3);
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 0;
+  border-radius: 12px;
+  background: var(--_toc-video-bg);
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    --_toc-video-bg: --transparent(var(--accent), 18%);
+  }
+}
+
+.toc__video-icon {
+  position: relative;
+  flex: none;
+  inline-size: var(--spacing-7);
+  block-size: var(--spacing-7);
+  border-radius: 50%;
+  background: var(--title-gradient);
+}
+
+.toc__video-text {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.toc__video-label {
+  font: var(--type-label);
+  white-space: nowrap;
+}
+
+.toc__video-length {
+  color: var(--text-muted);
+  font: var(--type-note);
+}
+
+/* ---------- The dialog ---------- */
 
 /* The dialog fits the video: as tall as the window allows (the head and hint take --_video-chrome),
    never wider than the screen. On short screens the hint goes, so the video gets that room. */

@@ -1,0 +1,308 @@
+/* "I design / I build": the switch under the title (components/ViewSwitch.astro), "What this means for your designs"
+   (components/ForDesigners.astro) and the code sections that fold away for designers (components/ForDevelopers.astro).
+   <html data-view="design"> is the designer view; anything else is the builder view, which is the page as it always was.
+   Script: shared/view.js. Loaded by layouts/Playground.astro on pages that have a guide. */
+
+/* ---------- The switch: "Show it for" and two options in one pill, under the title ---------- */
+
+.view-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2) var(--spacing-2-5);
+  margin: calc(var(--spacing-1-5) * -1) 0 var(--spacing-1-5);
+  padding: 0;
+  border: 0;
+}
+
+.view-switch__label {
+  color: var(--text-muted);
+  font: var(--type-note);
+}
+
+/* the chosen option in the title's gradient */
+.view-switch__options {
+  display: inline-flex;
+  gap: var(--spacing-0-5);
+  padding: var(--spacing-0-5);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.view-switch__option {
+  --_option-bg: transparent;
+  --_option-color: var(--text-muted);
+  --_option-outline: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1-5);
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: 999px;
+  background: var(--_option-bg);
+  color: var(--_option-color);
+  font: var(--type-label);
+  line-height: 1.125rem; /* the icon's size: one line, 18px */
+  outline: 2px solid var(--_option-outline);
+  outline-offset: 2px;
+  cursor: pointer;
+
+  &:hover {
+    --_option-color: var(--text);
+  }
+
+  &:has(:checked) {
+    --_option-bg: var(--title-gradient);
+    --_option-color: var(--on-accent);
+  }
+
+  &:has(:focus-visible) {
+    --_option-outline: var(--accent);
+  }
+}
+
+.view-switch__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.view-switch__icon {
+  inline-size: 1lh;
+  block-size: 1lh;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- "What this means for your designs": designer view only ----------
+   It should stand out from the cards around it: a soft accent tint, the title's gradient on its edge,
+   a gradient badge with the pen icon (the "I design" icon), and bigger text than the rest of the page. */
+
+.for-designers {
+  --_for-designers-columns: repeat(3, minmax(0, 1fr));
+
+  position: relative;
+  display: var(--_for-designers, none);
+  grid-template-columns: var(--_for-designers-columns);
+  gap: var(--spacing-5) var(--spacing-6);
+  padding: var(--spacing-6);
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 140% at 0% 0%, --transparent(var(--accent), 12%), transparent 60%),
+    radial-gradient(120% 140% at 100% 100%, --transparent(var(--accent2), 10%), transparent 60%),
+    var(--card);
+
+  :root[data-view="design"] & {
+    --_for-designers: grid;
+  }
+
+  @media (width < 760px) {
+    --_for-designers-columns: minmax(0, 1fr);
+  }
+
+  /* the gradient edge: a masked layer, so the inside stays as it is */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: var(--title-gradient);
+    mask:
+      linear-gradient(var(--text) 0 0) content-box exclude,
+      linear-gradient(var(--text) 0 0);
+    pointer-events: none;
+  }
+}
+
+.for-designers__head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+/* the pen icon on a round gradient badge */
+.for-designers__badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: var(--spacing-10);
+  block-size: var(--spacing-10);
+  border-radius: 50%;
+  background: var(--title-gradient);
+
+  &::after {
+    content: "";
+    inline-size: 55%;
+    block-size: 55%;
+    background: var(--on-accent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+}
+
+.for-designers__title {
+  margin: 0;
+  font: 700 var(--text-xl) / 1.25 var(--font-ui);
+}
+
+.for-designers__item {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-1-5);
+}
+
+.for-designers__label {
+  margin: 0;
+  color: var(--accent);
+  font: 700 var(--text-lg) / 1.3 var(--font-ui);
+}
+
+.for-designers__text {
+  margin: 0;
+  font: 400 var(--text-base) / 1.55 var(--font-ui);
+}
+
+.for-designers__list {
+  display: grid;
+  gap: var(--spacing-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 400 var(--text-base) / 1.55 var(--font-ui);
+}
+
+/* a small gradient dot before each option */
+.for-designers__option {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-2);
+
+  &::before {
+    content: "";
+    flex: none;
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 50%;
+    background: var(--title-gradient);
+    translate: 0 -2px;
+  }
+}
+
+/* The ready prompt, with Copy on the right */
+.for-designers__ask {
+  --_ask-columns: auto minmax(0, 1fr) auto;
+  --_ask-areas: "label prompt copy";
+
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--_ask-columns);
+  grid-template-areas: var(--_ask-areas);
+  align-items: center;
+  gap: var(--spacing-2) var(--spacing-3);
+  padding: var(--spacing-2) var(--spacing-2) var(--spacing-2) var(--spacing-4);
+  border-radius: 12px;
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--line);
+
+  /* Narrow: the label on its own line, the prompt under it, Copy beside the label */
+  @media (width < 760px) {
+    --_ask-columns: minmax(0, 1fr) auto;
+    --_ask-areas: "label copy" "prompt prompt";
+  }
+
+  & .card__button--icon {
+    grid-area: copy;
+  }
+}
+
+.for-designers__ask-label {
+  grid-area: label;
+  font: var(--type-title);
+}
+
+.for-designers__prompt {
+  grid-area: prompt;
+  margin: 0;
+  font: 400 var(--text-md) / 1.55 var(--font-mono);
+}
+
+/* ---------- Code sections: invisible in the builder view, one bar in the designer view ---------- */
+
+/* Builder view: no bar, the content always showing (even before view.js opens it) */
+.for-devs {
+  --_devs-bar: none;
+  --_devs-content: visible;
+  --_bar-gap: 0;
+  --_toggle-text: "Show ▾";
+
+  &[open] {
+    --_bar-gap: var(--spacing-3-5); /* a little room before the code */
+    --_toggle-text: "Hide ▴";
+  }
+
+  :root[data-view="design"] & {
+    --_devs-bar: flex;
+  }
+
+  :root[data-view="design"] &:not([open]) {
+    --_devs-content: hidden;
+  }
+
+  &::details-content {
+    content-visibility: var(--_devs-content);
+  }
+}
+
+.for-devs__bar {
+  --_bar-bg: var(--card);
+
+  display: var(--_devs-bar);
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3) var(--spacing-4);
+  margin-block-end: var(--_bar-gap);
+  border-radius: 14px;
+  background: var(--_bar-bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font: var(--type-label);
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    --_bar-bg: --transparent(var(--accent), 10%);
+  }
+}
+
+.for-devs__icon {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  background: var(--accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.for-devs__note {
+  color: var(--text-muted);
+  font: var(--type-note);
+}
+
+/* "Show ▾" / "Hide ▴" on the right */
+.for-devs__toggle {
+  margin-inline-start: auto;
+  color: var(--accent);
+
+  &::after {
+    content: var(--_toggle-text);
+  }
+}

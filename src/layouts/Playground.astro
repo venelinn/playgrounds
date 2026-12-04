@@ -8,6 +8,9 @@
 */
 import "../shared/base.css";
 import "../shared/toc.css";
+import "../shared/view.css";
+import VideoDialog from "../components/VideoDialog.astro";
+import ViewSwitch from "../components/ViewSwitch.astro";
 
 interface NavItem {
   id: string;
@@ -29,6 +32,14 @@ interface Reference {
   source?: string;
 }
 
+interface Video {
+  src: string; // the MP4, landscape (import it with ?url)
+  portrait?: string; // a 9:16 version for phones held upright
+  poster: string; // a still of the landscape one
+  title: string; // e.g. "Container queries in 52 seconds"
+  length: string; // e.g. "52 seconds" (the sidebar shows it under "Watch the video"; phones: "Watch it · 52 seconds")
+}
+
 interface Props {
   title: string; // the page's name, e.g. "Gap Lines" (the <h1>; the tab reads "Gap Lines · CSS Playgrounds")
   description?: string;
@@ -40,6 +51,9 @@ interface Props {
   nav?: NavItem[]; // "On this page" links (shared/toc.css). Give each section that id.
   features?: Feature[]; // the "Browser support" panel; leave out for none
   references?: Reference[]; // articles the playground is based on, under the panel
+  video?: Video; // an explainer: a play button next to the title, a link in the sidebar, the video in a dialog
+  //                (the page imports shared/wild.css + shared/video.css and shared/video.js)
+  views?: boolean; // the "I design / I build" switch under the title (the page has a guide: components/ForDesigners.astro)
 }
 
 const {
@@ -53,7 +67,10 @@ const {
   nav = [],
   features = [],
   references = [],
+  views = false,
+  video,
 } = Astro.props;
+const videoId = "explainer";
 ---
 
 <!DOCTYPE html>
@@ -70,10 +87,11 @@ const {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400..900;1,400..700&display=swap">
     {tour && <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css">}
     <script is:inline>
-      // Set the theme before first paint (saved choice, else system).
+      // Set the theme before first paint (saved choice, else system), and the "I design / I build" view (shared/view.js).
       try {
         const saved = localStorage.getItem("playground-theme");
         document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        if (localStorage.getItem("playground-view") === "design") document.documentElement.dataset.view = "design";
       } catch {
         document.documentElement.dataset.theme = "dark";
       }
@@ -97,6 +115,15 @@ const {
             <ul class="toc__list">
               {nav.map((item) => <li><a class="toc__link" href={`#${item.id}`}>{item.label}</a></li>)}
             </ul>
+            {video && (
+              <button class="toc__video" type="button" commandfor={videoId} command="show-modal">
+                <span class="toc__video-icon" aria-hidden="true"></span>
+                <span class="toc__video-text">
+                  <span class="toc__video-label">Watch the video</span>
+                  <span class="toc__video-length">{video.length}</span>
+                </span>
+              </button>
+            )}
           </div>
         </nav>
       )}
@@ -135,6 +162,21 @@ const {
       ) : (
         <h1 class="app__title"><span class="app__title-text">{title}</span></h1>
       )}
+      {video && (
+        <>
+          {/* Right of the title (anchor positioning), or under it on phones. Hover or focus shows a preview. */}
+          <button class="title-play" type="button" commandfor={videoId} command="show-modal" aria-label={`Watch: ${video.title}`}>
+            <span class="title-play__icon" aria-hidden="true"></span>
+            <span class="title-play__text" aria-hidden="true">Watch it · {video.length}</span>
+          </button>
+          <span class="title-play__peek" aria-hidden="true">
+            <img class="title-play__image" src={video.poster} alt="" width="240" height="135">
+            <span class="title-play__caption"><strong>{video.title}</strong> Click to watch</span>
+          </span>
+          <VideoDialog id={videoId} src={video.src} portrait={video.portrait} poster={video.poster} title={video.title} />
+        </>
+      )}
+      {views && <ViewSwitch />}
 
       <slot />
 
@@ -169,6 +211,7 @@ const {
     </footer>
 
     <script>
+      import "../shared/view.js";
       import "../shared/reset.js";
     </script>
   </body>

@@ -1,5 +1,7 @@
 ---
 import Control from "../components/Control.astro";
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
 import WildExample from "../components/WildExample.astro";
 import WildSection from "../components/WildSection.astro";
 import Playground from "../layouts/Playground.astro";
@@ -39,6 +41,7 @@ const demo = (balanced, title, text) => `
 
 <Playground
   title="Optical Pills"
+  views
   description="Pill buttons that look evenly spaced: an icon centred in the round end, and a little π to make up for the space the curve takes from the text."
   appClass="pills-playground"
   tour
@@ -92,6 +95,8 @@ const demo = (balanced, title, text) => `
     next to the text, and an icon only looks right when it sits in the middle of the round end. Three small
     corrections fix it, all in CSS, all from the same few variables.
   </p>
+
+  <ForDesigners slug="optical-pills" />
 
   <div class="groups" id="settings">
     <fieldset class="group group--button">
@@ -164,6 +169,7 @@ const demo = (balanced, title, text) => `
     <style is:inline id="live-css"></style>
   </section>
 
+  <ForDevelopers>
   <div class="compare" id="code">
     <div class="card">
       <div class="card__head">
@@ -191,6 +197,7 @@ const demo = (balanced, title, text) => `
       </ul>
     </div>
   </div>
+  </ForDevelopers>
 
   <WildSection>
     <WildExample id="chips" title="Filter chips" css={chips}>

@@ -79,7 +79,7 @@ Ideas from 2026-12-04. Goal: answer the team lead's "education for everyone" (kn
 | 4 | **Before / after** demo | Same task to AI with a plain prompt vs an informed one, results side by side | ⬜ |
 | 5 | Weekly feature post | One short video or example a week in Slack | ⬜ |
 | 6 | Designer quote | One sentence from a designer on what they learned | ⬜ |
-| 7 | **"I design / I build" switch** | Not an onboarding quiz. One header switch (remembered) changes emphasis: designers get "what it means for your designs" + examples first, code collapsed; devs get code + support first | ⬜ |
+| 7 | **"I design / I build" switch** | Not an onboarding quiz. One header switch (remembered) changes emphasis: designers get "what it means for your designs" + examples first, code collapsed; devs get code + support first | ✅ Done 2026-12-04: switch in the header, guide per playground (`guide.md`), code folds away for designers. Copy needs a designer's review |
 | 8 | Pitch to the team lead | 15 min, one slide: your education goal → what exists → next step (skill + prompts). Mention foundations for legacy projects | ⬜ |
 
 ### Why a switch, not an onboarding quiz (task 7)
@@ -121,3 +121,4 @@ Not more features. 15 minutes, one slide: the education goal → what exists tod
 | 2026-12-03 | **Popover** In the wild: a submenu that doesn't slam shut (from Ariakit's video): no fix / delay / triangle / five points, the safe area drawn with `clip-path: polygon()`. The code dialog can now show a JS part too |
 | 2026-12-04 | **Container Queries** explainer video (`video/`), in landscape (desktop) and portrait (phones) from one page, shown on its playground: a "Watch it in 52 seconds" pill under the title opens it in the site's dialog (`partials/video.ejs`, `shared/video.css`, `shared/video.js`) |
 | 2026-12-04 | **Moved from EJS to Astro** (branch `astro`): pages in `src/pages/*.astro`, each playground's parts in `src/playgrounds/<name>/`, a `Playground` layout and `Control`, `WildSection`, `WildExample`, `VideoButton` components; In the wild CSS in real files (`examples/*.css`). Every page checked against the EJS build: identical pixels in dark, light and phone |
+| 2026-12-04 | **I design / I build**: header switch (saved, set before first paint); designers get "What this means for your designs" + an "Ask for it" prompt per playground (`src/playgrounds/<name>/guide.md`, an Astro content collection) and the code folded into one bar; builders get the page as before. On phones the title now sits under the header buttons |

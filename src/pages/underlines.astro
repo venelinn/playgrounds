@@ -1,5 +1,7 @@
 ---
 import Control from "../components/Control.astro";
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
 import WildExample from "../components/WildExample.astro";
 import WildSection from "../components/WildSection.astro";
 import Playground from "../layouts/Playground.astro";
@@ -18,6 +20,7 @@ import "../playgrounds/underlines/style.css";
 
 <Playground
   title="Underlines"
+  views
   description="text-decoration-inset makes an underline shorter or longer than its text, and animates. With thickness, offset and skip-ink, the underline can do what used to need a ::after."
   appClass="underlines-playground"
   tour
@@ -64,6 +67,8 @@ import "../playgrounds/underlines/style.css";
     <code>text-decoration-inset</code> makes it <strong>shorter or longer</strong> than the words (and animates), and
     thickness, offset and skip-ink do the rest. Most fancy underlines don't need a <code>::after</code> any more.
   </p>
+
+  <ForDesigners slug="underlines" />
 
   <div class="groups" id="settings">
     <fieldset class="group group--length">
@@ -113,6 +118,7 @@ import "../playgrounds/underlines/style.css";
     </div>
   </section>
 
+  <ForDevelopers>
   <div class="compare" id="code">
     <div class="card">
       <div class="card__head">
@@ -133,6 +139,7 @@ import "../playgrounds/underlines/style.css";
       </ul>
     </div>
   </div>
+  </ForDevelopers>
 
   <WildSection>
     <WildExample id="nav" title="Nav links that grow from the middle" css={nav}>
