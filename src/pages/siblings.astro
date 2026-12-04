@@ -9,11 +9,15 @@ import avatars from "../playgrounds/siblings/examples/avatars.css?raw";
 import bars from "../playgrounds/siblings/examples/bars.css?raw";
 import fan from "../playgrounds/siblings/examples/fan.css?raw";
 import menu from "../playgrounds/siblings/examples/menu.css?raw";
+import portrait from "../shared/videos/siblings.mp4?url";
+import poster from "../shared/videos/siblings-landscape.jpg?url";
+import landscape from "../shared/videos/siblings-landscape.mp4?url";
 import "../shared/controls.css";
 import "../shared/compat.css";
 import "../shared/tour.css";
 import "../shared/info.css";
 import "../shared/wild.css";
+import "../shared/video.css";
 import "../playgrounds/siblings/style.css";
 
 // "In the wild" demo content
@@ -33,6 +37,7 @@ const people = ["AL", "BK", "CJ", "DM", "EP", "FR", "GS", "HT"];
 <Playground
   title="Siblings"
   views
+  video={{ src: landscape, portrait, poster, title: "Siblings in 46 seconds", length: "46 seconds" }}
   description="Try CSS sibling-index() and sibling-count(): cards that pick their own color, number and animation delay."
   appClass="siblings"
   tour
@@ -161,6 +166,7 @@ const people = ["AL", "BK", "CJ", "DM", "EP", "FR", "GS", "HT"];
   </WildSection>
 
   <script>
+    import "../shared/video.js";
     import "../shared/compat.js";
     import "../shared/tour.js";
     import "../shared/info.js";

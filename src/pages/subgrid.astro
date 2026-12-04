@@ -3,17 +3,23 @@ import Control from "../components/Control.astro";
 import ForDesigners from "../components/ForDesigners.astro";
 import ForDevelopers from "../components/ForDevelopers.astro";
 import Playground from "../layouts/Playground.astro";
+import portrait from "../shared/videos/subgrid.mp4?url";
+import poster from "../shared/videos/subgrid-landscape.jpg?url";
+import landscape from "../shared/videos/subgrid-landscape.mp4?url";
 import "../shared/controls.css";
 import "../shared/compat.css";
 import "../shared/tour.css";
 import "../shared/info.css";
 import "../shared/grid.css";
+import "../shared/wild.css";
+import "../shared/video.css";
 import "../playgrounds/subgrid/style.css";
 ---
 
 <Playground
   title="Subgrid"
   views
+  video={{ src: landscape, portrait, poster, title: "Subgrid in 45 seconds", length: "45 seconds" }}
   description="Line up the parts of cards and form fields with CSS subgrid."
   appClass="subgrid-playground"
   tour
@@ -193,6 +199,7 @@ import "../playgrounds/subgrid/style.css";
   </section>
 
   <script>
+    import "../shared/video.js";
     import "../shared/compat.js";
     import "../shared/tour.js";
     import "../shared/info.js";

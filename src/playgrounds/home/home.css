@@ -1,6 +1,10 @@
 /* Index page. Tokens, panel, title and intro come from shared/base.css. */
 
 .home {
+  /* the play triangle of the video chip and filter */
+  --play-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 7.5v9l7-4.5z'/%3E%3C/svg%3E")
+    center / 100% no-repeat;
+
   /* 1100px on laptops, grows with big screens (75% of the width), up to 1600px:
      1920px screen → 1440px, 2560px (27") → 1600px. More room = more tiles a row. */
   --app-width: clamp(1100px, 75vw, 1600px);
@@ -160,8 +164,26 @@ body:has(.home) {
 .home:has(.filter__input[value="text"]:checked) .home__item:not([data-cat~="text"]),
 .home:has(.filter__input[value="colour"]:checked) .home__item:not([data-cat~="colour"]),
 .home:has(.filter__input[value="components"]:checked) .home__item:not([data-cat~="components"]),
-.home:has(.filter__input[value="values"]:checked) .home__item:not([data-cat~="values"]) {
+.home:has(.filter__input[value="values"]:checked) .home__item:not([data-cat~="values"]),
+.home:has(.filter__input[value="video"]:checked) .home__item:not([data-cat~="video"]) {
   --_item-display: none;
+}
+
+/* "With video": a play dot in the title gradient, so it reads as different from the categories */
+.filter__play {
+  position: relative;
+  inline-size: var(--spacing-4);
+  block-size: var(--spacing-4);
+  border-radius: 50%;
+  background: var(--title-gradient);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--on-accent);
+    mask: var(--play-mask);
+  }
 }
 
 .home:has(.filter__input:not([value="all"]):checked) .home__item {
@@ -411,12 +433,18 @@ body:has(.home) {
   }
 }
 
-/* "New" on the playgrounds added lately (isNew in src/pages/index.astro): amber, so it doesn't read as a selected filter */
-.tile__badge {
+/* Top right: "New" and "▶ Video", side by side when a tile has both */
+.tile__corner {
   position: absolute;
   z-index: 1;
   inset-block-start: var(--spacing-3);
   inset-inline-end: var(--spacing-3);
+  display: flex;
+  gap: var(--spacing-1-5);
+}
+
+/* "New" on the playgrounds added lately (isNew in src/pages/index.astro): amber, so it doesn't read as a selected filter */
+.tile__badge {
   padding: var(--spacing-0-5) var(--spacing-2-5);
   border-radius: 999px;
   background: var(--pref);
@@ -427,6 +455,37 @@ body:has(.home) {
   /* black or white, whichever reads better on the amber (Colour playground) */
   @supports (color: contrast-color(red)) {
     --_badge-text: contrast-color(var(--pref));
+  }
+}
+
+/* "▶ Video" on playgrounds with an explainer video (video in src/pages/index.astro) */
+.tile__video {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1-5);
+  padding: var(--spacing-0-5) var(--spacing-2-5) var(--spacing-0-5) var(--spacing-0-5);
+  border-radius: 999px;
+  background: var(--field);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 4px 12px -4px var(--shadow);
+  color: var(--text);
+  font: var(--type-label);
+}
+
+.tile__video-icon {
+  position: relative;
+  inline-size: var(--spacing-5);
+  block-size: var(--spacing-5);
+  border-radius: 50%;
+  background: var(--title-gradient);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--on-accent);
+    mask: var(--play-mask);
   }
 }
 

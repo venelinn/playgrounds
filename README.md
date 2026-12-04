@@ -71,7 +71,8 @@ biome.json          Biome lint + format settings
 docs/
   css-features-roadmap.md  New CSS features: what's built, planned, waiting for Baseline; education tasks
 public/             Copied as is: favicon.svg, apple-touch-icon.png
-video/              Explainer videos as HTML pages, and render.mjs to turn them into MP4 (output in video/out/, not committed)
+video/              Explainer videos as HTML pages on a shared kit (video/kit/), their stories (storyboards.md), and
+                    render.mjs to turn them into MP4 (output in video/out/, not committed)
 src/
   pages/            One file per page (the routes): clamp.astro → dist/clamp/index.html, index.astro → the gallery
     brands/         westjet.astro → dist/brands/westjet/index.html
