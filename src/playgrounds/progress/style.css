@@ -1,0 +1,199 @@
+/* Progress playground. Tokens, panel, controls, groups and stage come from ../shared/; "In the wild" from
+   shared/wild.css (each example brings its own CSS, in examples/).
+
+   The script sets --value, --from and --to (plain numbers) on .meter. Everything else is CSS: --p is the
+   browser's progress() of those three, and every tile reads it. */
+
+.progress-playground {
+  --app-width: 1200px;
+}
+
+.group--value {
+  --controls-min: 200px;
+
+  grid-column: 1 / -1;
+}
+
+/* Registered, so the browser works it out as a number (the script reads it back for the summary) and
+   so it can be animated: every tile then glides together. */
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.meter {
+  --p: progress(var(--value), var(--from), var(--to));
+
+  display: grid;
+  gap: var(--spacing-5);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: --p 0.3s ease-out;
+  }
+}
+
+/* ---------- Number line: where the value sits between start and end (0–100) ---------- */
+
+.line {
+  position: relative;
+  height: var(--spacing-2);
+  margin: var(--spacing-4) var(--spacing-3) var(--spacing-6);
+  border-radius: 999px;
+  background: --transparent(var(--text), 12%);
+}
+
+.line__range {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--from) * 1%);
+  inline-size: calc((var(--to) - var(--from)) * 1%);
+  border-radius: inherit;
+  background: --transparent(var(--accent), 55%);
+}
+
+.line__value {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc(var(--value) * 1%);
+  inline-size: var(--spacing-4-5);
+  block-size: var(--spacing-4-5);
+  border: 3px solid var(--card);
+  border-radius: 50%;
+  background: var(--text);
+  translate: -50% -50%;
+}
+
+.line__label {
+  position: absolute;
+  inset-block-start: calc(100% + var(--spacing-1-5));
+  inset-inline-start: calc(var(--_at) * 1%);
+  color: var(--text-muted);
+  font: var(--type-note);
+  translate: -50% 0;
+}
+
+.line__label--from {
+  --_at: var(--from);
+}
+
+.line__label--to {
+  --_at: var(--to);
+}
+
+/* ---------- The tiles: six styles, one --p ---------- */
+
+.uses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: var(--spacing-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.use {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-2);
+  min-width: 0;
+  padding: var(--spacing-3);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.use__show {
+  display: grid;
+  place-items: center;
+  block-size: 72px;
+}
+
+/* An empty dashed slot around the badge, so the tile doesn't look broken before the value reaches the end */
+.use__slot {
+  padding: var(--spacing-1);
+  border: 1px dashed var(--line);
+  border-radius: 999px;
+}
+
+.use__bar {
+  justify-self: stretch;
+  block-size: var(--spacing-3);
+  border-radius: 999px;
+  background: --transparent(var(--text), 12%);
+
+  &::before {
+    content: "";
+    display: block;
+    inline-size: calc(var(--p) * 100%);
+    block-size: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+  }
+}
+
+.use__swatch {
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 12px;
+  background: hsl(calc(var(--p) * 120) 75% 48%);
+}
+
+.use__gauge {
+  position: relative;
+  inline-size: 96px;
+  block-size: 48px;
+  border-radius: 96px 96px 0 0;
+  background: --transparent(var(--text), 10%);
+}
+
+.use__needle {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 50%;
+  inline-size: 3px;
+  block-size: 42px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform-origin: bottom center;
+  translate: -50% 0;
+  rotate: calc(var(--p) * 180deg - 90deg);
+}
+
+.use__box {
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 10px;
+  background: var(--accent2);
+  scale: calc(0.5 + var(--p) * 0.5);
+}
+
+.use__dot {
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: var(--p);
+}
+
+.use__done {
+  padding: var(--spacing-1-5) var(--spacing-3);
+  border-radius: 999px;
+  background: var(--min);
+  color: var(--on-accent);
+  font: var(--type-label);
+  opacity: round(down, var(--p), 1);
+}
+
+.use__code {
+  color: var(--text-muted);
+  font: var(--type-code);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- In the wild ---------- */
+
+/* The profile example starts halfway through its 260–560px range, so dragging either way shows the change */
+.frame--profile {
+  --frame-width: 420px;
+}

@@ -1,4 +1,4 @@
-// Reset button in the header (#reset, in partials/head.ejs): puts every control on the page back
+// Reset button in the header (#reset, in layouts/Playground.astro): puts every control on the page back
 // where it was when the page loaded.
 //
 // After the page's own scripts have run, it saves each control's value (or checked state). Reset

@@ -1,0 +1,17 @@
+.note {
+  margin: 0;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: light-dark(#ffffff, #1b1f2a);
+  color: light-dark(#1f2937, #e5e7eb);
+  font: 400 18px / 1.8 Georgia, serif;
+}
+
+.note__mark {
+  text-decoration: underline 0.5em light-dark(#facc15aa, #c026d3aa);
+  /* pull it up behind the letters */
+  text-underline-offset: -0.35em;
+  /* and past both ends of the words */
+  text-decoration-inset: -0.2em;
+  text-decoration-skip-ink: none;
+}

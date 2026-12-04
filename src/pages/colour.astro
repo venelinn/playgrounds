@@ -1,0 +1,234 @@
+---
+import Control from "../components/Control.astro";
+import WildExample from "../components/WildExample.astro";
+import WildSection from "../components/WildSection.astro";
+import Playground from "../layouts/Playground.astro";
+import labelsCss from "../playgrounds/colour/examples/labels.css?raw";
+import offer from "../playgrounds/colour/examples/offer.css?raw";
+import status from "../playgrounds/colour/examples/status.css?raw";
+import "../shared/controls.css";
+import "../shared/compat.css";
+import "../shared/tour.css";
+import "../shared/info.css";
+import "../shared/groups.css";
+import "../shared/grid.css";
+import "../shared/wild.css";
+import "../playgrounds/colour/style.css";
+
+// "In the wild" data
+const statuses = [
+  ["paid", "Paid", "Approve", "Payment received. The invoice is closed."],
+  ["pending", "Pending", "Snooze", "Waiting for the bank. This can take a day."],
+  ["overdue", "Overdue", "Remind", "Payment failed: the card ending in 4242 was declined."],
+  ["draft", "Draft", "Edit", "Not sent yet. Only you can see this invoice."],
+];
+const labels = [
+  ["bug", "#d73a4a"],
+  ["priority: high", "#fbca04"],
+  ["needs design", "#5319e7"],
+  ["enhancement", "#a2eeef"],
+  ["good first issue", "#7057ff"],
+  ["docs", "#0075ca"],
+];
+
+// The brand colour presets
+const presets = [
+  ["Purple", "#7c3aed"],
+  ["Blue", "#2563eb"],
+  ["Teal", "#0d9488"],
+  ["Lime", "#84cc16"],
+  ["Yellow", "#facc15"],
+  ["Orange", "#f97316"],
+  ["Red", "#dc2626"],
+  ["Pink", "#f9a8d4"],
+];
+---
+
+<Playground
+  title="Colour"
+  description="One colour variable drives a whole component: contrast-color() picks readable black or white text, alpha() makes the tints for backgrounds, borders, hover and focus."
+  appClass="colour-playground"
+  tour
+  nav={[
+    { id: "settings", label: "Settings" },
+    { id: "demo", label: "One colour" },
+    { id: "code", label: "CSS and tips" },
+    { id: "in-the-wild", label: "In the wild" },
+    { id: "browser-support", label: "Browser support" },
+    { id: "reference", label: "Reference" },
+  ]}
+  features={[
+    {
+      feature: "contrast-color",
+      label: "contrast-color()",
+      test: "color: contrast-color(red)",
+      caniuse: "contrast-color",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color",
+    },
+    {
+      feature: "alpha",
+      label: "alpha()",
+      test: "color: alpha(from red / 50%)",
+      caniuse: "css alpha()",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/alpha",
+    },
+  ]}
+  references={[
+    {
+      title: "Use These 16 New CSS Features Instead of JavaScript (video)",
+      url: "https://www.youtube.com/watch?v=mUdAoSwJ8Uw",
+      source: "Web Dev Simplified",
+    },
+    {
+      title: "contrast-color()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color",
+      source: "MDN",
+    },
+    {
+      title: "alpha()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/alpha",
+      source: "MDN",
+    },
+  ]}
+>
+  <p class="app__intro">
+    Pick <strong>one colour</strong>. <code>contrast-color()</code> chooses black or white text that reads well on it,
+    and <code>alpha()</code> makes the see-through versions for backgrounds, borders, hover and focus rings. Change the
+    colour and the whole set follows, with nothing else to update.
+  </p>
+
+  <div class="groups" id="settings">
+    <fieldset class="group group--brand">
+      <legend class="group__title" id="brand-title">Brand colour <span class="group__formula" id="brand-hex"></span></legend>
+      <div class="brand">
+        <input class="brand__input" type="color" id="brand" value="#7c3aed" aria-label="Brand colour">
+        <div class="brand__presets" role="group" aria-label="Preset colours">
+          {presets.map(([name, colour]) => (
+            <button class="brand__preset tip" type="button" data-colour={colour} aria-label={name}></button>
+          ))}
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="group group--tints">
+      <legend class="group__title" id="tints-title">Tints <span class="group__hint">how see-through each one is</span></legend>
+      <div class="controls">
+        <Control id="bg-tint" label="Background" min={0} max={50} step={1} value={12} unit="%" />
+        <Control id="line-tint" label="Border" min={0} max={100} step={1} value={40} unit="%" />
+        <Control id="hover-tint" label="Hover" min={0} max={60} step={1} value={22} unit="%" />
+        <Control id="ring-tint" label="Focus ring" min={0} max={100} step={1} value={35} unit="%" />
+      </div>
+    </fieldset>
+  </div>
+
+  <section class="stage" aria-labelledby="stage-title" id="demo">
+    <div class="stage__bar">
+      <h2 class="stage__heading" id="stage-title">One colour, everything follows</h2>
+      <span class="stage__summary" id="summary" aria-live="polite"></span>
+    </div>
+
+    <div class="kit" id="kit">
+      <div class="kit__row">
+        <button class="kit__button" type="button">Book now</button>
+        <button class="kit__ghost" type="button">Details</button>
+        <span class="kit__badge">New</span>
+        <span class="kit__field">Focus ring</span>
+      </div>
+      <p class="kit__alert"><strong class="kit__alert-title">Heads up:</strong> every colour in this box comes from the one you picked.</p>
+
+      <ul class="tints">
+        <li class="tint tint--solid">
+          <span class="tint__chip"><span class="tint__text">Aa</span></span>
+          <span class="tint__name">Solid + contrast-color()</span>
+        </li>
+        <li class="tint tint--bg">
+          <span class="tint__chip"></span>
+          <span class="tint__name">Background <span class="tint__value" id="bg-tint-value"></span></span>
+        </li>
+        <li class="tint tint--line">
+          <span class="tint__chip"></span>
+          <span class="tint__name">Border <span class="tint__value" id="line-tint-value"></span></span>
+        </li>
+        <li class="tint tint--hover">
+          <span class="tint__chip"></span>
+          <span class="tint__name">Hover <span class="tint__value" id="hover-tint-value"></span></span>
+        </li>
+        <li class="tint tint--ring">
+          <span class="tint__chip"></span>
+          <span class="tint__name">Focus ring <span class="tint__value" id="ring-tint-value"></span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="compare" id="code">
+    <div class="card">
+      <div class="card__head">
+        <span class="card__title">CSS</span>
+        <button class="card__button card__button--icon tip" type="button" id="copy" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+      </div>
+      <pre class="card__code"><code id="css-code"></code></pre>
+    </div>
+    <div class="card">
+      <div class="card__head"><span class="card__title">Good to know</span></div>
+      <ul class="tips">
+        <li><strong><code>contrast-color(X)</code></strong> gives black or white, whichever stands out more on X. Use it for text on colours you don't choose yourself: user labels, brand themes.</li>
+        <li><strong>It's a safety net, not a guarantee.</strong> Some middle colours (bright orange, mid blue) only reach about 3:1 with either. The ratio above tells you; nudge the brand colour lighter or darker if it's under 4.5:1.</li>
+        <li><strong><code>alpha(from X / 12%)</code></strong> keeps the colour and only changes how see-through it is. Before, you'd write <code>color-mix(in srgb, X 12%, transparent)</code> or <code>rgb(from X r g b / 12%)</code>.</li>
+        <li><strong>Our own CSS</strong> has a <code>--transparent()</code> <code>@function</code> for exactly this. <code>alpha()</code> does the same job built in, and works in Firefox too.</li>
+        <li><strong>One variable per component:</strong> set <code>--c</code> on a parent (a status, a theme) and every tint inside follows. See the status colours below.</li>
+      </ul>
+    </div>
+  </div>
+
+  <WildSection>
+    <WildExample id="status" title="Status colours from one variable each" css={status} wide>
+      <Fragment slot="text">Each status sets one <code>--c</code>. Badge, button and alert take their background, border, hover and focus ring from it with <code>alpha()</code>, so a new status is one line of CSS.</Fragment>
+      <div class="statuses">
+        {statuses.map(([tone, name, action, text]) => (
+          <div class="statuses__row">
+            <span class={`badge tone--${tone}`}>{name}</span>
+            <button class={`btn tone--${tone}`} type="button">{action}</button>
+            <p class={`alert tone--${tone}`}>{text}</p>
+          </div>
+        ))}
+      </div>
+    </WildExample>
+
+    <WildExample id="labels" title="Labels in any colour" css={labelsCss}>
+      <Fragment slot="text">People pick any colour for their labels. <code>contrast-color()</code> picks black or white text for each one, so even pale yellow or dark purple stays readable. Add your own.</Fragment>
+      <div class="labels">
+        <div class="labels__list">
+          {labels.map(([name, colour]) => <span class="label" data-colour={colour}>{name}</span>)}
+        </div>
+        <form class="labels__form">
+          <input class="labels__name" type="text" value="needs review" aria-label="Label name">
+          <input class="labels__colour" type="color" value="#ffd8a8" aria-label="Label colour">
+          <button class="labels__add" type="submit">Add label</button>
+        </form>
+      </div>
+    </WildExample>
+
+    <WildExample id="offer" title="One card, any brand" css={offer}
+      control={{ label: "Brand hue", var: "--hue", min: 0, max: 360, step: 5, value: 160, unit: "°" }}
+    >
+      <Fragment slot="text">The same card for every brand on a white-label site: the theme gives one colour, the header and button text flip between black and white on their own. Move the hue: yellows and limes get black text.</Fragment>
+      <div class="offer">
+        <div class="offer__head">Lisbon · 5 nights</div>
+        <div class="offer__body">
+          <span class="offer__tag">Flight + hotel</span>
+          <p class="offer__price">$1,240</p>
+          <button class="offer__cta" type="button">Book this trip</button>
+        </div>
+      </div>
+    </WildExample>
+  </WildSection>
+
+  <script>
+    import "../shared/compat.js";
+    import "../shared/tour.js";
+    import "../shared/info.js";
+    import "../shared/wild.js";
+    import "../playgrounds/colour/script.js";
+  </script>
+</Playground>

@@ -1,0 +1,62 @@
+.flyout {
+  position: relative;
+  inline-size: 130px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid light-dark(#e5e7eb, #2b3140);
+  border-radius: 12px;
+  background: light-dark(#ffffff, #1b1f2a);
+  color: light-dark(#1f2937, #e5e7eb);
+  font: 500 14px / 1.4 system-ui, sans-serif;
+}
+
+.flyout__item {
+  display: flex;
+  justify-content: space-between;
+  inline-size: 100%;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--_item-bg, transparent);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.flyout__row:is(:hover, :focus-within) {
+  --_sub-visibility: visible;
+  --_sub-delay: 0s;
+}
+
+.flyout__row:is(:hover, :focus-within) > .flyout__item {
+  --_item-bg: light-dark(#f3f4f6, #252b38);
+}
+
+/* The submenu: next to the menu, its padding is the bridge across the gap */
+.flyout__sub {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 100%;
+  z-index: 1;
+  padding-inline-start: 8px;
+  visibility: var(--_sub-visibility, hidden);
+  transition: visibility 0s var(--_sub-delay, var(--close-delay, 0s));
+}
+
+.flyout__panel {
+  inline-size: 130px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid light-dark(#e5e7eb, #2b3140);
+  border-radius: 12px;
+  background: light-dark(#ffffff, #1b1f2a);
+  box-shadow: 0 12px 32px -12px #00000080;
+}
+
+.flyout__panel .flyout__item:is(:hover, :focus-visible) {
+  --_item-bg: light-dark(#f3f4f6, #252b38);
+}

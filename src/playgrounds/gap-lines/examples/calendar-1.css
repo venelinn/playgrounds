@@ -1,0 +1,37 @@
+/* The box is a container: the look (part 2) changes when it's narrow */
+.calendar-box {
+  container-type: inline-size;
+  /* a set width: a container can't shrink to its content */
+  width: min(100%, 760px);
+  justify-self: center;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+
+  rule: 1px solid light-dark(#e5e7eb, #313848);
+  /* segments reach into the crossings and meet */
+  rule-inset: overlap-join;
+  /* lines only where at least one side has a day */
+  rule-visibility-items: around;
+}
+
+/* the month heading spans the whole week */
+.calendar__head {
+  grid-column: 1 / -1;
+}
+
+/* square days, content at the top */
+.calendar__day {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  aspect-ratio: 1;
+}
+
+/* November 2026 starts on a Sunday: the 1st goes in the last column */
+.calendar__day--first {
+  grid-column-start: 7;
+}

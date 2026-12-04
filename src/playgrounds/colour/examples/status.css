@@ -1,0 +1,66 @@
+/* one colour per status: that's all a new status needs */
+.tone--paid { --c: #16a34a; }
+.tone--pending { --c: #d97706; }
+.tone--overdue { --c: #dc2626; }
+.tone--draft { --c: #2563eb; }
+
+.badge,
+.btn,
+.alert {
+  /* the colour itself for text, a lighter version in dark mode */
+  color: light-dark(var(--c), oklch(from var(--c) 0.8 c h));
+  background: alpha(from var(--c) / 12%);
+  border: 1px solid alpha(from var(--c) / 40%);
+}
+
+.badge {
+  padding: 2px 10px;
+  border-radius: 99px;
+  font: 600 13px / 1.5 system-ui, sans-serif;
+}
+
+.btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font: 600 14px / 1.4 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: alpha(from var(--c) / 22%);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px alpha(from var(--c) / 35%);
+}
+
+.alert {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font: 14px / 1.4 system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn {
+    transition: background-color 0.15s, box-shadow 0.15s;
+  }
+}
+
+/* layout of this demo */
+.statuses {
+  display: grid;
+  gap: 10px;
+}
+
+.statuses__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.statuses__row .alert {
+  flex: 1 1 260px;
+}

@@ -1,0 +1,25 @@
+.tags {
+  display: grid;
+  gap: 6px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: light-dark(#ffffff, #1b1f2a);
+  color: light-dark(#6b7280, #9ca3af);
+  font: 400 13px / 1.4 system-ui, sans-serif;
+}
+
+.tags__row {
+  margin: 0 0 8px;
+  font: 600 20px / 1.4 system-ui, sans-serif;
+}
+
+.tags__link {
+  color: #7c3aed;
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+
+/* a small gap at both ends of each link */
+.tags__row--auto .tags__link {
+  text-decoration-inset: auto;
+}

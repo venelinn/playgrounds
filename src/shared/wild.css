@@ -3,7 +3,7 @@
    demo and as the code in the card, so what you copy is exactly what you see. That CSS is self-contained
    (its own colours, light-dark() for the themes), not project tokens, because people paste it elsewhere.
    The code panel reuses .card__code and the Copy button from controls.css.
-   Public: --wild-min (narrowest example column, default 400px). Markup: partials/wild.ejs. */
+   Public: --wild-min (narrowest example column, default 400px). Markup: components/WildSection.astro + WildExample.astro. */
 
 .wild {
   display: grid;

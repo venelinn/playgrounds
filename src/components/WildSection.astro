@@ -1,0 +1,16 @@
+---
+/*
+  "In the wild": small product UIs built with the page's feature (styles: shared/wild.css, script: shared/wild.js).
+  Put <WildExample>s inside.
+*/
+---
+
+<section class="wild" id="in-the-wild" aria-labelledby="wild-title">
+  <div class="wild__head">
+    <h2 class="wild__title" id="wild-title">In the wild</h2>
+    <p class="wild__text">Where you'd use it in a product. Each example runs on the CSS under it: open it, copy it, paste it.</p>
+  </div>
+  <div class="wild__list">
+    <slot />
+  </div>
+</section>

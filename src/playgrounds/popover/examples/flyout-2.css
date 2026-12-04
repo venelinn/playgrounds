@@ -1,0 +1,44 @@
+.flyout-demo {
+  --reach: 220px; /* how far the safe area can stretch from the submenu */
+}
+
+/* The shape: a box around the submenu, cut down to the polygon */
+.flyout__sub::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--reach)) 0 calc(-1 * var(--reach)) calc(-1 * var(--reach));
+  z-index: -1;
+  background: light-dark(#7c3aed29, #a78bfa38); /* so you can see it; transparent in a real app */
+  clip-path: var(--_area, inset(50%)); /* inset(50%) = no area at all */
+}
+
+/* Fix 1, delay: wait before closing */
+.flyout-demo:has([value="delay"]:checked) {
+  --close-delay: 500ms;
+}
+
+/* Fix 2, triangle: the pointer and the submenu's near corners */
+.flyout-demo:has([value="triangle"]:checked) {
+  --_area: polygon(
+    calc(var(--reach) + var(--x)) calc(var(--reach) + var(--y)),
+    var(--reach) var(--reach),
+    var(--reach) calc(100% - var(--reach))
+  );
+}
+
+/* Fix 3, five points: the pointer and all four corners */
+.flyout-demo:has([value="five"]:checked) {
+  --_area: polygon(
+    calc(var(--reach) + var(--x)) calc(var(--reach) + var(--y)),
+    var(--reach) var(--reach),
+    100% var(--reach),
+    100% calc(100% - var(--reach)),
+    var(--reach) calc(100% - var(--reach))
+  );
+}
+
+/* ...and it lets go once the pointer rests, so the item under it responds. display: none (not just
+   clip-path) makes the browser re-check what's under a pointer that isn't moving */
+.flyout-demo:has([value="five"]:checked)[data-resting] .flyout__sub::before {
+  display: none;
+}

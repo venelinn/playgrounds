@@ -1,4 +1,4 @@
-/* "On this page" nav (partials/head, `nav` option): a sticky list to the right of the panel on wide screens.
+/* "On this page" nav (layouts/Playground.astro, `nav` prop): a sticky list to the right of the panel on wide screens.
    The links are plain #anchors, so they work in every browser. Where scroll-target-group is supported
    (Chrome / Edge 140+), the link of the section on screen is highlighted with :target-current. */
 

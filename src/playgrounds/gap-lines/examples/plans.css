@@ -1,0 +1,21 @@
+.plans {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px 24px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: light-dark(#ffffff, #1b1f2a);
+  color: light-dark(#111827, #f3f4f6);
+  font: 15px / 1.4 system-ui, sans-serif;
+
+  /* a line between rows only */
+  row-rule: 1px solid light-dark(#e5e7eb, #374151);
+}
+
+.plans__head {
+  font-weight: 700;
+}
+
+.plans__mark {
+  text-align: center;
+}

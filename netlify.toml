@@ -1,4 +1,4 @@
-# Netlify: builds the EJS pages with Vite and publishes dist/.
+# Netlify: builds the site with Astro and publishes dist/.
 # Node comes from .nvmrc, pnpm from "packageManager" in package.json.
 
 [build]

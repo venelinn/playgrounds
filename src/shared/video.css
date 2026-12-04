@@ -1,4 +1,4 @@
-/* Explainer videos (partials/video.ejs): a "Watch" pill under the page title, and the video in the site's
+/* Explainer videos (components/VideoButton.astro): a "Watch" pill under the page title, and the video in the site's
    dialog (.wild-dialog, shared/wild.css; this file only sizes it for a portrait video). */
 
 .video-button {

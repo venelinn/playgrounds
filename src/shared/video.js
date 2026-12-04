@@ -1,4 +1,4 @@
-// Explainer videos (partials/video.ejs): the dialog opens with no JavaScript (invoker commands); this only
+// Explainer videos (components/VideoButton.astro): the dialog opens with no JavaScript (invoker commands); this only
 // starts the video from the beginning when it opens (unless reduced motion is asked for) and pauses it on close.
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");

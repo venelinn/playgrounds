@@ -82,6 +82,32 @@ Ideas from 2026-12-04. Goal: answer the team lead's "education for everyone" (kn
 | 7 | **"I design / I build" switch** | Not an onboarding quiz. One header switch (remembered) changes emphasis: designers get "what it means for your designs" + examples first, code collapsed; devs get code + support first | ⬜ |
 | 8 | Pitch to the team lead | 15 min, one slide: your education goal → what exists → next step (skill + prompts). Mention foundations for legacy projects | ⬜ |
 
+### Why a switch, not an onboarding quiz (task 7)
+
+A popup with questions ("Designer / Developer / Just browsing") before people see anything makes many of them leave, and people pick an answer and then miss content. The goal is education for everyone, so designers and devs should see the same knowledge.
+
+Instead, a small **"I design / I build"** switch in the header changes the emphasis, not the content:
+
+- **Designer:** code collapsed, a short "What this means for your designs" note on top, In the wild examples first.
+- **Developer:** code open, browser support and copy buttons up front.
+
+It remembers the choice, it's one click to change, and there's no popup. Mostly CSS (a `data-view` attribute), so it fits the minimal-JS rule.
+
+### The ideas, strongest first (tasks 2–6)
+
+The team lead's point: "we need to make sure we know those options exist in the first place." The playgrounds are that list of options; these make it useful for AI and for the whole team.
+
+1. **Shared skill** (task 3): one file per feature that the team's AI reads: what exists, when to use it, what to watch for. The playgrounds are the human version; the skill is the AI version.
+2. **"How to ask for it"** (task 2): a ready-made prompt for AI and for design specs on every playground. "Build an accordion" vs "build an accordion that animates both ways, closes the others, and works without JS". Designers copy it and get better results.
+3. **Before / after** (task 4): the same task to AI twice, with a basic prompt and with an informed one, results side by side.
+4. **Short videos** (tasks 1, 5): one feature a week in Slack. Easy for designers to take in.
+5. **A designer quote** (task 6): one sentence from a designer on what they learned. Proof from users beats anything we say ourselves.
+6. **Foundations for older projects:** AI can't fix legacy code without people who know HTML and CSS. A reason the education matters.
+
+### Presenting it (task 8)
+
+Not more features. 15 minutes, one slide: the education goal → what exists today → the next step (shared skill + prompts).
+
 ## Done
 
 | Date       | What                                                                                                                                                             |
@@ -94,3 +120,4 @@ Ideas from 2026-12-04. Goal: answer the team lead's "education for everyone" (kn
 | 2026-12-02 | Home page **quick filters**: Layout, Text, Colour & shape, Components, Values & math (CSS only, `tiles` map in `index.ejs`)                                      |
 | 2026-12-03 | **Popover** In the wild: a submenu that doesn't slam shut (from Ariakit's video): no fix / delay / triangle / five points, the safe area drawn with `clip-path: polygon()`. The code dialog can now show a JS part too |
 | 2026-12-04 | **Container Queries** explainer video (`video/`), in landscape (desktop) and portrait (phones) from one page, shown on its playground: a "Watch it in 52 seconds" pill under the title opens it in the site's dialog (`partials/video.ejs`, `shared/video.css`, `shared/video.js`) |
+| 2026-12-04 | **Moved from EJS to Astro** (branch `astro`): pages in `src/pages/*.astro`, each playground's parts in `src/playgrounds/<name>/`, a `Playground` layout and `Control`, `WildSection`, `WildExample`, `VideoButton` components; In the wild CSS in real files (`examples/*.css`). Every page checked against the EJS build: identical pixels in dark, light and phone |

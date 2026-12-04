@@ -1,0 +1,207 @@
+---
+import Control from "../components/Control.astro";
+import WildExample from "../components/WildExample.astro";
+import WildSection from "../components/WildSection.astro";
+import Playground from "../layouts/Playground.astro";
+import cyber from "../playgrounds/shapes/examples/cyber.css?raw";
+import hero from "../playgrounds/shapes/examples/hero.css?raw";
+import ticket from "../playgrounds/shapes/examples/ticket.css?raw";
+import "../shared/controls.css";
+import "../shared/compat.css";
+import "../shared/tour.css";
+import "../shared/info.css";
+import "../shared/groups.css";
+import "../shared/grid.css";
+import "../shared/wild.css";
+import "../playgrounds/shapes/style.css";
+
+// corner-shape keywords: [value, short text]. superellipse() gets its number from the slider.
+const keywords = [
+  ["round", "the usual curve"],
+  ["squircle", "softer, like app icons"],
+  ["bevel", "cut straight across"],
+  ["scoop", "curved inwards"],
+  ["notch", "a square bite"],
+  ["square", "no curve at all"],
+  ["superellipse", "your own number"],
+];
+---
+
+<Playground
+  title="Shapes"
+  description="corner-shape gives corners a new form (squircle, bevel, scoop, notch), and shape() draws clip-paths that stretch with their box. No SVG, no images."
+  appClass="shapes-playground"
+  tour
+  nav={[
+    { id: "settings", label: "Settings" },
+    { id: "corners", label: "Corners" },
+    { id: "paths", label: "Paths with shape()" },
+    { id: "code", label: "CSS and tips" },
+    { id: "in-the-wild", label: "In the wild" },
+    { id: "browser-support", label: "Browser support" },
+    { id: "reference", label: "Reference" },
+  ]}
+  features={[
+    {
+      feature: "corner-shape",
+      label: "corner-shape",
+      test: "corner-shape: bevel",
+      caniuse: "corner-shape",
+      note: "Falls back to round corners",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/corner-shape",
+    },
+    {
+      feature: "shape-function",
+      label: "shape()",
+      test: "clip-path: shape(from 0 0, line to 100% 0, line to 0 100%, close)",
+      caniuse: "shape()",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/shape",
+    },
+  ]}
+  references={[
+    {
+      title: "Use These 16 New CSS Features Instead of JavaScript (video)",
+      url: "https://www.youtube.com/watch?v=mUdAoSwJ8Uw",
+      source: "Web Dev Simplified",
+    },
+    {
+      title: "corner-shape",
+      url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/corner-shape",
+      source: "MDN",
+    },
+    {
+      title: "shape()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/shape",
+      source: "MDN",
+    },
+  ]}
+>
+  <p class="app__intro">
+    Two new ways to shape a box. <code>corner-shape</code> changes <strong>what kind</strong> of corner
+    <code>border-radius</code> draws: a squircle, a straight bevel, a scoop, a notch. <code>shape()</code> draws a
+    <code>clip-path</code> with lines and curves in <code>%</code> and <code>calc()</code>, so it
+    <strong>stretches with the box</strong>. No SVG, no images.
+  </p>
+
+  <div class="groups" id="settings">
+    <fieldset class="group group--corners">
+      <legend class="group__title" id="corners-title">Corners <span class="group__formula" id="corners-formula"></span></legend>
+      <div class="picks" role="radiogroup" aria-labelledby="corners-title">
+        {keywords.map(([value, text], i) => (
+          <label class="pick">
+            <input class="pick__input" type="radio" name="corner" value={value} checked={i === 1}>
+            <span class="pick__name">{value}</span>
+            <span class="pick__text">{text}</span>
+          </label>
+        ))}
+      </div>
+      <div class="controls">
+        <Control id="radius" label="border-radius" min={0} max={60} step={1} value={36} unit="px" />
+        <Control id="k" label="superellipse()" min={-3} max={3} step={0.5} value={1.5} inputmode="decimal" hint="Only for superellipse: 1 is round, 2 a squircle, 0 a bevel, below 0 scoops in." />
+      </div>
+    </fieldset>
+
+    <fieldset class="group group--paths">
+      <legend class="group__title" id="paths-title">shape()</legend>
+      <div class="controls">
+        <Control id="tip" label="Arrow tip" min={20} max={140} step={5} value={80} unit="px" />
+        <Control id="wave" label="Wave depth" min={0} max={80} step={5} value={40} unit="px" />
+      </div>
+    </fieldset>
+  </div>
+
+  <section class="stage" aria-labelledby="corners-stage-title" id="corners">
+    <div class="stage__bar">
+      <h2 class="stage__heading" id="corners-stage-title">Corners</h2>
+      <span class="stage__summary" id="corners-summary" aria-live="polite"></span>
+    </div>
+    <p class="corners__note">Your browser doesn't support <code>corner-shape</code> yet, so every corner below is plain round. That's the fallback: nothing breaks.</p>
+    <div class="corners" id="corners-demo">
+      <div class="corners__main">
+        <span class="corners__label" id="corners-label"></span>
+      </div>
+      <ul class="corners__all">
+        {keywords.map(([value]) => (
+          <li class={`corners__item corners__item--${value}`}>{value}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="stage" aria-labelledby="paths-stage-title" id="paths">
+    <div class="stage__bar">
+      <h2 class="stage__heading" id="paths-stage-title">Paths with shape()</h2>
+      <span class="stage__hint">Drag the corner ↘: the shapes stretch, the tip and the wave keep their size</span>
+    </div>
+    <div class="frame frame--paths">
+      <div class="paths" id="paths-demo">
+        <div class="paths__arrow">Next step</div>
+        <div class="paths__wave">Wave</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="compare" id="code">
+    <div class="card">
+      <div class="card__head">
+        <span class="card__title">CSS</span>
+        <button class="card__button card__button--icon tip" type="button" id="copy" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+      </div>
+      <pre class="card__code"><code id="css-code"></code></pre>
+    </div>
+    <div class="card">
+      <div class="card__head"><span class="card__title">Good to know</span></div>
+      <ul class="tips">
+        <li><strong><code>corner-shape</code> needs a radius:</strong> it changes the kind of corner <code>border-radius</code> draws, so with a radius of 0 nothing changes.</li>
+        <li><strong>Borders, shadows and outlines follow it,</strong> unlike a <code>clip-path</code>, which cuts them off.</li>
+        <li><strong>It animates:</strong> going from <code>notch</code> to <code>round</code> is a smooth change, because every keyword is a <code>superellipse()</code> number underneath.</li>
+        <li><strong>Firefox doesn't have <code>corner-shape</code> yet</strong> (Chrome, Edge and Safari 27.3 do). It falls back to round corners, so it's safe to use as a nice extra.</li>
+        <li><strong><code>shape()</code> vs <code>path()</code>:</strong> <code>path()</code> takes SVG numbers in pixels only. <code>shape()</code> takes <code>%</code>, <code>calc()</code> and variables, so a 80px arrow tip stays 80px on any width.</li>
+        <li><strong>Same commands, smooth morph:</strong> two <code>shape()</code>s with the same list of commands can transition into each other (a play icon into pause, for example).</li>
+      </ul>
+    </div>
+  </div>
+
+  <WildSection>
+    <WildExample id="ticket" title="Event ticket" css={ticket}>
+      <Fragment slot="text"><code>corner-shape: scoop</code> bites the corners inwards, like a torn-off ticket. Where it isn't supported yet (Firefox), the ticket just has round corners.</Fragment>
+      <div class="ticket">
+        <div class="ticket__main">
+          <span class="ticket__kicker">Admit one · Hall B</span>
+          <p class="ticket__title">Stylesheet Summit 2027</p>
+          <span class="ticket__meta">June 10 · 9:00 AM · Seat 14F</span>
+        </div>
+        <span class="ticket__stub">#0042</span>
+      </div>
+    </WildExample>
+
+    <WildExample id="cyber" title="Cut-corner buttons" css={cyber}>
+      <Fragment slot="text"><code>notch</code> on two corners gives the sci-fi look; on hover they turn <code>round</code>, and the change animates. Without support they're plain rounded buttons.</Fragment>
+      <div class="cyber-row">
+        <button class="cyber" type="button">Launch</button>
+        <button class="cyber" type="button">Settings</button>
+        <button class="cyber" type="button">Log out</button>
+      </div>
+    </WildExample>
+
+    <WildExample id="hero" title="Wavy hero section" css={hero} wide>
+      <Fragment slot="text">One <code>clip-path: shape()</code> cuts the wave. Its points are in <code>%</code> and <code>calc()</code>, so it stretches to any width while the wave keeps its height in pixels. Drag the corner.</Fragment>
+      <div class="frame frame--hero">
+        <div class="hero-box">
+          <div class="hero">
+            <p class="hero__title">Build it with CSS.</p>
+            <p class="hero__text">The wave at the bottom of this section is a single clip-path, and it stretches to any width.</p>
+          </div>
+        </div>
+      </div>
+    </WildExample>
+  </WildSection>
+
+  <script>
+    import "../shared/compat.js";
+    import "../shared/tour.js";
+    import "../shared/info.js";
+    import "../shared/wild.js";
+    import "../playgrounds/shapes/script.js";
+  </script>
+</Playground>

@@ -1,0 +1,42 @@
+.profile-box {
+  container-type: inline-size;
+}
+
+.profile {
+  /* 0 at 260px wide, 1 at 560px wide */
+  --p: progress(100cqi, 260px, 560px);
+
+  display: flex;
+  align-items: center;
+  gap: calc(10px + 14px * var(--p));
+  padding: calc(12px + 16px * var(--p));
+  border-radius: 16px;
+  background: light-dark(#ffffff, #1b1f2a);
+  color: light-dark(#1f2937, #e5e7eb);
+  font-family: system-ui, sans-serif;
+}
+
+.profile__avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(44px + 52px * var(--p));
+  aspect-ratio: 1;
+  /* a circle when small, a rounded square when big */
+  border-radius: calc(50% - 30% * var(--p));
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  color: #ffffff;
+  font-size: calc(15px + 15px * var(--p));
+  font-weight: 700;
+}
+
+.profile__name {
+  margin: 0;
+  font-size: calc(15px + 6px * var(--p));
+}
+
+.profile__bio {
+  margin: 0;
+  color: light-dark(#6b7280, #9ca3af);
+  font-size: calc(13px + 2px * var(--p));
+}
