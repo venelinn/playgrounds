@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=720">
+<title>Container Queries · video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<!--
+  A 52-second explainer in two formats from one page: portrait 720×1280 and landscape 1280×720 (?format=landscape),
+  rendered at 1.5× (1080×1920, 1920×1080). The video is this page: every move is a CSS animation on one timeline
+  (animation-delay = the second it happens), the card really uses container queries, and so does the frame: a
+  container query on it lays the scenes out for portrait or landscape.
+  Open it in Chrome to watch it live (click to replay). video/render.mjs seeks it frame by frame into an MP4.
+-->
+<style>
+  @property --w {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 600;
+  }
+
+  :root {
+    --bg: #0d0f14;
+    --panel: #141821;
+    --card: #181c26;
+    --line: #2a303d;
+    --ink: #e8eaf0;
+    --muted: #8a92a6;
+    --blue: #3b82f6;
+    --red: #f87171;
+    --green: #4ade80;
+    --cyan: #22d3ee;
+    --violet: #8b5cf6;
+    --pink: #db2777;
+    --gradient: linear-gradient(90deg, #22d3ee, #8b5cf6, #db2777);
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: #05060a;
+  }
+
+  body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    color: var(--ink);
+  }
+
+  .frame {
+    position: relative;
+    width: var(--frame-w, 720px);
+    height: var(--frame-h, 1280px);
+    overflow: hidden;
+    container: frame / size;
+    background:
+      radial-gradient(80% 40% at 50% 0%, #1b1f3a 0%, transparent 70%),
+      var(--bg);
+  }
+
+  /* ───── Animations: everything sits on one timeline ───── */
+  @keyframes fade-in { from { opacity: 0; translate: 0 14px; } }
+  @keyframes fade-out { to { opacity: 0; translate: 0 -10px; } }
+  @keyframes word-in { from { opacity: 0; translate: 0 0.35em; filter: blur(6px); } }
+  @keyframes swipe { from { background-size: 0% 100%; } }
+  @keyframes grow { from { scale: 0 1; } }
+  @keyframes pop { from { opacity: 0; scale: 0.85; } }
+
+  /* In and out live on two elements, so both can fill */
+  .in {
+    animation: fade-in 0.5s cubic-bezier(.2, .7, .2, 1) var(--in) both;
+  }
+
+  .out {
+    animation: fade-out 0.35s ease-in var(--out) both;
+  }
+
+  /* ───── Chapter bar ───── */
+  .chapters {
+    position: absolute;
+    inset: var(--chapters-inset, 70px 48px auto);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+
+  .chapter {
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+    font: 600 15px / 1 "Source Sans 3", sans-serif;
+    color: var(--muted);
+  }
+
+  .chapter__bar {
+    width: 100%;
+    height: 3px;
+    border-radius: 3px;
+    background: #ffffff1a;
+    overflow: hidden;
+  }
+
+  .chapter__bar::after {
+    content: "";
+    display: block;
+    height: 100%;
+    background: var(--violet);
+    transform-origin: left;
+    animation: grow var(--len) linear var(--at) both;
+  }
+
+  .chapter__label {
+    animation: chapter-on 0.01s var(--at) both;
+  }
+
+  @keyframes chapter-on { from { color: var(--muted); } to { color: var(--ink); } }
+
+  /* ───── Captions ───── */
+  .caption {
+    position: absolute;
+    inset: var(--caption-inset, 170px 48px auto);
+    margin: 0;
+    font: 750 50px / 1.08 "Source Sans 3", sans-serif;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .w {
+    display: inline-block;
+    animation: word-in 0.42s cubic-bezier(.2, .7, .2, 1) calc(var(--in) + var(--i) * 0.11s) both;
+  }
+
+  .mark {
+    padding: 0 0.12em;
+    margin: 0 -0.04em;
+    border-radius: 0.14em;
+    background: var(--_mark, #ffffff22) no-repeat left / 100% 100%;
+    animation:
+      word-in 0.42s cubic-bezier(.2, .7, .2, 1) calc(var(--in) + var(--i) * 0.11s) both,
+      swipe 0.45s cubic-bezier(.6, 0, .2, 1) calc(var(--in) + var(--i) * 0.11s + 0.2s) both;
+  }
+
+  .mark--red { --_mark: linear-gradient(#ef4444cc, #ef4444cc); }
+  .mark--green { --_mark: linear-gradient(#16a34acc, #16a34acc); }
+  .mark--violet { --_mark: linear-gradient(90deg, #7c3aedcc, #db2777cc); }
+  .mark--blue { --_mark: linear-gradient(#2563ebcc, #2563ebcc); }
+
+  /* ───── Stage pieces ───── */
+  /* A scene: the UI, then its code. One column in portrait, side by side in landscape */
+  .scene {
+    position: absolute;
+    inset: var(--scene-inset, 420px 48px 0);
+    display: grid;
+    grid-template-columns: var(--scene-cols, 624px);
+    gap: 64px 56px;
+    align-content: start;
+    align-items: start;
+  }
+
+  /* A selected box, as in a design tool */
+  .box {
+    position: relative;
+    width: calc(var(--w) * 1px);
+    outline: 1.5px solid var(--blue);
+    outline-offset: 6px;
+  }
+
+  .box__handle {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid var(--blue);
+    background: #fff;
+  }
+
+  .box__handle:nth-child(1) { top: -11px; left: -11px; }
+  .box__handle:nth-child(2) { top: -11px; right: -11px; }
+  .box__handle:nth-child(3) { bottom: -11px; left: -11px; }
+  .box__handle:nth-child(4) { bottom: -11px; right: -11px; }
+
+  .box__name {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: -6px;
+    font: 600 13px / 1 "Source Sans 3", sans-serif;
+    color: #93c5fd;
+    white-space: nowrap;
+  }
+
+  .box__size {
+    position: absolute;
+    top: calc(100% + 16px);
+    left: 50%;
+    translate: -50% 0;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: var(--blue);
+    color: #fff;
+    font: 600 13px / 1 var(--mono);
+    white-space: nowrap;
+    counter-reset: w var(--w);
+  }
+
+  .box__size::before {
+    content: counter(w) " px";
+  }
+
+  .status {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font: 650 14px / 1 "Source Sans 3", sans-serif;
+    white-space: nowrap;
+  }
+
+  .status--bad { background: #ef444426; color: var(--red); }
+  .status--good { background: #22c55e26; color: var(--green); }
+  .status--info { background: #8b5cf633; color: #c4b5fd; }
+
+  .pop {
+    animation: pop 0.35s cubic-bezier(.3, 1.4, .5, 1) var(--in) both;
+  }
+
+  .pop.out {
+    animation:
+      pop 0.35s cubic-bezier(.3, 1.4, .5, 1) var(--in) both,
+      fade-out 0.3s ease-in var(--out) both;
+  }
+
+  /* Code panel */
+  .code {
+    margin: 0;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--panel);
+    font: 400 var(--code-size, 16px) / 1.65 var(--mono);
+    color: var(--ink);
+    white-space: pre;
+  }
+
+  .code__line {
+    display: block;
+    margin-inline: -20px;
+    padding-inline: 17px 20px;
+    border-left: 3px solid var(--_bar, transparent);
+    background: var(--_hl, transparent);
+  }
+
+  .t-sel { color: #c4b5fd; }
+  .t-prop { color: #67e8f9; }
+  .t-val { color: #f9a8d4; }
+  .t-at { color: #fbbf24; }
+  .t-com { color: #6b7280; }
+
+  .note {
+    margin: 14px 0 0;
+    font: 600 17px / 1.3 "Source Sans 3", sans-serif;
+    color: var(--muted);
+  }
+
+  /* ───── The card (the real thing: container queries) ───── */
+  .card {
+    display: grid;
+    grid-template-columns: var(--_cols, 1fr);
+    gap: 14px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 18px 40px -24px #000;
+  }
+
+  .card__img {
+    aspect-ratio: var(--_ratio, 16 / 10);
+    border-radius: 12px;
+    background:
+      radial-gradient(circle at 68% 38%, #fde68a 0 9%, #fde68a00 10%),
+      linear-gradient(#f9a8d4 0%, #fb923c 52%, #38bdf8 53%, #0369a1 100%);
+  }
+
+  .card__body {
+    display: grid;
+    align-content: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .card__eyebrow {
+    font: 650 12px / 1 "Source Sans 3", sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+
+  .card__title {
+    margin: 0;
+    font: 750 24px / 1.1 "Source Sans 3", sans-serif;
+  }
+
+  .card__meta {
+    font: 500 15px / 1.3 "Source Sans 3", sans-serif;
+    color: var(--muted);
+  }
+
+  .card__desc {
+    display: var(--_desc, none);
+    margin: 2px 0 0;
+    font: 400 16px / 1.4 "Source Sans 3", sans-serif;
+    color: #c3c8d4;
+  }
+
+  .card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .card__price {
+    font: 750 22px / 1 "Source Sans 3", sans-serif;
+  }
+
+  .card__button {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--gradient);
+    color: #fff;
+    font: 700 15px / 1 "Source Sans 3", sans-serif;
+  }
+
+  /* Without container queries: two fixed columns, whatever the space */
+  .card--fixed {
+    --_cols: 180px 1fr;
+    --_ratio: 1;
+    overflow: hidden; /* like most real cards: what doesn't fit gets cut */
+  }
+
+  /* With them: the card asks its container */
+  .cq {
+    container: card / inline-size;
+  }
+
+  @container card (width > 300px) {
+    .card { --_cols: 130px 1fr; --_ratio: 1; }
+  }
+
+  @container card (width > 520px) {
+    .card { --_cols: 220px 1fr; --_ratio: 4 / 3; --_desc: block; }
+  }
+
+  /* ───── Scene 1: the problem ───── */
+  .s1-box {
+    --w: 624;
+    animation: s1-width 1.4s cubic-bezier(.6, 0, .2, 1) 5.6s both;
+  }
+
+  @keyframes s1-width { to { --w: 230; } }
+
+  .s1-name-main { animation: fade-out 0.2s 5.6s both; }
+  .s1-name-side { animation: fade-in 0.3s 6.4s both; position: absolute; inset: 0; }
+
+  /* ───── Scene 2: media queries ───── */
+  .browser {
+    position: relative;
+    width: 624px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #10131b;
+    overflow: hidden;
+  }
+
+  .browser__bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding-inline: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .browser__dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #3a4050;
+  }
+
+  .browser__url {
+    margin-left: 14px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: #1b202b;
+    font: 500 13px / 1 var(--mono);
+    color: var(--muted);
+  }
+
+  .browser__page {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .wire {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+
+  .wire__block {
+    height: var(--h, 18px);
+    border-radius: 8px;
+    background: #1d2230;
+  }
+
+  .aside {
+    position: relative;
+    outline: 1.5px dashed #ef444499;
+    outline-offset: 6px;
+    border-radius: 4px;
+  }
+
+  /* ───── Scene 3: container queries ───── */
+  .s3-box {
+    --w: 624;
+    animation: s3-width 6.6s 28.2s both;
+  }
+
+  @keyframes s3-width {
+    0% { --w: 624; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
+    21.2% { --w: 400; }
+    36.4% { --w: 400; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
+    57.6% { --w: 230; }
+    75.8% { --w: 230; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
+    100% { --w: 624; }
+  }
+
+  /* The code panel sits inside the container, so it can light up the rule that's on, with a container query */
+  .s3-code {
+    position: absolute;
+    top: var(--s3-code-top, calc(100% + 64px));
+    left: var(--s3-code-left, -6px);
+    width: var(--s3-code-w, 624px);
+  }
+
+  @container card (width > 300px) {
+    .s3-code .l-300 { --_hl: #22d3ee1a; --_bar: var(--cyan); }
+  }
+
+  @container card (width > 520px) {
+    .s3-code .l-520 { --_hl: #8b5cf626; --_bar: var(--violet); }
+  }
+
+  @container card (width <= 300px) {
+    .s3-code .l-base { --_hl: #ffffff10; --_bar: #9ca3af; }
+  }
+
+  .s3-layout {
+    top: -46px;
+    right: -6px;
+  }
+
+  .s3-layout::after {
+    content: "Stacked";
+  }
+
+  @container card (width > 300px) {
+    .s3-layout::after { content: "Side by side"; }
+  }
+
+  @container card (width > 520px) {
+    .s3-layout::after { content: "Spread out"; }
+  }
+
+  /* ───── Scene 4: one card everywhere ───── */
+  .page {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: var(--page-cols, 400px 1fr);
+    gap: 40px 16px;
+    align-items: start;
+  }
+
+  .page > :first-child {
+    grid-column: var(--hero-span, 1 / -1);
+  }
+
+  .slot {
+    position: relative;
+    outline: 1.5px solid #3b82f699;
+    outline-offset: 6px;
+  }
+
+  .slot .box__size {
+    top: auto;
+    bottom: calc(100% + 12px);
+    left: auto;
+    right: -6px;
+    translate: none;
+  }
+
+  .slot .box__size::before {
+    content: var(--_label, var(--label-p));
+  }
+
+  /* ───── Landscape: the frame is a container too ───── */
+  .frame--landscape {
+    --frame-w: 1280px;
+    --frame-h: 720px;
+  }
+
+  @container frame (orientation: landscape) {
+    .chapters { --chapters-inset: 40px 64px auto; }
+    .caption { --caption-inset: 104px 64px auto; }
+    .scene { --scene-inset: 250px 64px 0; --scene-cols: 624px 1fr; }
+    .code { --code-size: 14px; }
+    .s3-code { --s3-code-top: -6px; --s3-code-left: 686px; --s3-code-w: 466px; }
+    .page { --page-cols: 560px 360px 1fr; --hero-span: auto; }
+    .slot { --_label: var(--label-l); }
+  }
+
+  /* ───── Scene 5: the end ───── */
+  .end {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 34px;
+    padding: 48px;
+    text-align: center;
+  }
+
+  .end__line {
+    margin: 0;
+    font: 800 68px / 1.02 "Source Sans 3", sans-serif;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .grad {
+    background: var(--gradient);
+    background-clip: text;
+    color: transparent;
+  }
+
+  .wordmark {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font: 800 40px / 1.2 "Source Sans 3", sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .wordmark__css {
+    font: 600 28px / 1 var(--mono);
+    color: var(--cyan);
+  }
+
+  .end__sub {
+    font: 600 22px / 1.3 "Source Sans 3", sans-serif;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+
+  <!-- Chapters -->
+  <div class="chapters out" style="--out: 45.6s">
+    <div class="chapter" style="--at: 0s; --len: 23s"><span class="chapter__bar"></span><span class="chapter__label">The problem</span></div>
+    <div class="chapter" style="--at: 23s; --len: 14s"><span class="chapter__bar"></span><span class="chapter__label">The fix</span></div>
+    <div class="chapter" style="--at: 37s; --len: 9s"><span class="chapter__bar"></span><span class="chapter__label">Everywhere</span></div>
+  </div>
+
+  <!-- Captions: words come in one by one (--in), the line leaves at --out -->
+  <p class="caption out" style="--in: 0.4s; --out: 4.3s" data-words>Your card looks <span class="mark mark--green">great</span></p>
+  <p class="caption out" style="--in: 4.6s; --out: 9.2s" data-words>…until it lands in a <span class="mark mark--red">sidebar</span></p>
+  <p class="caption out" style="--in: 9.5s; --out: 13.6s" data-words>Same card. <span class="mark mark--red">Broken</span> layout.</p>
+  <p class="caption out" style="--in: 14.2s; --out: 18.4s" data-words>Media queries only know the <span class="mark mark--blue">screen</span></p>
+  <p class="caption out" style="--in: 18.7s; --out: 22.6s" data-words>The screen is wide. The sidebar <span class="mark mark--red">isn't.</span></p>
+  <p class="caption out" style="--in: 23.2s; --out: 27.4s" data-words>Container queries ask the <span class="mark mark--violet">box</span></p>
+  <p class="caption out" style="--in: 27.7s; --out: 32.6s" data-words>Less room? It <span class="mark mark--violet">adapts.</span></p>
+  <p class="caption out" style="--in: 32.9s; --out: 36.6s" data-words>More room? It <span class="mark mark--violet">grows back.</span></p>
+  <p class="caption out" style="--in: 37.2s; --out: 41.4s" data-words>One card. <span class="mark mark--green">Every</span> place.</p>
+  <p class="caption out" style="--in: 41.7s; --out: 45.6s" data-words>Each one picks its own <span class="mark mark--violet">layout.</span></p>
+
+  <!-- Scene 1: the card, then the same card in a sidebar -->
+  <div class="scene out" style="--out: 13.8s">
+    <div class="in" style="--in: 0.6s">
+      <div class="box s1-box">
+        <span class="box__handle"></span><span class="box__handle"></span><span class="box__handle"></span><span class="box__handle"></span>
+        <span class="box__name"><span class="s1-name-main">Main column</span><span class="s1-name-side">Sidebar</span></span>
+        <article class="card card--fixed">
+          <div class="card__img"></div>
+          <div class="card__body">
+            <span class="card__eyebrow">Portugal</span>
+            <h3 class="card__title">Lisbon getaway</h3>
+            <span class="card__meta">3 nights · ★ 4.8</span>
+            <div class="card__foot"><span class="card__price">$489</span><span class="card__button">Book</span></div>
+          </div>
+        </article>
+        <span class="box__size"></span>
+        <span class="status status--good pop out" style="--in: 1.6s; --out: 5.4s; top: -46px; right: -6px">✓ Looks right</span>
+        <span class="status status--bad pop" style="--in: 7.2s; top: -46px; right: -6px">✗ Text cut off</span>
+      </div>
+    </div>
+    <div class="in" style="--in: 9.8s">
+      <pre class="code"><span class="t-sel">.card</span> {
+  <span class="t-prop">display</span>: <span class="t-val">grid</span>;
+  <span class="t-prop">grid-template-columns</span>: <span class="t-val">180px 1fr</span>;
+}</pre>
+      <p class="note">Two fixed columns, no matter how much room there is.</p>
+    </div>
+  </div>
+
+  <!-- Scene 2: media queries look at the screen -->
+  <div class="scene out" style="--out: 22.8s">
+    <div class="in" style="--in: 14.2s">
+      <div class="browser">
+        <div class="browser__bar">
+          <span class="browser__dot"></span><span class="browser__dot"></span><span class="browser__dot"></span>
+          <span class="browser__url">travel.example / deals</span>
+        </div>
+        <div class="browser__page">
+          <div class="wire">
+            <div class="wire__block" style="--h: 150px"></div>
+            <div class="wire__block" style="--h: 22px; width: 70%"></div>
+            <div class="wire__block"></div>
+            <div class="wire__block" style="width: 85%"></div>
+            <div class="wire__block" style="width: 60%"></div>
+            <div class="wire__block" style="--h: 110px"></div>
+          </div>
+          <div class="aside">
+            <article class="card card--fixed">
+              <div class="card__img"></div>
+              <div class="card__body">
+                <span class="card__eyebrow">Portugal</span>
+                <h3 class="card__title">Lisbon getaway</h3>
+                <span class="card__meta">3 nights · ★ 4.8</span>
+                <div class="card__foot"><span class="card__price">$489</span><span class="card__button">Book</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+      <span class="status status--good pop" style="--in: 15.6s; top: -46px; left: 0">✓ Screen: 1440 px wide</span>
+      <span class="status status--bad pop" style="--in: 19.3s; top: -46px; right: 0">✗ Sidebar: 240 px</span>
+    </div>
+    <div class="in" style="--in: 15.2s">
+      <pre class="code"><span class="t-at">@media</span> (<span class="t-prop">width</span> &gt; <span class="t-val">900px</span>) {
+  <span class="t-sel">.card</span> { <span class="t-prop">grid-template-columns</span>: <span class="t-val">180px 1fr</span>; }
+}</pre>
+      <p class="note">It asks the screen. The card never gets a say.</p>
+    </div>
+  </div>
+
+  <!-- Scene 3: container queries ask the box -->
+  <div class="scene out" style="--out: 36.8s">
+    <div class="in" style="--in: 23.4s">
+      <div class="box cq s3-box">
+        <span class="box__handle"></span><span class="box__handle"></span><span class="box__handle"></span><span class="box__handle"></span>
+        <span class="box__name">Container</span>
+        <article class="card">
+          <div class="card__img"></div>
+          <div class="card__body">
+            <span class="card__eyebrow">Portugal</span>
+            <h3 class="card__title">Lisbon getaway</h3>
+            <span class="card__meta">3 nights · ★ 4.8</span>
+            <p class="card__desc">Old-town hotel, breakfast and a tram pass included.</p>
+            <div class="card__foot"><span class="card__price">$489</span><span class="card__button">Book</span></div>
+          </div>
+        </article>
+        <span class="box__size"></span>
+        <span class="status status--info s3-layout"></span>
+        <pre class="code s3-code in" style="--in: 24.2s"><span class="code__line l-base"><span class="t-sel">.box</span> { <span class="t-prop">container-type</span>: <span class="t-val">inline-size</span>; }</span><span class="code__line"> </span><span class="code__line l-300"><span class="t-at">@container</span> (<span class="t-prop">width</span> &gt; <span class="t-val">300px</span>) { <span class="t-com">/* side by side */</span> }</span><span class="code__line l-520"><span class="t-at">@container</span> (<span class="t-prop">width</span> &gt; <span class="t-val">520px</span>) { <span class="t-com">/* + details */</span> }</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scene 4: the same card in three places -->
+  <div class="scene out" style="--out: 45.8s">
+    <div class="page">
+      <div class="slot cq in" style="--in: 37.6s; --label-p: 'Hero · 624 px'; --label-l: 'Hero · 560 px'">
+        <article class="card">
+          <div class="card__img"></div>
+          <div class="card__body">
+            <span class="card__eyebrow">Portugal</span>
+            <h3 class="card__title">Lisbon getaway</h3>
+            <span class="card__meta">3 nights · ★ 4.8</span>
+            <p class="card__desc">Old-town hotel, breakfast and a tram pass included.</p>
+            <div class="card__foot"><span class="card__price">$489</span><span class="card__button">Book</span></div>
+          </div>
+        </article>
+        <span class="box__size"></span>
+      </div>
+      <div class="slot cq in" style="--in: 38.3s; --label-p: 'Grid · 400 px'; --label-l: 'Grid · 360 px'">
+        <article class="card">
+          <div class="card__img"></div>
+          <div class="card__body">
+            <span class="card__eyebrow">Portugal</span>
+            <h3 class="card__title">Lisbon getaway</h3>
+            <span class="card__meta">3 nights · ★ 4.8</span>
+            <p class="card__desc">Old-town hotel, breakfast and a tram pass included.</p>
+            <div class="card__foot"><span class="card__price">$489</span><span class="card__button">Book</span></div>
+          </div>
+        </article>
+        <span class="box__size"></span>
+      </div>
+      <div class="slot cq in" style="--in: 39s; --label-p: 'Sidebar · 208 px'; --label-l: 'Sidebar · 200 px'">
+        <article class="card">
+          <div class="card__img"></div>
+          <div class="card__body">
+            <span class="card__eyebrow">Portugal</span>
+            <h3 class="card__title">Lisbon getaway</h3>
+            <span class="card__meta">3 nights · ★ 4.8</span>
+            <p class="card__desc">Old-town hotel, breakfast and a tram pass included.</p>
+            <div class="card__foot"><span class="card__price">$489</span><span class="card__button">Book</span></div>
+          </div>
+        </article>
+        <span class="box__size"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scene 5: the end -->
+  <div class="end">
+    <p class="end__line" style="--in: 46.2s" data-words>Design for the <span class="grad">box,</span> not the screen.</p>
+    <div class="wordmark in" style="--in: 48.6s"><span class="wordmark__css">{ css }</span><span class="grad">playgrounds</span></div>
+    <div class="end__sub in" style="--in: 49.3s">Try it: Container Queries playground</div>
+  </div>
+</div>
+
+<script>
+  // Captions: wrap each word (a highlighted phrase counts as one) so it can come in on its own beat.
+  for (const line of document.querySelectorAll("[data-words]")) {
+    let i = 0;
+    for (const node of [...line.childNodes]) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const parts = node.textContent.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        for (const part of parts) {
+          if (!part) continue;
+          if (/^\s+$/.test(part)) { frag.append(part); continue; }
+          const word = document.createElement("span");
+          word.className = "w";
+          word.style.setProperty("--i", i++);
+          word.textContent = part;
+          frag.append(word);
+        }
+        node.replaceWith(frag);
+      } else {
+        node.classList.add("w");
+        node.style.setProperty("--i", i++);
+      }
+    }
+  }
+
+  // Format: ?format=landscape makes the frame 1280×720; its container query does the rest.
+  if (new URLSearchParams(location.search).get("format") === "landscape") {
+    document.getElementById("frame").classList.add("frame--landscape");
+  }
+
+  // Rendering: video/render.mjs calls seek(t) for each frame. Watching: click to replay.
+  window.seek = (seconds) => {
+    for (const animation of document.getAnimations()) {
+      animation.pause();
+      animation.currentTime = seconds * 1000;
+    }
+  };
+  document.addEventListener("click", () => {
+    for (const animation of document.getAnimations()) {
+      animation.currentTime = 0;
+      animation.play();
+    }
+  });
+</script>
+</body>
+</html>

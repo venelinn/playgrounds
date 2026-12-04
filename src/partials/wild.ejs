@@ -6,6 +6,8 @@
               so the demo always runs on exactly the code shown. Self-contained (own colours, light-dark()).
     parts     optional, instead of css: [{ title, text?, css }], shown as separate code boxes in the dialog
               (e.g. "what makes it work" and "the look"); the demo runs on all of them joined.
+              A part can hold js instead of css: it's shown the same way but not put in the <style>; put the
+              same string in a <script> in html, so the demo runs on exactly the code shown.
     html      the example's markup
     text      one or two sentences (HTML allowed)
     wide      true = the card spans the whole row (for examples that need room, e.g. container-based)
@@ -26,7 +28,7 @@
         <div class="wild__list">
 <% examples.forEach((ex) => {
      const parts = ex.parts || [{ css: ex.css }];
-     const allCss = parts.map((part) => part.css).join("\n\n"); -%>
+     const allCss = parts.filter((part) => part.css).map((part) => part.css).join("\n\n"); -%>
           <article class="wild-card<%= ex.wide ? " wild-card--wide" : "" %>" id="wild-<%= ex.id %>">
             <style><%- allCss %></style>
             <div class="wild-card__head">
@@ -72,7 +74,7 @@
                 <div class="wild-dialog__code-box">
                   <button class="wild-dialog__copy card__button--icon tip tip--end" type="button" data-copy="<%= codeId %>" aria-label="Copy<%= part.title ? ` ${part.title}` : "" %>"><span class="card__icon" aria-hidden="true"></span></button>
                   <div class="wild-dialog__body">
-                    <pre class="card__code wild-dialog__code"><code id="<%= codeId %>"><%= part.css %></code></pre>
+                    <pre class="card__code wild-dialog__code"><code id="<%= codeId %>"><%= part.css ?? part.js %></code></pre>
                   </div>
                 </div>
 <% }) -%>

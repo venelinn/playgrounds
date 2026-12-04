@@ -64,8 +64,23 @@ built with the feature, each with its CSS and a Copy button.
 | ---------- | ----------- | --------------------------------------------------------------------------------------- |
 | Progress   | ✅          | First one, sets the pattern                                                             |
 | Siblings   | ✅          | Staggered menu (open in order, close in reverse), card fan, avatar stack                |
-| Popover    | ✅          | Dropdowns as wide as their button (`anchor-size()`), a note that follows scrolling text |
+| Popover    | ✅          | Dropdowns as wide as their button (`anchor-size()`), a note that follows scrolling text, a submenu with a safe area (delay / triangle / five points, `clip-path: polygon()`) |
 | Others     | ⏳          | One by one                                                                              |
+
+## Next up: education (beyond the playgrounds)
+
+Ideas from 2026-12-04. Goal: answer the team lead's "education for everyone" (know which options exist, so we ask AI and each other for the right thing).
+
+| # | Task | Notes | Status |
+|---|------|-------|--------|
+| 1 | Short explainer video: **Container Queries** | Ariakit style (captions word by word, measurement badges, chapter bar). The video is itself an HTML/CSS page recorded to MP4. `video/container-queries/`, render with `node video/render.mjs` → `video/out/` | ✅ v1 (52 s), waiting for feedback |
+| 2 | **"How to ask for it"** on every playground | A ready prompt for AI / design specs: "an accordion" vs "an accordion that animates both ways, closes the others, works without JS" | ⬜ |
+| 3 | **Shared skill** from the playgrounds | One file per feature the team's AI reads: what exists, when to use it, pitfalls. "Playgrounds = human version, skill = AI version" | ⬜ |
+| 4 | **Before / after** demo | Same task to AI with a plain prompt vs an informed one, results side by side | ⬜ |
+| 5 | Weekly feature post | One short video or example a week in Slack | ⬜ |
+| 6 | Designer quote | One sentence from a designer on what they learned | ⬜ |
+| 7 | **"I design / I build" switch** | Not an onboarding quiz. One header switch (remembered) changes emphasis: designers get "what it means for your designs" + examples first, code collapsed; devs get code + support first | ⬜ |
+| 8 | Pitch to the team lead | 15 min, one slide: your education goal → what exists → next step (skill + prompts). Mention foundations for legacy projects | ⬜ |
 
 ## Done
 
@@ -77,3 +92,5 @@ built with the feature, each with its CSS and a Copy button.
 | 2026-12-02 | Home: **New** badges (amber, `isNew` in the `tiles` map), sort icons on the right (Newest first by default, Featured, A–Z; `home.js`), filters on the left, no Reset button |
 | 2026-12-02 | Home panel pinned to the top (`--page-align: start`), so filtering doesn't move it                                                                               |
 | 2026-12-02 | Home page **quick filters**: Layout, Text, Colour & shape, Components, Values & math (CSS only, `tiles` map in `index.ejs`)                                      |
+| 2026-12-03 | **Popover** In the wild: a submenu that doesn't slam shut (from Ariakit's video): no fix / delay / triangle / five points, the safe area drawn with `clip-path: polygon()`. The code dialog can now show a JS part too |
+| 2026-12-04 | **Container Queries** explainer video (`video/`), in landscape (desktop) and portrait (phones) from one page, shown on its playground: a "Watch it in 52 seconds" pill under the title opens it in the site's dialog (`partials/video.ejs`, `shared/video.css`, `shared/video.js`) |

@@ -40,6 +40,8 @@
     "/shared/info.css",
     "/shared/groups.css",
     "/shared/grid.css",
+    "/shared/wild.css",
+    "/shared/video.css",
     "/pages/container-queries/style.css",
   ],
   scripts: [
@@ -47,8 +49,17 @@
     "/shared/tour.js",
     "/shared/info.js",
     "/shared/frame.js",
+    "/shared/video.js",
     "/pages/container-queries/script.js",
   ],
+}) %>
+<%- include("/partials/video", {
+  id: "explainer",
+  src: "/shared/videos/container-queries-landscape.mp4",
+  portrait: "/shared/videos/container-queries.mp4",
+  poster: "/shared/videos/container-queries-landscape.jpg",
+  label: "Watch it in 52 seconds",
+  title: "Container queries in 52 seconds",
 }) %>
       <p class="app__intro">
         Screen breakpoints tell a component how big the <strong>screen</strong> is. A container query tells it how much

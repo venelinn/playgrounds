@@ -149,8 +149,8 @@
 
   display: var(--_dialog-display, none);
   grid-template-rows: auto minmax(0, 1fr) auto;
-  inline-size: min(900px, 100vw - var(--spacing-8));
-  max-block-size: min(82dvh, 920px);
+  inline-size: var(--_dialog-width, min(900px, 100vw - var(--spacing-8)));
+  max-block-size: var(--_dialog-max, min(82dvh, 920px));
   padding: 0;
   overflow: hidden;
   border: 0;

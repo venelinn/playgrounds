@@ -1,0 +1,88 @@
+/* Explainer videos (partials/video.ejs): a "Watch" pill under the page title, and the video in the site's
+   dialog (.wild-dialog, shared/wild.css; this file only sizes it for a portrait video). */
+
+.video-button {
+  --_button-bg: transparent;
+  --_dot: var(--spacing-5-5);
+  --_py: var(--spacing-1);
+
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  inline-size: fit-content;
+  margin: calc(var(--spacing-1-5) * -1) auto var(--spacing-3-5);
+  padding: var(--_py) var(--spacing-3-5) var(--_py) var(--_py); /* the dot sits evenly in the round end */
+  border: 0;
+  border-radius: calc(var(--_dot) / 2 + var(--_py));
+  background: var(--_button-bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font: var(--type-label);
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    --_button-bg: --transparent(var(--accent), 12%);
+  }
+}
+
+/* The round play dot, in the title's gradient */
+.video-button__play {
+  position: relative;
+  inline-size: var(--_dot);
+  block-size: var(--_dot);
+  border-radius: 50%;
+  background: var(--title-gradient);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--on-accent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 7.5v9l7-4.5z'/%3E%3C/svg%3E")
+      center / 100% no-repeat;
+  }
+}
+
+/* The dialog fits the video: as tall as the window allows (the head and hint take --_video-chrome),
+   never wider than the screen. On short screens the hint goes, so the video gets that room. */
+.wild-dialog--video {
+  --_dialog-width: fit-content;
+  --_dialog-max: 94dvh;
+
+  @media (height < 600px) {
+    --_video-chrome: 92px;
+    --_video-chrome-end: var(--spacing-5);
+    --_video-hint: none;
+  }
+
+  & .wild-dialog__hint {
+    display: var(--_video-hint, block);
+  }
+}
+
+.video-dialog__body {
+  display: grid;
+  justify-items: center;
+  min-block-size: 0;
+  padding-inline: var(--spacing-5);
+  padding-block-end: var(--_video-chrome-end, 0);
+}
+
+/* Landscape on wide screens, the 9:16 version when the screen is held upright (the <source media> picks the file;
+   this picks the matching shape). As big as the window allows, up to the video's real size. */
+.video-dialog__player {
+  --_ratio: 16 / 9;
+  --_video-max: 1920px;
+
+  display: block;
+  inline-size: min(var(--_video-max), (94dvh - var(--_video-chrome, 135px)) * var(--_ratio), 100vw - var(--spacing-8) - var(--spacing-10));
+  aspect-ratio: var(--_ratio);
+  border-radius: 14px;
+  background: var(--card);
+
+  @media (orientation: portrait) {
+    --_ratio: 9 / 16;
+    --_video-max: 1080px;
+  }
+}
