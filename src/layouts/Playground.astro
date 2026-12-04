@@ -120,7 +120,7 @@ const videoId = "explainer";
               <button class="toc__video" type="button" commandfor={videoId} command="show-modal">
                 <span class="toc__video-icon" aria-hidden="true"></span>
                 <span class="toc__video-text">
-                  <span class="toc__video-label">Watch the video</span>
+                  <span class="toc__video-label">Play walkthrough</span>
                   <span class="toc__video-length">{video.length}</span>
                 </span>
               </button>
@@ -156,8 +156,8 @@ const videoId = "explainer";
                 {video && (
                   <button class="title-play" type="button" commandfor={videoId} command="show-modal" aria-label={`Watch the video: ${video.title}`}>
                     <span class="title-play__icon" aria-hidden="true"></span>
-                    <span aria-hidden="true">Watch the video</span>
-                    <span class="title-play__length" aria-hidden="true">{video.length}</span>
+                    <span aria-hidden="true">Play walkthrough</span>
+                    {/* <span class="title-play__length" aria-hidden="true">{video.length}</span> */}
                   </button>
                 )}
               </div>
