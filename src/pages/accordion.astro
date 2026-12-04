@@ -1,0 +1,305 @@
+---
+import Control from "../components/Control.astro";
+import WildExample from "../components/WildExample.astro";
+import WildSection from "../components/WildSection.astro";
+import Playground from "../layouts/Playground.astro";
+import faq from "../playgrounds/accordion/examples/faq.css?raw";
+import filters from "../playgrounds/accordion/examples/filters.css?raw";
+import panels from "../playgrounds/accordion/examples/panels.css?raw";
+import summary from "../playgrounds/accordion/examples/summary.css?raw";
+import "../shared/controls.css";
+import "../shared/compat.css";
+import "../shared/tour.css";
+import "../shared/info.css";
+import "../shared/groups.css";
+import "../shared/grid.css";
+import "../shared/wild.css";
+import "../shared/accordion-native.css";
+import "../playgrounds/accordion/style.css";
+
+// The demo's items. Same text in the HTML / React code the script writes.
+const items = [
+  {
+    value: "baggage",
+    title: "Checked baggage",
+    text: "One checked bag up to 23 kg is included on every flight. Sports gear and extra bags can be added up to 24 hours before departure.",
+  },
+  {
+    value: "seats",
+    title: "Seat selection",
+    text: "Pick a seat when you book or later in Manage my booking. Seats with extra legroom are on the first rows and by the exits.",
+  },
+  {
+    value: "changes",
+    title: "Changes and cancellations",
+    text: "Change your dates up to 7 days before departure. Cancel within 24 hours of booking for a full refund.",
+  },
+  {
+    value: "documents",
+    title: "Travel documents",
+    text: "You need a passport valid for six months after your return date. Some destinations also need a tourist card, which we send by email.",
+  },
+];
+const chevron = `<svg class="accordion-native__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>`;
+---
+
+<Playground
+  title="Accordion"
+  description="An accordion built on native details and summary, like the component library's AccordionNative: one open at a time with name, an opening animation, and its CSS variables."
+  appClass="accordion-playground"
+  tour
+  nav={[
+    { id: "settings", label: "Settings" },
+    { id: "demo", label: "Accordion" },
+    { id: "code", label: "Code" },
+    { id: "in-the-wild", label: "In the wild" },
+    { id: "browser-support", label: "Browser support" },
+    { id: "reference", label: "Reference" },
+  ]}
+  features={[
+    {
+      feature: "details-name",
+      label: "One open at a time (details name)",
+      test: "dom:details-name",
+      caniuse: "details name",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#name",
+    },
+    {
+      feature: "details-content",
+      label: "::details-content",
+      test: "dom:details-content",
+      caniuse: "details-content",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content",
+    },
+    {
+      feature: "calc-size",
+      label: "calc-size() (animate to auto)",
+      test: "block-size: calc-size(auto, size)",
+      caniuse: "calc-size",
+      note: "Without it the item opens instantly",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/calc-size",
+    },
+  ]}
+  references={[
+    {
+      title: "<details>: the name attribute (exclusive accordions)",
+      url: "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#name",
+      source: "MDN",
+    },
+    {
+      title: "::details-content",
+      url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content",
+      source: "MDN",
+    },
+    {
+      title: "calc-size() and interpolate-size",
+      url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/calc-size",
+      source: "MDN",
+    },
+  ]}
+>
+  <p class="app__intro">
+    An accordion is just <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code>. The browser opens and closes
+    it, the keyboard works, and find-in-page finds the closed text. Give the items the same <code>name</code> and
+    only one stays open. This is our component library's <strong>AccordionNative</strong>, styled only through its
+    <code>--accordion-*</code> variables.
+  </p>
+
+  <div class="groups" id="settings">
+    <fieldset class="group group--behaviour">
+      <legend class="group__title" id="behaviour-title">Behaviour</legend>
+      <div class="choices choices--two">
+        <label class="choice">
+          <input class="choice__input" type="radio" name="type" value="single" checked>
+          <span class="choice__name">Single</span>
+          <span class="choice__text">one open at a time (<code>name</code>)</span>
+        </label>
+        <label class="choice">
+          <input class="choice__input" type="radio" name="type" value="multiple">
+          <span class="choice__name">Multiple</span>
+          <span class="choice__text">any number open</span>
+        </label>
+      </div>
+      <div class="switches">
+        <label class="switch">
+          <input class="switch__input" type="checkbox" id="collapsible" checked>
+          <span class="switch__label">Collapsible (single: the open one can close)</span>
+        </label>
+        <label class="switch">
+          <input class="switch__input" type="checkbox" id="animate" checked>
+          <span class="switch__label">Animate open and close</span>
+        </label>
+        <label class="switch">
+          <input class="switch__input" type="checkbox" id="open-bg">
+          <span class="switch__label">Tint the open item</span>
+        </label>
+        <label class="switch">
+          <input class="switch__input" type="checkbox" id="quarter">
+          <span class="switch__label">Icon turns a quarter (90°)</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="group group--look">
+      <legend class="group__title" id="look-title">Look <span class="group__hint">the component's public variables</span></legend>
+      <div class="controls">
+        <Control id="border" label="Border width" min={0} max={4} step={1} value={1} unit="px" />
+        <Control id="spacing" label="Space between items" min={0} max={24} step={2} value={0} unit="px" hint="0 = items share one border" />
+        <Control id="radius" label="Item corners" min={0} max={16} step={2} value={0} unit="px" />
+        <Control id="padding" label="Trigger padding" min={8} max={28} step={2} value={16} unit="px" />
+      </div>
+    </fieldset>
+  </div>
+
+  <section class="stage" aria-labelledby="stage-title" id="demo">
+    <div class="stage__bar">
+      <h2 class="stage__heading" id="stage-title">Accordion</h2>
+      <span class="stage__hint">Try Ctrl/Cmd+F "passport": the closed item opens</span>
+    </div>
+    <div class="accordion-native accordion-demo" id="accordion">
+      <button class="accordion-native__toggle-all" type="button" id="toggle-all" data-state="closed" hidden>
+        <span class="accordion-native__toggle-all-text">Expand all</span>
+        <span class="accordion-native__toggle-all-icon" aria-hidden="true" set:html={chevron} />
+      </button>
+      {items.map((item, i) => (
+        <details class="accordion-native__item" name="demo" open={i === 0}>
+          <summary class="accordion-native__trigger">
+            <h3 class="accordion-native__heading">{item.title} <span class="accordion-native__icon" aria-hidden="true" set:html={chevron} /></h3>
+          </summary>
+          <div class="accordion-native__content" role="region">{item.text}</div>
+        </details>
+      ))}
+    </div>
+    <p class="stage__check" id="status" aria-live="polite"></p>
+  </section>
+
+  <div class="compare" id="code">
+    <div class="card">
+      <div class="card__head">
+        <span class="card__title">CSS</span>
+        <button class="card__button card__button--icon tip" type="button" data-copy="css-code" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+      </div>
+      <pre class="card__code"><code id="css-code"></code></pre>
+    </div>
+    <div class="card">
+      <div class="card__head">
+        <div class="code-switch" role="radiogroup" aria-label="Markup">
+          <label class="code-switch__option">
+            <input class="code-switch__input code-switch__input--html" type="radio" name="code-view" value="html-code" checked>
+            HTML
+          </label>
+          <label class="code-switch__option">
+            <input class="code-switch__input code-switch__input--react" type="radio" name="code-view" value="react-code">
+            React
+          </label>
+        </div>
+        <button class="card__button card__button--icon tip" type="button" data-copy="html-code" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+      </div>
+      <pre class="card__code code-switch__panel code-switch__panel--html"><code id="html-code"></code></pre>
+      <pre class="card__code code-switch__panel code-switch__panel--react"><code id="react-code"></code></pre>
+    </div>
+    <div class="card">
+      <div class="card__head"><span class="card__title">Good to know</span></div>
+      <ul class="tips">
+        <li><strong>One open at a time</strong> is the <code>name</code> attribute: items with the same name close each other, like radio buttons. No JavaScript.</li>
+        <li><strong>Find in page</strong> (Ctrl/Cmd+F) searches closed items too, and opens the one it finds. Hidden <code>div</code>s can't do that.</li>
+        <li><strong>Opening and closing both animate:</strong> the transition sits on the closed state too, and <code>content-visibility … allow-discrete</code> keeps the content showing while it closes. (The library only animates opening: its transition is on <code>[open]</code>.) Animating to <code>auto</code> needs <code>calc-size(auto, size)</code> or <code>interpolate-size</code>, Chrome only for now; other browsers open and close instantly.</li>
+        <li><strong>"Not collapsible"</strong> (the open item can't close) isn't native: the component (and this page) stop the click on the open item's summary.</li>
+        <li><strong>Reduced motion:</strong> the library multiplies durations by a <code>--_motion</code> that a <code>reduce</code> query sets to 0. This repo puts the transitions inside <code>@media (prefers-reduced-motion: no-preference)</code> instead. Same result.</li>
+      </ul>
+    </div>
+  </div>
+
+  <WildSection>
+    <WildExample id="faq" title="FAQ: one answer at a time" css={faq}>
+      <Fragment slot="text">Every <code>&lt;details&gt;</code> has the same <code>name</code>, so opening one closes the others. No JavaScript, and Ctrl/Cmd+F still finds text in the closed answers.</Fragment>
+      <div class="faq">
+        <details class="faq__item" name="faq" open>
+          <summary class="faq__question">Can I bring a carry-on?</summary>
+          <p class="faq__answer">Yes: one bag up to 10 kg, plus a small personal item under the seat.</p>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary class="faq__question">When does check-in open?</summary>
+          <p class="faq__answer">Online check-in opens 24 hours before departure and closes 60 minutes before.</p>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary class="faq__question">Are meals included?</summary>
+          <p class="faq__answer">Snacks and soft drinks are free. Hot meals can be pre-ordered up to 72 hours before.</p>
+        </details>
+      </div>
+    </WildExample>
+
+    <WildExample id="filters" title="Filter sidebar" css={filters}>
+      <Fragment slot="text">No <code>name</code> here, so several groups can stay open. A dot shows on any group with a filter on, even when it's closed: <code>:has(:checked)</code>.</Fragment>
+      <div class="filters">
+        <details class="filters__group" open>
+          <summary class="filters__title">Stars <span class="filters__dot"></span></summary>
+          <ul class="filters__list">
+            <li><label class="filters__option"><input type="checkbox" checked> 5 stars <span class="filters__count">12</span></label></li>
+            <li><label class="filters__option"><input type="checkbox"> 4 stars <span class="filters__count">38</span></label></li>
+            <li><label class="filters__option"><input type="checkbox"> 3 stars <span class="filters__count">21</span></label></li>
+          </ul>
+        </details>
+        <details class="filters__group">
+          <summary class="filters__title">Meals <span class="filters__dot"></span></summary>
+          <ul class="filters__list">
+            <li><label class="filters__option"><input type="checkbox"> All inclusive <span class="filters__count">44</span></label></li>
+            <li><label class="filters__option"><input type="checkbox"> Breakfast <span class="filters__count">17</span></label></li>
+          </ul>
+        </details>
+        <details class="filters__group">
+          <summary class="filters__title">Beach <span class="filters__dot"></span></summary>
+          <ul class="filters__list">
+            <li><label class="filters__option"><input type="checkbox"> On the beach <span class="filters__count">26</span></label></li>
+            <li><label class="filters__option"><input type="checkbox"> Short walk <span class="filters__count">19</span></label></li>
+          </ul>
+        </details>
+      </div>
+    </WildExample>
+
+    <WildExample id="summary" title="Booking summary" css={summary}>
+      <Fragment slot="text">One <code>&lt;details&gt;</code> on its own: the total is always visible, the breakdown opens under it. The summary line is the button, so it works with the keyboard for free.</Fragment>
+      <details class="booking">
+        <summary class="booking__total"><span class="booking__label">Total for 2</span> <span class="booking__price">$2,340</span></summary>
+        <dl class="booking__lines">
+          <div class="booking__line"><dt>Flights</dt><dd>$980</dd></div>
+          <div class="booking__line"><dt>Hotel, 7 nights</dt><dd>$1,120</dd></div>
+          <div class="booking__line"><dt>Taxes and fees</dt><dd>$240</dd></div>
+        </dl>
+      </details>
+    </WildExample>
+
+    <WildExample id="panels" title="Horizontal: destination panels" css={panels} wide>
+      <Fragment slot="text">The same <code>&lt;details name&gt;</code>, on a grid: the open panel's column gets <code>8fr</code>, the others <code>1fr</code>, and <code>grid-template-columns</code> animates between them. A container query stacks them as rows when the box is narrow. Click a strip; still one open at a time, no JavaScript.</Fragment>
+      <div class="panels-box">
+        <div class="panels">
+          <details class="panel panel--lisbon" name="panels" open>
+            <summary class="panel__title">Lisbon</summary>
+            <div class="panel__body">Tiles, trams and custard tarts. Seven nights, flight and hotel.<p class="panel__price">$1,240</p></div>
+          </details>
+          <details class="panel panel--cancun" name="panels">
+            <summary class="panel__title">Cancún</summary>
+            <div class="panel__body">All-inclusive on the Hotel Zone beach. Seven nights.<p class="panel__price">$1,580</p></div>
+          </details>
+          <details class="panel panel--reykjavik" name="panels">
+            <summary class="panel__title">Reykjavík</summary>
+            <div class="panel__body">Northern lights tour and the Blue Lagoon. Four nights.<p class="panel__price">$1,960</p></div>
+          </details>
+          <details class="panel panel--kyoto" name="panels">
+            <summary class="panel__title">Kyoto</summary>
+            <div class="panel__body">Temples, gardens and a tea ceremony. Eight nights.<p class="panel__price">$2,710</p></div>
+          </details>
+        </div>
+      </div>
+    </WildExample>
+  </WildSection>
+
+  <script>
+    import "../shared/compat.js";
+    import "../shared/tour.js";
+    import "../shared/info.js";
+    import "../shared/code-switch.js";
+    import "../shared/wild.js";
+    import "../playgrounds/accordion/script.js";
+  </script>
+</Playground>

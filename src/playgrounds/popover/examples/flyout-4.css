@@ -1,0 +1,60 @@
+.flyout-demo {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  min-block-size: 330px;
+  font: 500 14px / 1.4 system-ui, sans-serif;
+}
+
+.flyout-modes {
+  display: grid;
+  grid-template-columns: var(--_modes-columns, repeat(4, auto));
+  gap: 2px;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 18px;
+  background: light-dark(#e5e7eb, #252b38);
+
+  @media (width < 480px) {
+    --_modes-columns: 1fr 1fr; /* two by two on a phone */
+  }
+}
+
+.flyout-modes__option {
+  padding: 4px 10px;
+  font-size: 13px;
+  text-align: center;
+  border-radius: 999px;
+  background: var(--_mode-bg, transparent);
+  color: light-dark(#1f2937, #e5e7eb);
+  cursor: pointer;
+}
+
+.flyout-modes__option:has(:checked) {
+  --_mode-bg: light-dark(#ffffff, #3b4252);
+}
+
+.flyout-modes__option:has(:focus-visible) {
+  outline: 2px solid #7c3aed;
+}
+
+.flyout-modes input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flyout-note {
+  display: var(--_note-display, none);
+  max-inline-size: 46ch;
+  margin: 0;
+  color: light-dark(#4b5563, #9ca3af);
+}
+
+.flyout-demo:has([value="none"]:checked) .flyout-note--none,
+.flyout-demo:has([value="delay"]:checked) .flyout-note--delay,
+.flyout-demo:has([value="triangle"]:checked) .flyout-note--triangle,
+.flyout-demo:has([value="five"]:checked) .flyout-note--five {
+  --_note-display: block;
+}

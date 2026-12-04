@@ -1,0 +1,50 @@
+---
+/*
+  Slider + number box. The page's script keeps the two in sync (ids: <id> and <id>-number).
+*/
+interface Props {
+  id: string;
+  label: string;
+  min: number;
+  max: number;
+  step: number;
+  value: number;
+  unit?: string; // text after the number (px, ms, …)
+  unitId?: string; // id on the unit, for scripts that change it
+  inputmode?: "numeric" | "decimal";
+  sliderLabel?: string; // the slider's name for screen readers; defaults to label
+  numberMin?: number | null; // min on the number box; defaults to min, null = none
+  numberMax?: number | null; // max on the number box; defaults to max, null = none
+  rangeClass?: string; // extra class on the slider
+  hint?: string; // short line under the slider (HTML allowed)
+}
+
+const {
+  id,
+  label,
+  min,
+  max,
+  step,
+  value,
+  unit,
+  unitId,
+  inputmode = "numeric",
+  sliderLabel = label,
+  numberMin = min,
+  numberMax = max,
+  rangeClass,
+  hint,
+} = Astro.props;
+---
+
+<div class="control">
+  <div class="control__head">
+    <label class="control__label" for={`${id}-number`}>{label}</label>
+    <span class="control__input">
+      <input class="control__number" type="number" id={`${id}-number`} min={numberMin ?? undefined} max={numberMax ?? undefined} step={step} value={value} inputmode={inputmode}>
+      {unit !== undefined && <span class="control__unit" id={unitId}>{unit}</span>}
+    </span>
+  </div>
+  <input class:list={["control__range", rangeClass]} type="range" id={id} min={min} max={max} step={step} value={value} aria-label={`${sliderLabel} (slider)`}>
+  {hint && <p class="control__hint" set:html={hint} />}
+</div>

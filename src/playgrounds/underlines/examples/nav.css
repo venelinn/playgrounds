@@ -1,0 +1,28 @@
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: light-dark(#ffffff, #1b1f2a);
+  font: 600 17px / 1.4 system-ui, sans-serif;
+}
+
+.nav__link {
+  color: light-dark(#1f2937, #e5e7eb);
+  text-decoration: underline 3px #8b5cf6;
+  text-underline-offset: 8px;
+  /* 50% from each end: no line yet */
+  text-decoration-inset: 50%;
+}
+
+.nav__link:hover,
+.nav__link:focus-visible {
+  text-decoration-inset: 0%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav__link {
+    transition: text-decoration-inset 0.3s ease-out;
+  }
+}

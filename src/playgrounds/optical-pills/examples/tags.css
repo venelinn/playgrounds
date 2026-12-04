@@ -1,0 +1,75 @@
+/* The balanced pill: the same math as the playground above */
+.tag {
+  --py: 0.35em;
+  --px: 0.8em;
+  --pill: calc(var(--py) + 0.5lh); /* half the height */
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap, var(--py));
+  padding: var(--py) var(--px);
+  border-radius: var(--pill);
+}
+
+/* gap measured to the capitals (no cap unit: --py) */
+@supports (width: 1cap) {
+  .tag {
+    --gap: max(var(--py), var(--px) - (1lh - 1cap) / 2);
+  }
+}
+
+/* first and last child move by their --edge */
+.tag > :first-child {
+  margin-inline-start: var(--edge, 0px);
+}
+
+.tag > :last-child {
+  margin-inline-end: var(--edge, 0px);
+}
+
+.tag__label {
+  --edge: calc(var(--pill) * (1 - pi / 4));
+}
+
+/* the remove button: an icon at the end, centred in the round end */
+.tag__remove {
+  --edge: calc(var(--py) - var(--px));
+
+  display: grid;
+  place-items: center;
+  inline-size: 1lh;
+  block-size: 1lh;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.tag__remove:hover {
+  background: light-dark(#0e749033, #67e8f933);
+}
+
+.tag__remove:has(:focus-visible) {
+  outline: 2px solid #0e7490;
+}
+
+/* a hidden checkbox does the removing: no JavaScript */
+.tag__check {
+  position: absolute;
+  opacity: 0;
+}
+
+.tag {
+  display: var(--display, inline-flex);
+  background: light-dark(#cffafe, #164e63);
+  color: light-dark(#155e75, #cffafe);
+  font: 500 14px / 1.4 system-ui, sans-serif;
+}
+
+.tag:has(.tag__check:checked) {
+  --display: none;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

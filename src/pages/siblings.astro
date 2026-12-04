@@ -1,0 +1,163 @@
+---
+import Control from "../components/Control.astro";
+import WildExample from "../components/WildExample.astro";
+import WildSection from "../components/WildSection.astro";
+import Playground from "../layouts/Playground.astro";
+import avatars from "../playgrounds/siblings/examples/avatars.css?raw";
+import bars from "../playgrounds/siblings/examples/bars.css?raw";
+import fan from "../playgrounds/siblings/examples/fan.css?raw";
+import menu from "../playgrounds/siblings/examples/menu.css?raw";
+import "../shared/controls.css";
+import "../shared/compat.css";
+import "../shared/tour.css";
+import "../shared/info.css";
+import "../shared/wild.css";
+import "../playgrounds/siblings/style.css";
+
+// "In the wild" demo content
+const fanCards = [
+  ["A", "♠"],
+  ["K", "♥"],
+  ["Q", "♣"],
+  ["J", "♦"],
+  ["10", "♠"],
+  ["9", "♥"],
+  ["8", "♣"],
+  ["7", "♦"],
+];
+const people = ["AL", "BK", "CJ", "DM", "EP", "FR", "GS", "HT"];
+---
+
+<Playground
+  title="Siblings"
+  description="Try CSS sibling-index() and sibling-count(): cards that pick their own color, number and animation delay."
+  appClass="siblings"
+  tour
+  nav={[
+    { id: "settings", label: "Settings" },
+    { id: "demo", label: "Cards" },
+    { id: "code", label: "Code" },
+    { id: "in-the-wild", label: "In the wild" },
+    { id: "browser-support", label: "Browser support" },
+  ]}
+  features={[
+    {
+      feature: "sibling-count",
+      test: "z-index: sibling-index()",
+      caniuse: "sibling-index",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/sibling-index",
+    },
+    {
+      feature: "registered-custom-properties",
+      label: "@property (registered custom properties)",
+      test: "js:registerProperty",
+      caniuse: "@property",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@property",
+    },
+  ]}
+>
+  <p class="app__intro">
+    <code>sibling-index()</code> tells an element its <strong>position</strong> among its siblings: 1, 2, 3…
+    <code>sibling-count()</code> tells it <strong>how many</strong> siblings there are.
+    Each card below uses them to pick its own color, number and animation delay, with no extra classes.
+    Add or remove cards and watch every card adjust.
+  </p>
+  <p class="support" id="support" role="status" hidden>
+    Your browser doesn't support these functions yet. A small script fills in the same values so you can still try it.
+  </p>
+
+  <div class="controls" id="settings">
+    <Control id="count" label="Cards" min={1} max={12} step={1} value={8} />
+
+    <Control id="stagger" label="Stagger" min={0} max={400} step={10} value={100} unit="ms" />
+
+    <Control id="hue" label="Start hue" min={0} max={359} step={1} value={0} unit="deg" rangeClass="control__range--hue" />
+
+    <Control id="sat" label="Saturation" min={0} max={100} step={1} value={85} unit="%" />
+
+    <div class="control control--actions">
+      <label class="switch">
+        <input class="switch__input" type="checkbox" id="show-values">
+        <span class="switch__label">Show values</span>
+      </label>
+      <button class="replay" type="button" id="replay">
+        <svg class="replay__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        Replay
+      </button>
+    </div>
+  </div>
+
+  <section class="showcase" aria-labelledby="stage-title" id="demo">
+    <span class="showcase__pill">CSS · sibling-index() &amp; sibling-count()</span>
+    <h2 class="showcase__title" id="stage-title">Featured Products</h2>
+    <p class="showcase__text">Each card automatically knows its position and total count, rendering completely self-contained color gradients and numbering.</p>
+    <div class="products" id="products"></div>
+  </section>
+
+  <div class="compare" id="code">
+    <div class="card">
+      <div class="card__head">
+        <span class="card__title">CSS</span>
+        <button class="card__button card__button--icon tip" type="button" id="copy" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+      </div>
+      <pre class="card__code"><code id="css-code"></code></pre>
+    </div>
+
+    <div class="card">
+      <div class="card__head" id="inspect-title">Card 1</div>
+      <dl class="stats" id="inspect"></dl>
+      <p class="card__hint">Hover or focus a card to see its values.</p>
+    </div>
+  </div>
+
+  <WildSection>
+    <WildExample id="menu" title="Menu that opens in order, closes in reverse" css={menu}>
+      <Fragment slot="text">Opening, each item waits <code>sibling-index()</code> steps: top first. Closing, it waits <code>sibling-count() − sibling-index()</code> steps: bottom first. Add an item and the timing still works.</Fragment>
+      <div class="menu">
+        <label class="menu__toggle"><input class="menu__check" type="checkbox"> ☰ Toggle menu</label>
+        <ul class="menu__list">
+          <li class="menu__item">🏠 Dashboard</li>
+          <li class="menu__item">📈 Analytics</li>
+          <li class="menu__item">👥 Customers</li>
+          <li class="menu__item">💬 Messages</li>
+          <li class="menu__item">⚙️ Settings</li>
+        </ul>
+      </div>
+    </WildExample>
+
+    <WildExample id="fan" title="A hand of cards" css={fan} control={{ label: "Cards", min: 2, max: 8, step: 1, value: 5, count: ".fan" }}>
+      <Fragment slot="text">Each card works out how far it is from the middle, <code>sibling-index() − (sibling-count() + 1) / 2</code>, and turns by that much. More cards, smaller steps: the fan stays centred and the same width.</Fragment>
+      <div class="fan">
+        {fanCards.map(([rank, suit]) => (
+          <span class:list={["fan__card", { "fan__card--red": "♥♦".includes(suit) }]}>{rank}{suit}</span>
+        ))}
+      </div>
+    </WildExample>
+
+    <WildExample id="avatars" title="Avatar stack" css={avatars} control={{ label: "People", min: 2, max: 8, step: 1, value: 5, count: ".avatars" }}>
+      <Fragment slot="text">The first avatar sits on top: <code>z-index: sibling-count() − sibling-index()</code>. Colours are spread evenly around the colour wheel, however many people there are.</Fragment>
+      <div class="avatars">
+        {people.map((p) => (
+          <span class="avatar">{p}</span>
+        ))}
+      </div>
+    </WildExample>
+
+    <WildExample id="bars" title="A bar chart that scales itself" css={bars} wide control={{ label: "Bars", min: 2, max: 12, step: 1, value: 6, count: ".bars" }}>
+      <Fragment slot="text">From the video, one step better. Each bar's height is its share of the box, <code>sibling-index() / sibling-count() × 100%</code>, so the last bar always reaches the top and the chart never spills out, however many bars there are. Colours spread around the wheel with <code>360deg / sibling-count()</code>. Add bars and watch every one adjust.</Fragment>
+      <div class="bars" aria-hidden="true">
+        {Array.from({ length: 12 }, () => (
+          <span class="bars__bar"></span>
+        ))}
+      </div>
+    </WildExample>
+  </WildSection>
+
+  <script>
+    import "../shared/compat.js";
+    import "../shared/tour.js";
+    import "../shared/info.js";
+    import "../shared/wild.js";
+    import "../playgrounds/siblings/script.js";
+  </script>
+</Playground>

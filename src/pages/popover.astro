@@ -1,0 +1,276 @@
+---
+import Control from "../components/Control.astro";
+import WildExample from "../components/WildExample.astro";
+import WildSection from "../components/WildSection.astro";
+import Playground from "../layouts/Playground.astro";
+import dropdowns from "../playgrounds/popover/examples/dropdowns.css?raw";
+import flyoutMenu from "../playgrounds/popover/examples/flyout-1.css?raw";
+import flyoutSafeArea from "../playgrounds/popover/examples/flyout-2.css?raw";
+import flyoutJs from "../playgrounds/popover/examples/flyout-3.js?raw";
+import flyoutSwitch from "../playgrounds/popover/examples/flyout-4.css?raw";
+import note from "../playgrounds/popover/examples/note.css?raw";
+import "../shared/controls.css";
+import "../shared/compat.css";
+import "../shared/tour.css";
+import "../shared/info.css";
+import "../shared/grid.css";
+import "../shared/wild.css";
+import "../playgrounds/popover/style.css";
+---
+
+<Playground
+  title="Popover"
+  description="Native popovers positioned with CSS anchor positioning: placements, flipping, animation, no JavaScript needed."
+  appClass="popover-playground"
+  appId="app"
+  tour
+  nav={[
+    { id: "settings", label: "Settings" },
+    { id: "demo", label: "Builder" },
+    { id: "code", label: "Code" },
+    { id: "placements", label: "All placements" },
+    { id: "escapes", label: "Escapes overflow" },
+    { id: "in-the-wild", label: "In the wild" },
+    { id: "browser-support", label: "Browser support" },
+  ]}
+  features={[
+    {
+      feature: "popover",
+      label: "Popover (popover, popovertarget)",
+      test: "dom:popover",
+      caniuse: "popover",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API",
+    },
+    {
+      feature: "anchor-positioning",
+      test: "anchor-name: --a",
+      caniuse: "anchor positioning",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Anchor_positioning",
+      note: "The versions are for the full spec. The parts used here (anchor(), anchor-center, @position-try) work in Chrome/Edge 125+, Safari 26+ and Firefox 147+. Older browsers show the popover centered instead.",
+    },
+    {
+      feature: "popover-hint",
+      test: "dom:popover-hint",
+      caniuse: "popover hint",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover",
+    },
+    {
+      feature: "starting-style",
+      label: "@starting-style (open animation)",
+      test: "transition-behavior: allow-discrete",
+      caniuse: "starting-style",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style",
+    },
+  ]}
+>
+  <p class="app__intro">
+    Menus, tooltips and dropdowns without JavaScript. A button with <code>popovertarget</code> opens a
+    <code>popover</code>, the browser puts it <strong>on top of everything</strong> (no z-index, no portal), and
+    <strong>anchor positioning</strong> places it next to its button. When there isn't room, it
+    <strong>flips</strong> to the other side by itself.
+  </p>
+  <p class="warning" id="support-note" role="status" hidden></p>
+
+  <div class="controls" id="settings">
+    <fieldset class="control control--placement">
+      <legend class="control__label">Placement: <strong id="placement-name">bottom-start</strong></legend>
+      <div class="picker" id="picker">
+        <span class="picker__anchor" aria-hidden="true">button</span>
+      </div>
+    </fieldset>
+
+    <div class="control">
+      <label class="control__label" for="type">Type</label>
+      <select class="control__field" id="type">
+        <option value="manual" selected>manual</option>
+        <option value="auto">auto</option>
+        <option value="hint">hint</option>
+      </select>
+      <p class="control__hint" id="type-hint"></p>
+    </div>
+
+    <Control id="offset" label="Offset" min={0} max={32} step={1} value={6} unit="px" hint="Space between the button and the popover." />
+
+    <Control id="duration" label="Animation" min={0} max={600} step={20} value={180} unit="ms" sliderLabel="Animation duration" hint="Fade and slide in and out. 0 = no animation." />
+
+    <div class="control control--switch">
+      <label class="switch">
+        <input class="switch__input" type="checkbox" id="flip" checked>
+        <span class="switch__label">Flip when out of room</span>
+      </label>
+      <p class="control__hint">Off = no <code>position-try-fallbacks</code>: it overflows the window instead.</p>
+    </div>
+  </div>
+
+  <section class="stage" aria-labelledby="builder-title" id="demo">
+    <div class="stage__bar">
+      <h2 class="stage__heading" id="builder-title">Builder</h2>
+      <span class="stage__hint">Drag the button toward an edge of the window to make it flip</span>
+    </div>
+    <p class="stage__check" id="readout" role="status"></p>
+    <div class="playfield" id="playfield">
+      <div class="popover-root popover-root--drag" id="builder-root">
+        <button class="trigger trigger--main" id="builder-trigger" type="button" popovertarget="builder">
+          <svg class="trigger__grip" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg>
+          Open popover
+        </button>
+        <div id="builder" class="popover-content" popover="manual" data-placement="bottom-start">
+          <div class="surface">
+            <strong class="surface__title" id="builder-title-text">bottom-start</strong>
+            <span class="surface__text" id="builder-text">Anchored to the button</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="compare" id="code">
+    <div class="card">
+      <div class="card__head">
+        <span class="card__title">HTML</span>
+        <button class="card__button card__button--icon tip" type="button" data-copy="html-code" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+      </div>
+      <pre class="card__code"><code id="html-code"></code></pre>
+    </div>
+    <div class="card">
+      <div class="card__head">
+        CSS
+        <button class="card__button card__button--icon tip" type="button" data-copy="css-code" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+      </div>
+      <pre class="card__code"><code id="css-code"></code></pre>
+    </div>
+  </div>
+
+  <section class="stage" aria-labelledby="matrix-title" id="placements">
+    <div class="stage__bar">
+      <h2 class="stage__heading" id="matrix-title">All twelve placements</h2>
+    </div>
+    <p class="stage__explain">
+      These use <code>popover="manual"</code>, so you can open several at once to compare. Click a button again
+      to close it. Offset and animation follow the settings above.
+    </p>
+    <div class="matrix" id="matrix"></div>
+  </section>
+
+  <section class="stage" aria-labelledby="clip-title" id="escapes">
+    <div class="stage__bar">
+      <h2 class="stage__heading" id="clip-title">Escapes <code>overflow: hidden</code></h2>
+    </div>
+    <p class="stage__explain">
+      The button sits inside a small box with <code>overflow: hidden</code>. The popover isn't cut off, because it
+      renders in the browser's <strong>top layer</strong>, above the page.
+    </p>
+    <div class="clipped">
+      <div class="popover-root" id="clip-root">
+        <button class="trigger" type="button" popovertarget="clip">Open inside a clipped box</button>
+        <div id="clip" class="popover-content" popover="auto" data-placement="bottom-start">
+          <div class="surface"><strong class="surface__title">Not clipped</strong><span class="surface__text">No portal, no z-index: the top layer handles it</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <WildSection>
+    <WildExample id="dropdowns" title="Dropdown menus in an app bar" css={dropdowns}>
+      <Fragment slot="text">Two buttons, two menus, no JavaScript. Each menu opens under its button and is <strong>at least as wide as it</strong>: <code>min-width: anchor-size(width)</code>. Near the right edge, the profile menu lines up with the button's right side instead.</Fragment>
+      <div class="app-bar">
+        <button class="app-bar__button app-bar__button--options" type="button" popovertarget="wild-options-menu">Options ▾</button>
+        <button class="app-bar__button app-bar__button--profile" type="button" popovertarget="wild-profile-menu" aria-label="Profile">KC</button>
+      </div>
+      <div class="dropdown dropdown--options" id="wild-options-menu" popover>
+        <a class="dropdown__item" href="#in-the-wild">✏️ Rename</a>
+        <a class="dropdown__item" href="#in-the-wild">📄 Duplicate</a>
+        <a class="dropdown__item" href="#in-the-wild">📦 Archive</a>
+      </div>
+      <div class="dropdown dropdown--profile" id="wild-profile-menu" popover>
+        <a class="dropdown__item" href="#in-the-wild">👤 Your profile</a>
+        <a class="dropdown__item" href="#in-the-wild">⚙️ Settings</a>
+        <a class="dropdown__item" href="#in-the-wild">🚪 Sign out</a>
+      </div>
+    </WildExample>
+
+    <WildExample id="note" title="A note that follows the text" css={note}>
+      <Fragment slot="text">The highlighted word is the anchor; the note sits above it, follows it while you scroll, flips below when there's no room, and hides once the word scrolls out of view: <code>position-visibility: anchors-visible</code>. Scroll the text.</Fragment>
+      <div class="reader-box">
+        <div class="reader" tabindex="0">
+          <p>Scroll down. Popovers used to need a library to stay next to the thing that opened them, and a lot of code to keep them there while the page scrolled or resized.</p>
+          <p>Now the browser does it. You give an element an <mark class="reader__mark">anchor-name</mark>, point another element at it, and the browser keeps them together while you scroll, resize or zoom.</p>
+          <p>Fallbacks let the note try another side when the first one would overflow, so it never gets cut off at the edge.</p>
+          <p>And when the anchor scrolls out of view, the note can hide too, instead of floating over the wrong text.</p>
+        </div>
+        <span class="note">💡 Any element can be an anchor</span>
+      </div>
+    </WildExample>
+
+    <WildExample
+      id="flyout"
+      title="A submenu that doesn't slam shut"
+      wide
+      parts={[
+        {
+          title: "The menu",
+          text: "Opens on hover or keyboard focus. The submenu's transparent padding bridges the gap, so moving straight across never closes it.",
+          css: flyoutMenu,
+        },
+        {
+          title: "The safe area",
+          text: "A shape behind the submenu, from the pointer to the submenu's corners. While the pointer is inside it, it's still \"on\" the menu, so nothing underneath reacts.",
+          css: flyoutSafeArea,
+        },
+        {
+          title: "The JavaScript",
+          text: "CSS can't know where the pointer is, so a few lines hand it over.",
+          js: flyoutJs,
+        },
+        {
+          title: "The switch (demo only)",
+          css: flyoutSwitch,
+        },
+      ]}
+    >
+      <Fragment slot="text">Open <strong>Automation</strong>, then head for <strong>Templates</strong> the short way, diagonally across Integrations. Without a fix the submenu closes under you. Try each fix: the purple shape is the <strong>safe area</strong> that keeps it open. CSS draws it with <code>clip-path: polygon()</code>; a few lines of JavaScript tell it where the pointer is.</Fragment>
+      <div class="flyout-demo">
+        <fieldset class="flyout-modes">
+          <legend class="sr-only">Fix</legend>
+          <label class="flyout-modes__option"><input type="radio" name="flyout-mode" value="none">No fix</label>
+          <label class="flyout-modes__option"><input type="radio" name="flyout-mode" value="delay">Delay</label>
+          <label class="flyout-modes__option"><input type="radio" name="flyout-mode" value="triangle">Triangle</label>
+          <label class="flyout-modes__option"><input type="radio" name="flyout-mode" value="five" checked>Five points</label>
+        </fieldset>
+        <p class="flyout-note flyout-note--none">The submenu closes as soon as the pointer cuts across Integrations. Most menus work like this.</p>
+        <p class="flyout-note flyout-note--delay">Waits 500 ms before closing. It forgives the shortcut, but the menu now lingers every time you leave it.</p>
+        <p class="flyout-note flyout-note--triangle">A triangle from the pointer to the submenu's near edge keeps it open. But stop inside it and Integrations never responds.</p>
+        <p class="flyout-note flyout-note--five">The pointer plus all four corners of the submenu. Rest for 50 ms and it lets go, so the item under the pointer responds.</p>
+        <ul class="flyout">
+          <li class="flyout__row"><a class="flyout__item" href="#wild-flyout">Analytics</a></li>
+          <li class="flyout__row">
+            <button class="flyout__item flyout__trigger" type="button" aria-haspopup="true">Automation <span aria-hidden="true">›</span></button>
+            <div class="flyout__sub">
+              <ul class="flyout__panel">
+                <li><a class="flyout__item" href="#wild-flyout">Workflows</a></li>
+                <li><a class="flyout__item" href="#wild-flyout">Triggers</a></li>
+                <li><a class="flyout__item" href="#wild-flyout">Schedules</a></li>
+                <li><a class="flyout__item" href="#wild-flyout">Approvals</a></li>
+                <li><a class="flyout__item" href="#wild-flyout">Templates</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="flyout__row"><a class="flyout__item" href="#wild-flyout">Integrations</a></li>
+          <li class="flyout__row"><a class="flyout__item" href="#wild-flyout">Security</a></li>
+          <li class="flyout__row"><a class="flyout__item" href="#wild-flyout">Mobile apps</a></li>
+          <li class="flyout__row"><a class="flyout__item" href="#wild-flyout">Changelog</a></li>
+        </ul>
+      </div>
+      <script is:inline set:html={flyoutJs}></script>
+    </WildExample>
+  </WildSection>
+
+  <script>
+    import "../shared/compat.js";
+    import "../shared/tour.js";
+    import "../shared/info.js";
+    import "../playgrounds/popover/placement.js";
+    import "../shared/wild.js";
+    import "../playgrounds/popover/script.js";
+  </script>
+</Playground>

@@ -1,0 +1,30 @@
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  width: fit-content;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: light-dark(#ffffff, #1b1f2a);
+  color: light-dark(#111827, #f3f4f6);
+  font-family: system-ui, sans-serif;
+
+  /* a line in every gap between two numbers */
+  column-rule: 2px solid light-dark(#e5e7eb, #374151);
+}
+
+.stat {
+  display: grid;
+  gap: 4px;
+}
+
+.stat__value {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat__label {
+  color: light-dark(#6b7280, #9ca3af);
+  font-size: 14px;
+}

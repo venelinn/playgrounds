@@ -1,0 +1,75 @@
+.booking {
+  width: min(100%, 320px);
+  border-radius: 14px;
+  background: light-dark(#ffffff, #1b1f2a);
+  color: light-dark(#1f2937, #e5e7eb);
+  font: 15px / 1.4 system-ui, sans-serif;
+  interpolate-size: allow-keywords;
+}
+
+.booking__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 16px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.booking__total::-webkit-details-marker {
+  display: none;
+}
+
+.booking__label {
+  color: light-dark(#6b7280, #9ca3af);
+}
+
+.booking__label::after {
+  content: " · show details";
+  color: #7c3aed;
+  font-size: 13px;
+}
+
+.booking[open] .booking__label::after {
+  content: " · hide details";
+}
+
+.booking__price {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.booking__lines {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0 16px 14px;
+}
+
+.booking__line {
+  display: flex;
+  justify-content: space-between;
+  color: light-dark(#4b5563, #9ca3af);
+}
+
+.booking::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.booking[open]::details-content {
+  block-size: auto; /* no animation where calc-size() isn't supported */
+  block-size: calc-size(auto, size);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* on the closed state too, so closing animates as well */
+  .booking::details-content {
+    transition:
+      block-size 0.3s ease,
+      opacity 0.3s ease,
+      content-visibility 0.3s allow-discrete;
+  }
+}

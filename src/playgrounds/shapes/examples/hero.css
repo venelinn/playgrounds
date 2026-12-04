@@ -1,0 +1,33 @@
+.hero {
+  display: grid;
+  gap: 10px;
+  padding: 36px 32px 96px;
+  background: linear-gradient(120deg, #4f46e5, #c026d3);
+  color: #ffffff;
+  font-family: system-ui, sans-serif;
+  /* straight top, a wave along the bottom: 60px tall whatever the width */
+  clip-path: shape(
+    from 0 0,
+    hline to 100%,
+    vline to calc(100% - 60px),
+    curve to 50% calc(100% - 40px) with 75% 100%,
+    curve to 0 calc(100% - 50px) with 25% calc(100% - 90px),
+    close
+  );
+}
+
+.hero__title {
+  margin: 0;
+  font-size: clamp(24px, 5cqi, 40px);
+  line-height: 1.1;
+}
+
+.hero__text {
+  max-width: 46ch;
+  margin: 0;
+  opacity: 0.9;
+}
+
+.hero-box {
+  container-type: inline-size;
+}

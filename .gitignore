@@ -4,3 +4,6 @@ dist/
 
 # Rendered videos (node video/render.mjs); the site copies live in src/shared/videos
 video/out/
+
+# Astro's generated types
+.astro/

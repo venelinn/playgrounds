@@ -1,0 +1,57 @@
+/* --hue comes from the brand's theme (here: the slider) */
+.offer {
+  --brand: oklch(0.68 0.17 var(--hue));
+
+  display: grid;
+  max-width: 320px;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 16px;
+  background: light-dark(#ffffff, #1b1f2a);
+  color: light-dark(#1f2937, #e5e7eb);
+  font: 15px / 1.4 system-ui, sans-serif;
+}
+
+.offer__head {
+  padding: 12px 16px;
+  background: var(--brand);
+  color: contrast-color(var(--brand));
+  font-weight: 700;
+}
+
+.offer__body {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+}
+
+.offer__tag {
+  justify-self: start;
+  padding: 2px 10px;
+  border: 1px solid alpha(from var(--brand) / 45%);
+  border-radius: 99px;
+  background: alpha(from var(--brand) / 15%);
+  font-size: 13px;
+}
+
+.offer__price {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.offer__cta {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--brand);
+  color: contrast-color(var(--brand));
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.offer__cta:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px alpha(from var(--brand) / 35%);
+}

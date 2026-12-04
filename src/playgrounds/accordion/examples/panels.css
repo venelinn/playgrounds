@@ -1,0 +1,135 @@
+/* The panels' box is a container: wide, they sit side by side; narrow, they stack */
+.panels-box {
+  container-type: inline-size;
+}
+
+/* One column per panel. The open one's column gets 8fr, the rest 1fr (never under 44px).
+   grid-template-columns animates between fr values, so the panels slide. */
+.panels {
+  --closed: minmax(44px, 1fr);
+  --open: minmax(44px, 8fr);
+
+  display: grid;
+  grid-template-columns: var(--c1, var(--closed)) var(--c2, var(--closed)) var(--c3, var(--closed)) var(--c4, var(--closed));
+  gap: 8px;
+  height: 240px;
+  font: 500 15px / 1.4 system-ui, sans-serif;
+}
+
+.panels:has(> :nth-child(1)[open]) {
+  --c1: var(--open);
+}
+
+.panels:has(> :nth-child(2)[open]) {
+  --c2: var(--open);
+}
+
+.panels:has(> :nth-child(3)[open]) {
+  --c3: var(--open);
+}
+
+.panels:has(> :nth-child(4)[open]) {
+  --c4: var(--open);
+}
+
+.panel {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--panel-bg);
+  color: #ffffff;
+}
+
+.panel--lisbon {
+  --panel-bg: linear-gradient(160deg, #f97316, #be185d);
+}
+
+.panel--cancun {
+  --panel-bg: linear-gradient(160deg, #06b6d4, #1d4ed8);
+}
+
+.panel--reykjavik {
+  --panel-bg: linear-gradient(160deg, #6366f1, #0f172a);
+}
+
+.panel--kyoto {
+  --panel-bg: linear-gradient(160deg, #16a34a, #065f46);
+}
+
+/* The title runs bottom to top on a closed strip, and across the top when open.
+   On a strip it fills the whole strip, so a click anywhere on it opens the panel. */
+.panel__title {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+
+.panel__title::-webkit-details-marker {
+  display: none;
+}
+
+.panel[open] .panel__title {
+  height: auto;
+  writing-mode: horizontal-tb;
+  rotate: 0deg;
+}
+
+.panel__title:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+.panel__body {
+  padding: 0 12px 12px;
+}
+
+.panel__price {
+  margin: 12px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.panel::details-content {
+  opacity: 0;
+}
+
+.panel[open]::details-content {
+  opacity: 1;
+}
+
+/* Narrow box: the same panels as rows, titles reading normally */
+@container (width < 480px) {
+  .panels {
+    grid-template-columns: 1fr;
+    grid-template-rows: var(--c1, var(--closed)) var(--c2, var(--closed)) var(--c3, var(--closed)) var(--c4, var(--closed));
+    height: 360px;
+  }
+
+  .panel__title {
+    height: auto;
+    writing-mode: horizontal-tb;
+    rotate: 0deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panels {
+    transition:
+      grid-template-columns 0.4s ease,
+      grid-template-rows 0.4s ease;
+  }
+
+  .panel::details-content {
+    transition:
+      opacity 0.3s ease 0.15s,
+      content-visibility 0.3s allow-discrete;
+  }
+}

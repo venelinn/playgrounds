@@ -1,0 +1,218 @@
+---
+import Control from "../components/Control.astro";
+import WildExample from "../components/WildExample.astro";
+import WildSection from "../components/WildSection.astro";
+import Playground from "../layouts/Playground.astro";
+import calendar1 from "../playgrounds/gap-lines/examples/calendar-1.css?raw";
+import calendar2 from "../playgrounds/gap-lines/examples/calendar-2.css?raw";
+import plans from "../playgrounds/gap-lines/examples/plans.css?raw";
+import stats from "../playgrounds/gap-lines/examples/stats.css?raw";
+import "../shared/controls.css";
+import "../shared/compat.css";
+import "../shared/tour.css";
+import "../shared/info.css";
+import "../shared/groups.css";
+import "../shared/grid.css";
+import "../shared/wild.css";
+import "../playgrounds/gap-lines/style.css";
+
+// A labelled <select> in a control card (same look as the sliders). options: [[value, label], …]
+const select = (id, label, options, selected) => `
+            <div class="control">
+              <label class="control__label" for="${id}">${label}</label>
+              <select class="control__field" id="${id}">
+${options.map(([v, l]) => `                <option value="${v}"${v === selected ? " selected" : ""}>${l}</option>`).join("\n")}
+              </select>
+            </div>`;
+
+// The demo grid: 4 columns, 1 and 8 span two, the last row ends early (two empty cells)
+const cells = Array.from({ length: 12 }, (_, i) => i + 1);
+
+// The calendar example (In the wild)
+const days = Array.from({ length: 30 }, (_, i) => i + 1);
+// day: [label, colour]; today is the 2nd (the day this example was made)
+const events = {
+  3: ["Design review", "violet"],
+  5: ["Record video", "amber"],
+  12: ["Edit", "cyan"],
+  17: ["Team lunch", "green"],
+  19: ["Upload", "violet"],
+  26: ["Thanksgiving", "amber"],
+};
+const today = 2;
+---
+
+<Playground
+  title="Gap Lines"
+  description="Lines in the gaps of a grid or flex row with rule, column-rule and row-rule: no borders, no pseudo-elements, no first and last child fixes."
+  appClass="gap-lines-playground"
+  tour
+  nav={[
+    { id: "settings", label: "Settings" },
+    { id: "demo", label: "The grid" },
+    { id: "code", label: "CSS and tips" },
+    { id: "in-the-wild", label: "In the wild" },
+    { id: "browser-support", label: "Browser support" },
+    { id: "reference", label: "Reference" },
+  ]}
+  features={[
+    {
+      feature: "gap-decorations",
+      label: "Gap decorations (rule, row-rule)",
+      test: "row-rule: 1px solid",
+      caniuse: "gap decorations",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Gaps/Defining_rules",
+    },
+  ]}
+  references={[
+    {
+      title: "Use These 16 New CSS Features Instead of JavaScript (video)",
+      url: "https://www.youtube.com/watch?v=mUdAoSwJ8Uw",
+      source: "Web Dev Simplified",
+    },
+    {
+      title: "Defining CSS gap rules",
+      url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Gaps/Defining_rules",
+      source: "MDN",
+    },
+    {
+      title: "Defining rule insets",
+      url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Gaps/Rule_insets",
+      source: "MDN",
+    },
+  ]}
+>
+  <p class="app__intro">
+    Dividers between cards used to mean borders on every item, then removing the first or last one, and fixing it again
+    when the layout wrapped. <strong>Gap decorations</strong> draw the lines in the gaps themselves: <code>rule</code>
+    for all of them, <code>column-rule</code> or <code>row-rule</code> for one direction. They take no space and work on
+    grid and flex.
+  </p>
+  <p class="gl-notice" role="status">
+    <strong>Chrome and Edge only for now</strong> (version 149 and up). In other browsers the layout is the same, just
+    without the lines.
+  </p>
+
+  <div class="groups" id="settings">
+    <fieldset class="group group--lines">
+      <legend class="group__title" id="lines-title">The lines</legend>
+      <div class="controls">
+        <Fragment set:html={select("which", "Which gaps", [["both", "Both (rule)"], ["columns", "Columns (column-rule)"], ["rows", "Rows (row-rule)"]], "both")} />
+        <Control id="width" label="Line width" min={1} max={12} step={1} value={6} unit="px" />
+        <Control id="gap" label="Gap" min={8} max={48} step={2} value={24} unit="px" />
+        <Fragment set:html={select("style", "Style", [["solid", "solid"], ["dashed", "dashed"], ["dotted", "dotted"], ["double", "double"]], "solid")} />
+        <Fragment set:html={select("color", "Colour", [["#a78bfa", "Violet"], ["#22d3ee", "Cyan"], ["#fbbf24", "Amber"], ["repeat(auto, #f43f5e, #22d3ee)", "Two, taking turns (repeat)"]], "#a78bfa")} />
+      </div>
+    </fieldset>
+
+    <fieldset class="group group--ends">
+      <legend class="group__title" id="ends-title">Crossings and ends</legend>
+      <div class="controls">
+        <Fragment set:html={select("break", "Break at crossings (rule-break)", [["normal", "normal (grid: don't break)"], ["intersection", "intersection"], ["none", "none"]], "normal")} />
+        <Control id="inset" label="Inset (rule-inset)" min={-16} max={24} step={1} value={0} unit="px" hint="Positive shortens the lines, negative makes them longer." />
+        <div class="control control--switch">
+          <label class="switch">
+            <input class="switch__input" type="checkbox" id="join">
+            <span class="switch__label">Join at crossings (<code>overlap-join</code>)</span>
+          </label>
+          <p class="control__hint">Broken segments reach into the crossing and meet. Try it with <strong>intersection</strong>.</p>
+        </div>
+        <Fragment set:html={select("visibility", "Next to empty cells (rule-visibility-items)", [["all", "all"], ["around", "around"], ["between", "between"]], "all")} />
+        <Fragment set:html={select("overlap", "On top where they cross (rule-overlap)", [["row-over-column", "row-over-column"], ["column-over-row", "column-over-row"]], "row-over-column")} />
+      </div>
+    </fieldset>
+  </div>
+
+  <section class="stage" aria-labelledby="stage-title" id="demo">
+    <div class="stage__bar">
+      <h2 class="stage__heading" id="stage-title">The grid</h2>
+      <span class="stage__hint">4 columns · 1 and 8 span two · two empty cells at the end</span>
+    </div>
+    <div class="lines" id="lines">
+      {cells.map((n) => (
+        <div class={`lines__cell${n === 1 || n === 8 ? " lines__cell--wide" : ""}`}>{n}</div>
+      ))}
+    </div>
+  </section>
+
+  <div class="compare" id="code">
+    <div class="card">
+      <div class="card__head">
+        <span class="card__title">CSS</span>
+        <button class="card__button card__button--icon tip" type="button" id="copy" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+      </div>
+      <pre class="card__code"><code id="css-code"></code></pre>
+    </div>
+    <div class="card">
+      <div class="card__head"><span class="card__title">Good to know</span></div>
+      <ul class="tips">
+        <li><strong>The lines live in the gap.</strong> They take no space, so the layout doesn't move when you add or remove them. A line is centred in its gap and can't be wider than you'd like: keep it thinner than the gap.</li>
+        <li><strong><code>rule</code></strong> sets <code>column-rule</code> and <code>row-rule</code> together. <code>rule-width</code>, <code>rule-style</code> and <code>rule-color</code> set one part for both.</li>
+        <li><strong>Grid and flex.</strong> In a flex row, <code>column-rule</code> draws between items and <code>row-rule</code> between wrapped lines. (Multi-column layouts always had <code>column-rule</code>.)</li>
+        <li><strong>Crossings:</strong> in grid and flex, <code>normal</code> means the lines run straight through. <code>intersection</code> cuts them into pieces, which <code>rule-inset</code> can shorten and <code>overlap-join</code> can join again.</li>
+        <li><strong>Empty cells:</strong> <code>rule-visibility-items: around</code> draws a line if at least one side has an item, <code>between</code> only between two items.</li>
+        <li><strong>Different colours per gap:</strong> <code>rule-color: repeat(auto, red, blue)</code> takes turns. Widths and styles take lists too.</li>
+        <li><strong>Safe to use today:</strong> browsers without it ignore the properties. Same layout, no lines.</li>
+      </ul>
+    </div>
+  </div>
+
+  <WildSection>
+    <WildExample id="stats" title="Stat dividers" css={stats}>
+      <Fragment slot="text">Lines between the numbers with <code>column-rule</code> on a flex row. No borders, no <code>:not(:last-child)</code>, and nothing hangs off the end when the row wraps.</Fragment>
+      <div class="stats">
+        <div class="stat"><span class="stat__value">120k</span><span class="stat__label">Users</span></div>
+        <div class="stat"><span class="stat__value">99.9%</span><span class="stat__label">Uptime</span></div>
+        <div class="stat"><span class="stat__value">24/7</span><span class="stat__label">Support</span></div>
+        <div class="stat"><span class="stat__value">4.9★</span><span class="stat__label">Rating</span></div>
+      </div>
+    </WildExample>
+
+    <WildExample id="plans" title="Plan comparison" css={plans}>
+      <Fragment slot="text">Only row lines (<code>row-rule</code>), so each feature reads across. The lines stop at the content edge: no first or last border to remove.</Fragment>
+      <div class="plans">
+        <span class="plans__head">Feature</span><span class="plans__head">Basic</span><span class="plans__head">Pro</span>
+        <span>Projects</span><span class="plans__mark">3</span><span class="plans__mark">∞</span>
+        <span>Custom domain</span><span class="plans__mark">—</span><span class="plans__mark">✓</span>
+        <span>Team members</span><span class="plans__mark">1</span><span class="plans__mark">10</span>
+        <span>Priority support</span><span class="plans__mark">—</span><span class="plans__mark">✓</span>
+      </div>
+    </WildExample>
+
+    <WildExample id="calendar" title="Calendar grid" wide
+      parts={[
+        {
+          title: "Grid and lines",
+          text: "What makes it a calendar: seven columns, square days, the gap lines, and the 1st in the right column.",
+          css: calendar1,
+        },
+        {
+          title: "The look",
+          text: "Colours, spacing, the date circles and the event labels. Change these freely.",
+          css: calendar2,
+        },
+      ]}
+    >
+      <Fragment slot="text">Thin lines between the days with <code>rule</code>, joined neatly where they cross (<code>overlap-join</code>), and none next to the empty days before the 1st (<code>rule-visibility-items: around</code>). Square days (<code>aspect-ratio: 1</code>), and on a narrow calendar the event labels turn into dots: a container query.</Fragment>
+      <div class="calendar-box">
+      <div class="calendar">
+        <div class="calendar__head"><h4 class="calendar__month">November 2026</h4><span class="calendar__count">{Object.keys(events).length} events</span></div>
+        {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => <span class="calendar__weekday">{d}</span>)}
+        {days.map((d) => {
+          const weekday = (d + 5) % 7; // 0 = Mon … 6 = Sun (the 1st is a Sunday)
+          const cls = ["calendar__day", d === 1 && "calendar__day--first", weekday >= 5 && "calendar__day--weekend", d === today && "calendar__day--today"].filter(Boolean).join(" ");
+          return <div class={cls}><span class="calendar__date">{d}</span>{events[d] && <span class={`calendar__event calendar__event--${events[d][1]}`}>{events[d][0]}</span>}</div>;
+        })}
+      </div>
+      </div>
+    </WildExample>
+  </WildSection>
+
+  <script>
+    import "../shared/compat.js";
+    import "../shared/tour.js";
+    import "../shared/info.js";
+    import "../shared/wild.js";
+    import "../playgrounds/gap-lines/script.js";
+  </script>
+</Playground>

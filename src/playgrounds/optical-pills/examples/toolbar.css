@@ -1,0 +1,72 @@
+/* The balanced pill: the same math as the playground above */
+.tool {
+  --py: 0.5em;
+  --px: 1em;
+  --pill: calc(var(--py) + 0.5lh); /* half the height */
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap, var(--py));
+  padding: var(--py) var(--px);
+  border-radius: var(--pill);
+}
+
+/* gap measured to the capitals (no cap unit: --py) */
+@supports (width: 1cap) {
+  .tool {
+    --gap: max(var(--py), var(--px) - (1lh - 1cap) / 2);
+  }
+}
+
+/* first and last child move by their --edge */
+.tool > :first-child {
+  margin-inline-start: var(--edge, 0px);
+}
+
+.tool > :last-child {
+  margin-inline-end: var(--edge, 0px);
+}
+
+.tool__icon {
+  --edge: calc(var(--py) - var(--px));
+
+  display: grid;
+  place-items: center;
+  inline-size: 1lh;
+  block-size: 1lh;
+}
+
+.tool__label {
+  --edge: calc(var(--pill) * (1 - pi / 4));
+}
+
+.tool {
+  border: 0;
+  background: light-dark(#f3f4f6, #252b38);
+  color: light-dark(#1f2937, #e5e7eb);
+  font: 500 14px / 1.4 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.tool:hover {
+  background: light-dark(#e5e7eb, #2f3646);
+}
+
+.tool--primary,
+.tool--primary:hover {
+  background: #0e7490;
+  color: #ffffff;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: light-dark(#ffffff, #1b1f2a);
+}
+
+.toolbar__spacer {
+  flex: 1;
+}

@@ -1,0 +1,31 @@
+.fan {
+  display: grid;
+  justify-items: center;
+  padding: 8px 0 48px;
+}
+
+.fan__card {
+  /* -2, -1, 0, 1, 2 with five cards: 0 is the middle one */
+  --offset: calc(sibling-index() - (sibling-count() + 1) / 2);
+
+  /* all cards on one spot; the turn spreads them */
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  width: 64px;
+  aspect-ratio: 5 / 7;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 6px 16px -6px #00000080;
+  color: #111827;
+  font: 700 16px / 1 system-ui, sans-serif;
+  /* more cards, smaller steps: the fan keeps its width */
+  rotate: calc(var(--offset) * min(12deg, 60deg / sibling-count()));
+  /* turn around a point far below the card, so the fan curves */
+  transform-origin: 50% 220%;
+}
+
+.fan__card--red {
+  color: #dc2626;
+}

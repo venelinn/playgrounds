@@ -1,0 +1,46 @@
+/* --used and --size come from your app (here: the slider) */
+.storage {
+  --size: 20; /* GB */
+  /* how full: 0 to 1 */
+  --p: progress(var(--used), 0, var(--size));
+  /* the warning: 0 below 80% full, 1 at 95% */
+  --warn: progress(var(--used), calc(var(--size) * 0.8), calc(var(--size) * 0.95));
+
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 14px;
+  background: light-dark(#ffffff, #1b1f2a);
+  color: light-dark(#1f2937, #e5e7eb);
+  font: 500 15px / 1.4 system-ui, sans-serif;
+}
+
+.storage__label {
+  counter-reset: used var(--used) size var(--size);
+}
+
+.storage__label::before {
+  content: counter(used) " of " counter(size) " GB used";
+}
+
+.storage__track {
+  height: 10px;
+  border-radius: 99px;
+  background: light-dark(#e5e7eb, #2b3140);
+}
+
+.storage__fill {
+  width: calc(var(--p) * 100%);
+  height: 100%;
+  border-radius: inherit;
+  /* blue, turning red near the limit */
+  background: color-mix(in oklch, #3b82f6, #ef4444 calc(var(--warn) * 100%));
+}
+
+.storage__warning {
+  margin: 0;
+  color: light-dark(#b91c1c, #f87171);
+  font-size: 13px;
+  opacity: var(--warn);
+  translate: 0 calc((1 - var(--warn)) * 4px);
+}

@@ -1,0 +1,71 @@
+.faq {
+  display: grid;
+  gap: 8px;
+  font: 15px / 1.5 system-ui, sans-serif;
+  color: light-dark(#1f2937, #e5e7eb);
+  /* lets block-size animate to auto (Chrome); elsewhere it just opens */
+  interpolate-size: allow-keywords;
+}
+
+.faq__item {
+  border-radius: 12px;
+  background: light-dark(#ffffff, #1b1f2a);
+}
+
+.faq__question {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+/* a plus that turns into a cross */
+.faq__question::after {
+  content: "+";
+  color: #7c3aed;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.faq__item[open] .faq__question::after {
+  rotate: 45deg;
+}
+
+.faq__answer {
+  margin: 0;
+  padding: 0 16px 14px;
+  color: light-dark(#4b5563, #9ca3af);
+}
+
+.faq__item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.faq__item[open]::details-content {
+  block-size: auto; /* no animation where calc-size() isn't supported */
+  block-size: calc-size(auto, size);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq__question::after {
+    transition: rotate 0.2s;
+  }
+
+  /* on the closed state too, so closing animates as well */
+  .faq__item::details-content {
+    transition:
+      block-size 0.3s ease,
+      opacity 0.3s ease,
+      content-visibility 0.3s allow-discrete;
+  }
+}

@@ -1,0 +1,80 @@
+---
+/*
+  A brand page: one design system's type scale as clamp(). Every page in src/pages/brands/ uses this.
+  The brand's script (playgrounds/brands/<brand>/script.js, calling brand.js) fills the style list and everything
+  else from the brand's typography.json: put it in a <script> as this layout's content.
+*/
+import Control from "../components/Control.astro";
+import Playground from "./Playground.astro";
+import "../shared/controls.css";
+import "../shared/info.css";
+import "../shared/preview.css";
+import "../playgrounds/brands/brand.css";
+
+interface Props {
+  title: string; // e.g. "WestJet Vacations"
+  intro: string; // one line under the title
+  sample?: string; // preview text
+}
+
+const { title, intro, sample = "Your next getaway starts here" } = Astro.props;
+---
+
+<Playground
+  title={title}
+  back="../../index.html"
+  nav={[
+    { id: "settings", label: "Settings" },
+    { id: "preview", label: "Preview" },
+    { id: "code", label: "CSS and scale" },
+  ]}
+>
+  <p class="app__intro">{intro}</p>
+
+  <div class="controls" id="settings">
+    <div class="control">
+      <label class="control__label" for="style">Style</label>
+      <select class="control__field" id="style"></select>
+    </div>
+
+    <Control id="shrink" label="Smaller on phones" min={0} max={80} step={5} value={40} unit="%" />
+
+    <Control id="vw" label="Viewport" min={320} max={1920} step={1} value={1200} unit="px" sliderLabel="Viewport width" />
+  </div>
+
+  <section class="preview" aria-label="Preview" id="preview">
+    <div class="preview__bar">
+      <input class="preview__input" type="text" id="sample" value={sample} placeholder="Type your text…" aria-label="Preview text" autocomplete="off">
+      <span class="preview__note" id="preview-note">drag the corner ↘ to resize</span>
+      <span class="preview__badge" id="size-badge">0px</span>
+    </div>
+    <p class="preview__text" id="text">{sample}</p>
+  </section>
+
+  <div class="compare brand__cards" id="code">
+    <div class="card">
+      <div class="card__head">
+        <span class="card__title">CSS</span>
+        <button class="card__button card__button--icon tip" type="button" id="copy" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+      </div>
+      <pre class="card__code"><code id="css-code"></code></pre>
+    </div>
+
+    <div class="card">
+      <dl class="stats" id="values"></dl>
+    </div>
+
+    <div class="card brand__all">
+      <div class="card__head">
+        <span class="card__title">All styles as CSS variables</span>
+        <button class="card__button card__button--icon tip" type="button" id="scale-copy" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+      </div>
+      <pre class="card__code brand__scale"><code id="scale-code"></code></pre>
+    </div>
+  </div>
+
+  <script>
+    import "../shared/info.js";
+  </script>
+  <slot />
+</Playground>

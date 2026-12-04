@@ -1,0 +1,33 @@
+.cyber-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.cyber {
+  --_cyber-shape: notch;
+
+  padding: 12px 24px;
+  border: 2px solid #22d3ee;
+  /* two cut corners: top-left and bottom-right */
+  border-radius: 14px 0;
+  corner-shape: var(--_cyber-shape);
+  background: light-dark(#ecfeff, #083344);
+  color: light-dark(#155e75, #67e8f9);
+  font: 700 14px / 1 ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cyber:hover,
+.cyber:focus-visible {
+  --_cyber-shape: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cyber {
+    transition: corner-shape 0.3s;
+  }
+}

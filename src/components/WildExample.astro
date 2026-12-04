@@ -1,0 +1,105 @@
+---
+/*
+  One "In the wild" example. The demo runs on exactly the code its dialog shows: the CSS parts are joined into the
+  card's <style>, and a JS part is shown as written (run it with <script is:inline set:html={sameString} /> in the
+  markup). Keep the CSS in real files and import it with ?raw.
+
+  Slots: "text" (one or two sentences under the title), default (the example's markup).
+*/
+interface Part {
+  title?: string; // e.g. "What makes it work", "The look"; leave out for a single part
+  text?: string;
+  css?: string;
+  js?: string;
+}
+
+interface Control {
+  label: string;
+  min: number;
+  max: number;
+  step: number;
+  value: number;
+  unit?: string;
+  prefix?: boolean; // the unit goes before the number ($35)
+  var?: string; // the slider sets this CSS variable on the demo…
+  count?: string; // …or keeps the first N children of this selector (render the max in the markup)
+}
+
+interface Props {
+  id: string;
+  title: string;
+  css?: string; // a single part
+  parts?: Part[];
+  wide?: boolean; // the card spans the whole row
+  control?: Control; // a slider under the example, standing in for the app
+}
+
+const { id, title, css, parts: partsProp, wide = false, control } = Astro.props;
+// Files end with a newline; the code boxes shouldn't
+const parts: Part[] = (partsProp ?? [{ css }]).map((part) => ({
+  ...part,
+  css: part.css?.trimEnd(),
+  js: part.js?.trimEnd(),
+}));
+const allCss = parts.flatMap((part) => (part.css ? [part.css] : [])).join("\n\n");
+const dialog = `wild-${id}-dialog`;
+const shown = (c: Control) => (c.unit ? (c.prefix ? `${c.unit}${c.value}` : `${c.value} ${c.unit}`) : `${c.value}`);
+---
+
+<article class:list={["wild-card", { "wild-card--wide": wide }]} id={`wild-${id}`}>
+  <style is:inline set:html={allCss}></style>
+  <div class="wild-card__head">
+    <h3 class="wild-card__title">{title}</h3>
+    <p class="wild-card__text"><slot name="text" /></p>
+  </div>
+  <div class="wild-card__demo">
+    <slot />
+    {control && (
+      <label class="wild-card__control">
+        <span class="wild-card__control-label">{control.label} <output class="wild-card__output">{shown(control)}</output></span>
+        <input class="control__range" type="range" min={control.min} max={control.max} step={control.step} value={control.value} data-wild-var={control.var} data-wild-count={control.count} data-unit={control.unit} data-prefix={control.prefix ? "" : undefined}>
+      </label>
+    )}
+  </div>
+  {/* "Show CSS" opens the code in a dialog, so the cards never change size. No JavaScript:
+      invoker commands (commandfor + command) open and close it; Esc or a click outside closes it too. */}
+  <div class="wild-card__foot">
+    <button class="wild-card__show" type="button" commandfor={dialog} command="show-modal">
+      <span class="wild-card__show-icon" aria-hidden="true"></span>
+      Show CSS
+    </button>
+  </div>
+  <dialog class="wild-dialog" id={dialog} closedby="any" aria-labelledby={`${dialog}-title`}>
+    <div class="wild-dialog__head">
+      <div class="wild-dialog__heading">
+        <p class="wild-dialog__eyebrow">CSS · In the wild</p>
+        <h4 class="wild-dialog__title" id={`${dialog}-title`}>{title}</h4>
+      </div>
+      <div class="wild-dialog__actions">
+        <button class="wild-dialog__action wild-dialog__close tip tip--end" type="button" commandfor={dialog} command="close" aria-label="Close"><span class="wild-dialog__close-icon" aria-hidden="true"></span></button>
+      </div>
+    </div>
+    <div class="wild-dialog__parts">
+      {parts.map((part, i) => {
+        const codeId = `wild-${id}-code${parts.length > 1 ? `-${i + 1}` : ""}`;
+        return (
+          <>
+            {part.title && (
+              <div class="wild-dialog__part-head">
+                <h5 class="wild-dialog__part-title"><span class="wild-dialog__part-number">{i + 1}</span>{part.title}</h5>
+                {part.text && <p class="wild-dialog__part-text">{part.text}</p>}
+              </div>
+            )}
+            <div class="wild-dialog__code-box">
+              <button class="wild-dialog__copy card__button--icon tip tip--end" type="button" data-copy={codeId} aria-label={part.title ? `Copy ${part.title}` : "Copy"}><span class="card__icon" aria-hidden="true"></span></button>
+              <div class="wild-dialog__body">
+                <pre class="card__code wild-dialog__code"><code id={codeId}>{part.css ?? part.js}</code></pre>
+              </div>
+            </div>
+          </>
+        );
+      })}
+    </div>
+    <p class="wild-dialog__hint">Esc or a click outside closes it</p>
+  </dialog>
+</article>

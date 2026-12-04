@@ -1,4 +1,4 @@
-// "In the wild" examples (partials/wild.ejs, shared/wild.css). Small jobs only; the examples themselves are CSS:
+// "In the wild" examples (components/WildExample.astro, shared/wild.css). Small jobs only; the examples are CSS:
 // - data-wild-var="--name": the slider sets that variable on its demo (the app would set it in real life);
 // - data-wild-count="<selector>": the slider keeps the first N children of that element. Real elements are
 //   added and removed, because sibling-count() counts every sibling, hidden or not. The markup has the most;

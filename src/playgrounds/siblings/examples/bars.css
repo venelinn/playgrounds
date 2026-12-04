@@ -1,0 +1,29 @@
+.bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  height: 200px;
+  padding: 12px;
+  border-radius: 14px;
+  background: light-dark(#ffffff, #1b1f2a);
+}
+
+/* fixed-width bars, like the video; on a narrow screen they shrink to fit */
+.bars__bar {
+  flex: 0 1 52px;
+  min-width: 8px;
+  /* 1 of 6 is a sixth of the height, 6 of 6 the full height */
+  height: calc(sibling-index() / sibling-count() * 100%);
+  border-radius: 6px 6px 2px 2px;
+  /* one colour each, spread evenly around the colour wheel */
+  background: hsl(calc(360deg / sibling-count() * sibling-index()) 80% 60%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bars__bar {
+    transition:
+      height 0.3s ease,
+      background-color 0.3s ease;
+  }
+}
