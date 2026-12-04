@@ -9,6 +9,9 @@ import avatars from "../playgrounds/siblings/examples/avatars.css?raw";
 import bars from "../playgrounds/siblings/examples/bars.css?raw";
 import fan from "../playgrounds/siblings/examples/fan.css?raw";
 import menu from "../playgrounds/siblings/examples/menu.css?raw";
+import revealWork from "../playgrounds/siblings/examples/reveal-1.css?raw";
+import revealLook from "../playgrounds/siblings/examples/reveal-2.css?raw";
+import revealDemo from "../playgrounds/siblings/examples/reveal-3.css?raw";
 import portrait from "../shared/videos/siblings.mp4?url";
 import poster from "../shared/videos/siblings-landscape.jpg?url";
 import landscape from "../shared/videos/siblings-landscape.mp4?url";
@@ -118,6 +121,7 @@ const people = ["AL", "BK", "CJ", "DM", "EP", "FR", "GS", "HT"];
       <div class="card__head" id="inspect-title">Card 1</div>
       <dl class="stats" id="inspect"></dl>
       <p class="card__hint">Hover or focus a card to see its values.</p>
+      <p class="card__hint"><strong>Good to know:</strong> <code>--i</code> and <code>--n</code> are registered with <code>@property</code> as integers, so each card works out its number once and everything inside it inherits that number. Left plain, a custom property passes down the formula instead, and each child would use its own position.</p>
     </div>
   </div>
   </ForDevelopers>
@@ -161,6 +165,30 @@ const people = ["AL", "BK", "CJ", "DM", "EP", "FR", "GS", "HT"];
         {Array.from({ length: 12 }, () => (
           <span class="bars__bar"></span>
         ))}
+      </div>
+    </WildExample>
+
+    <WildExample
+      id="reveal"
+      title="Cards, then what's inside them"
+      wide
+      parts={[
+        { title: "What makes it work", text: "Register the card's number, so its content inherits the number, not the formula.", css: revealWork },
+        { title: "The look", css: revealLook },
+        { title: "The switches (demo only)", css: revealDemo },
+      ]}
+    >
+      <Fragment slot="text">Each card fades in after the one before, then its tag, title, price and button, one after another. The card's number lives in <code>--card-i</code>. <strong>Register it</strong> with <code>@property</code> and the card works it out once; its content inherits the number. Turn the switch off to see why that matters: a plain custom property passes down the formula, so the content works out its own position and stops waiting for its card. Press Replay to run it again.</Fragment>
+      <div class="deals">
+        <div class="deals__switches">
+          <label class="deals__switch"><input class="deals__register" type="checkbox" checked> Register <code>--card-i</code></label>
+          <label class="deals__replay"><input class="deals__replay-input" type="checkbox"> ↻ Replay</label>
+        </div>
+        <ul class="deals__list">
+          <li class="deal"><span class="deal__tag">Portugal</span><h4 class="deal__title">Lisbon</h4><p class="deal__text">3 nights · $489</p><a class="deal__button" href="#wild-reveal">Book</a></li>
+          <li class="deal"><span class="deal__tag">France</span><h4 class="deal__title">Paris</h4><p class="deal__text">4 nights · $612</p><a class="deal__button" href="#wild-reveal">Book</a></li>
+          <li class="deal"><span class="deal__tag">Italy</span><h4 class="deal__title">Rome</h4><p class="deal__text">5 nights · $735</p><a class="deal__button" href="#wild-reveal">Book</a></li>
+        </ul>
       </div>
     </WildExample>
   </WildSection>

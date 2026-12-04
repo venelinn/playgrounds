@@ -81,6 +81,7 @@ Ideas from 2026-12-04. Goal: answer the team lead's "education for everyone" (kn
 | 6 | Designer quote | One sentence from a designer on what they learned | ⬜ |
 | 7 | **"I design / I build" switch** | Not an onboarding quiz. One header switch (remembered) changes emphasis: designers get "what it means for your designs" + examples first, code collapsed; devs get code + support first | ✅ Done 2026-12-04: switch in the header, guide per playground (`guide.md`), code folds away for designers. Copy needs a designer's review |
 | 8 | Pitch to the team lead | 15 min, one slide: your education goal → what exists → next step (skill + prompts). Mention foundations for legacy projects | ⬜ |
+| 9 | **Custom properties** playground (idea) | Registered vs plain, side by side: *where* it's worked out (`1em` on the card vs on a big heading), *what* children inherit (the number vs the words `sibling-index()`), and *can it animate* (Progress's `--p`). From Kevin Powell's lesson on when custom properties are computed | ⬜ |
 
 ### Why a switch, not an onboarding quiz (task 7)
 
@@ -123,3 +124,4 @@ Not more features. 15 minutes, one slide: the education goal → what exists tod
 | 2026-12-04 | **Moved from EJS to Astro** (branch `astro`): pages in `src/pages/*.astro`, each playground's parts in `src/playgrounds/<name>/`, a `Playground` layout and `Control`, `WildSection`, `WildExample`, `VideoButton` components; In the wild CSS in real files (`examples/*.css`). Every page checked against the EJS build: identical pixels in dark, light and phone |
 | 2026-12-04 | **I design / I build**: header switch (saved, set before first paint); designers get "What this means for your designs" + an "Ask for it" prompt per playground (`src/playgrounds/<name>/guide.md`, an Astro content collection) and the code folded into one bar; builders get the page as before. On phones the title now sits under the header buttons |
 | 2026-12-04 | Explainer videos for **Subgrid**, **Colour** and **Siblings** on a shared video kit (`video/kit/`; the Container Queries video moved onto it, renders identically). Play button next to the title, a sidebar link, and on the home page a "▶ Video" chip + "With video" filter |
+| 2026-12-04 | **Siblings** In the wild: "Cards, then what's inside them", with a "Register `--card-i`" switch that shows what goes wrong with a plain custom property, plus a Good to know note. **Home page**: tiles come in one by one, then each tile's parts, using the same registered-property technique |

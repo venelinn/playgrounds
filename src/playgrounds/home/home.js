@@ -16,7 +16,7 @@ const filters = document.querySelector(".filters");
 if (grid && filters) {
   filters.addEventListener("change", () => {
     for (const item of grid.children) {
-      for (const animation of item.getAnimations()) {
+      for (const animation of item.getAnimations({ subtree: true })) {
         animation.cancel();
         animation.play();
       }

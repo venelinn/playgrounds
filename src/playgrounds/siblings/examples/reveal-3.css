@@ -1,0 +1,55 @@
+/* "Register --card-i" off: the same number in a plain custom property. A plain one passes down the words
+   "sibling-index()", not the number, so inside the card each piece works it out again with its own
+   position: card 3's content thinks it's in card 1 and doesn't wait for its card. */
+.deals:has(.deals__register:not(:checked)) .deal {
+  --card-plain: sibling-index();
+}
+
+.deals:has(.deals__register:not(:checked)) .deal > * {
+  animation-delay: calc((var(--card-plain) - 1) * 450ms + sibling-index() * 150ms);
+}
+
+/* Replay: any change to the switches swaps in an identical animation, which starts it again */
+.deals:has(.deals__register:checked):has(.deals__replay-input:checked) :is(.deal, .deal > *),
+.deals:has(.deals__register:not(:checked)):has(.deals__replay-input:not(:checked)) :is(.deal, .deal > *) {
+  animation-name: deal-in-again;
+}
+
+@keyframes deal-in-again {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+.deals__switches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  font-size: 14px;
+}
+
+.deals__switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.deals__replay {
+  padding: 4px 12px;
+  border: 1px solid light-dark(#d1d5db, #374151);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.deals__replay:has(:focus-visible) {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+}
+
+.deals__replay-input {
+  position: absolute;
+  opacity: 0;
+}

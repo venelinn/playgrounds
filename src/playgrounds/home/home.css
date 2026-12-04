@@ -424,12 +424,44 @@ body:has(.home) {
   }
 }
 
+/* Then each tile's parts (preview, name, text, tags) come in one after another, after their tile. The tile's
+   place is registered as an integer, so the tile works it out once and its parts inherit the number: a plain
+   custom property would pass down "sibling-index()" itself, and each part would use its own place instead
+   (the Siblings playground's "Cards, then what's inside them" shows the difference). */
+@property --tile-i {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.home__item {
+  --tile-i: sibling-index();
+}
+
+@keyframes tile-part-reveal {
+  from {
+    opacity: 0;
+    translate: 0 var(--spacing-2);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .home__item,
   .home__heading,
   .home__text {
+    --_reveal-delay: calc((sibling-index() - 1) * var(--_reveal-stagger, 80ms) + var(--_reveal-after, 0ms));
+
     animation: tile-reveal 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc((sibling-index() - 1) * var(--_reveal-stagger, 80ms) + var(--_reveal-after, 0ms));
+    animation-delay: var(--_reveal-delay);
+  }
+
+  .home__item {
+    --_reveal-delay: calc((var(--tile-i) - 1) * var(--_reveal-stagger, 80ms) + var(--_reveal-after, 0ms));
+  }
+
+  .tile > * {
+    animation: tile-part-reveal 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--_reveal-delay) + 150ms + sibling-index() * 70ms);
   }
 }
 

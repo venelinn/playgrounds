@@ -1,0 +1,53 @@
+.deals {
+  display: grid;
+  gap: 14px;
+  font: 15px / 1.4 system-ui, sans-serif;
+  color: light-dark(#1f2937, #e5e7eb);
+}
+
+.deals__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.deal {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 14px;
+  background: light-dark(#ffffff, #1b1f2a);
+  box-shadow: 0 10px 24px -16px #00000080;
+}
+
+.deal__tag {
+  color: #7c3aed;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.deal__title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.deal__text {
+  margin: 0;
+  color: light-dark(#4b5563, #9ca3af);
+}
+
+.deal__button {
+  margin-top: 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #7c3aed;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
