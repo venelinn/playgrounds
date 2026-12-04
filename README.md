@@ -185,6 +185,19 @@ import faq from "../playgrounds/accordion/examples/faq.css?raw";
 9. Write its `README.md` and specs in `src/playgrounds/my-thing/docs/specs/`.
 10. Run `pnpm lint` and `pnpm build`, and fix anything they report.
 
+## Sharing, search and analytics
+
+Settings live in `src/site.ts` (address, analytics, Search Console); the layout writes the tags.
+
+- **Share cards:** every page has its own `og:image`, a 1200×630 card in `public/og/<page>.png` (title, description,
+  CSS tags, a Video chip). They're committed; after adding a playground or changing a title, run `pnpm og` (builds
+  the site, then renders the cards in Chrome with Playwright). Plus canonical, Open Graph and Twitter tags.
+- **Search:** `@astrojs/sitemap` writes `sitemap-index.xml` on every build; `public/robots.txt` points to it. For
+  Google Search Console, put the `content` value of its verification tag in `googleSiteVerification`, then submit
+  `https://playcss.netlify.app/sitemap-index.xml` there.
+- **Analytics:** cookie-less, so no consent banner. Set `analytics.provider` to `"plausible"` (and the domain as
+  added in Plausible) or `"umami"` (and its `websiteId`). Empty means no analytics script.
+
 ## The AI skill
 
 `skill/css-playgrounds/` is a skill for the team's AI assistant (Claude Code, and any tool that reads Markdown

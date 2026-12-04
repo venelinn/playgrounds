@@ -52,3 +52,24 @@ box; it adapts as the box resizes) → Everywhere (one card, three slots). End: 
 | 22–34 | Motion **in order.** | A menu opens with its items one after another (delay from `sibling-index()`), then closes in reverse; a hand of cards fans out around the middle one |
 | 34–40 | And charts. | Bars whose heights come from their position |
 | 40–45 | Let the items **count themselves.** | End card: wordmark, "Try it: Siblings playground" |
+
+## Siblings — designer version (draft)
+
+`video/siblings-design/` (≈ 47 s). Same chapters, no code panels: what a designer can design, not how the CSS counts.
+At most one short line of code per scene (here: none, plus one "For developers" line on the end card). The page
+still really uses `sibling-index()` / `sibling-count()`; only what's shown changes.
+
+**Chapters:** Position · Count · Motion
+
+| Time | Caption | On screen |
+|---|---|---|
+| 0–4.5 | Every item knows **where it is.** | Five plain cards in a row; the 3rd is selected (handles) with a "3rd of 5" label |
+| 4.5–9 | Design **one card.** | One plain card with a design-tool selection ("Card"), then its copies come in one after another; each lights up with its own colour, number and "3 of 5" label |
+| 9–13.5 | The rest is **automatic.** | The row holds; numbers and colour dots pulse in order. ✓ Colours and numbers: automatic |
+| 13.5–18 | Add one. **Everything updates.** | A 6th card grows into the row; every card shifts colour, the labels say "of 6". ✓ 6 cards: every number still right |
+| 18–22.5 | One more. The colours **make room.** | A 7th card; the colours spread out again. ✓ 7 cards: the colours spread out |
+| 22.5–27 | Menus that open **one by one…** | A menu opens, top item first. Chip: "Ask for: a menu whose items open one after another" |
+| 27–31.5 | …and close **last one first.** | The menu closes, bottom item first |
+| 31.5–36 | Cards that **fan out.** | A stack of five playing cards fans out around the middle one |
+| 36–40.5 | Charts that **fit themselves.** | Six bars grow in, heights by position; a 7th is added and the rest rescale. ✓ The last bar always reaches the top |
+| 41–47 | Design it once. **CSS does the counting.** | End card: wordmark, "Try it: Siblings playground", "For developers: sibling-index() · sibling-count()" |

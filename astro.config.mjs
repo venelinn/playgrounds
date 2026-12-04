@@ -1,8 +1,12 @@
+import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 
 // Every src/pages/<name>.astro is a page: src/pages/clamp.astro → dist/clamp/index.html (the same URLs as before).
 // Each playground's parts (style.css, script.js, README, examples) live in src/playgrounds/<name>/.
 export default defineConfig({
+  // The public address (also in src/site.ts): share images, canonical links and the sitemap need it
+  site: "https://playcss.netlify.app",
+  integrations: [sitemap()],
   outDir: "dist",
   build: {
     format: "directory",

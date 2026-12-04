@@ -11,10 +11,13 @@
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",
-    "skill": "node scripts/build-skill.mjs"
+    "skill": "node scripts/build-skill.mjs",
+    "og": "astro build && node scripts/og.mjs"
   },
   "devDependencies": {
+    "@astrojs/sitemap": "3.7.6",
     "@biomejs/biome": "2.6.9",
-    "astro": "7.4.13"
+    "astro": "7.4.13",
+    "playwright": "1.65.2"
   }
 }

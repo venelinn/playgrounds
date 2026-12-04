@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=720">
+<title>Siblings for designers · video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<!--
+  The designer version of the Siblings video: 47 seconds, two formats from one page (portrait 720×1280 and landscape
+  1280×720 with ?format=landscape). What it shows is the result, not the code: no code panels.
+  The page still really uses sibling-index() and sibling-count(): every card, menu item, playing card and bar works out
+  its own number, colour, delay, turn or height. The 6th and 7th card and the 7th bar are real elements that onTime
+  adds at their second (sibling-count() counts the DOM), so the rest recount.
+  Open it in Chrome to watch it live (click to replay). video/render.mjs seeks it frame by frame into an MP4.
+-->
+<style>
+  /* Typed, so each item computes its own numbers and they can animate */
+  @property --i { syntax: "<integer>"; inherits: true; initial-value: 1; }
+  @property --n { syntax: "<integer>"; inherits: true; initial-value: 1; }
+  @property --hue { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+  @property --share { syntax: "<number>"; inherits: true; initial-value: 1; }
+  @property --on { syntax: "<number>"; inherits: true; initial-value: 0; }
+  @property --spread { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+  /* ───── The stage: the UI centred in the space under the caption (no code column) ───── */
+  .area {
+    position: absolute;
+    inset: var(--area-inset, 450px 48px 150px);
+    display: grid;
+    place-items: center;
+  }
+
+  .area > * {
+    grid-area: 1 / 1;
+  }
+
+  /* ───── Items that count themselves (the real thing: sibling-index() / sibling-count()) ───── */
+  .counted {
+    --i: sibling-index();
+    --n: sibling-count();
+    --hue: calc(360deg / var(--n) * var(--i));
+    --share: calc(var(--i) / var(--n));
+  }
+
+  /* When one is added (onTime sets --added on the list), the others ease from their old share to the new one;
+     the newest one arrives instead */
+  .counted.is-new { --added: 9999s; }
+
+  @keyframes rescale {
+    from {
+      --hue: calc(360deg / (var(--n) - 1) * var(--i));
+      --share: calc(var(--i) / (var(--n) - 1));
+    }
+  }
+
+  /* ───── Scene 1: every item knows where it is ───── */
+  .row {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    width: var(--row-w, 624px);
+    height: var(--row-h, 270px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tile {
+    --_tile-line: var(--line);
+    --_tile-opacity: 0.6;
+
+    position: relative;
+    flex: 1 1 0;
+    border: 1.5px solid var(--_tile-line);
+    border-radius: 18px;
+    background: #1d2230;
+    opacity: var(--_tile-opacity);
+    animation: card-in 0.6s cubic-bezier(.2, .8, .2, 1) calc(0.6s + (sibling-index() - 1) * 120ms) both;
+  }
+
+  /* The third one is picked out */
+  .tile--picked {
+    --_tile-line: var(--blue);
+    --_tile-opacity: 1;
+  }
+
+  .tile__label {
+    top: -46px;
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .tile__handle {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid var(--blue);
+    background: #fff;
+  }
+
+  .tile__handle:nth-child(1) { top: -6px; left: -6px; }
+  .tile__handle:nth-child(2) { top: -6px; right: -6px; }
+  .tile__handle:nth-child(3) { bottom: -6px; left: -6px; }
+  .tile__handle:nth-child(4) { bottom: -6px; right: -6px; }
+
+  /* ───── Scenes 2–4: one card, its copies, then more ───── */
+  .row-wrap {
+    position: relative;
+    width: var(--row-w, 624px);
+    height: var(--row-h, 270px);
+  }
+
+  .card {
+    /* The first card arrives on its own; its copies follow in order. Each lights up (colour and number) as it comes */
+    --_arrive-name: card-in;
+    --_light-at: calc(6.5s + (var(--i) - 1) * 150ms);
+    --_c: hsl(var(--hue) calc(85% * var(--on)) 62%);
+
+    flex: 1 1 0;
+    min-width: 0;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    justify-items: start;
+    padding: 16px 14px 14px;
+    border: 1.5px solid hsl(var(--hue) calc(85% * var(--on)) 62% / 0.55);
+    border-radius: 18px;
+    background: linear-gradient(170deg, hsl(var(--hue) 85% 55% / calc(0.38 * var(--on))), var(--card) 68%);
+    box-shadow: 0 18px 40px -24px #000;
+    overflow: hidden;
+    counter-reset: num var(--i) total var(--n);
+    animation:
+      var(--_arrive-name) 0.6s cubic-bezier(.2, .8, .2, 1) var(--arrive, calc(6.6s + (var(--i) - 2) * 150ms)) both,
+      light 0.5s ease-out var(--_light-at) both,
+      rescale 0.8s cubic-bezier(.4, 0, .2, 1) var(--added, 9999s) forwards;
+  }
+
+  .card:first-child { --arrive: 5.2s; }
+
+  /* Added later (onTime): it grows into the row, already lit */
+  .card.is-added {
+    --_arrive-name: card-grow;
+    --_light-at: var(--arrive);
+  }
+
+  @keyframes card-in { from { opacity: 0; translate: 0 30px; scale: 0.94; } }
+  @keyframes card-grow { from { flex-grow: 0; opacity: 0; scale: 0.6; } }
+  @keyframes light { from { --on: 0; } to { --on: 1; } }
+
+  .card__dot {
+    width: 28px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--_c);
+    box-shadow: 0 0 18px hsl(var(--hue) 85% 62% / calc(0.6 * var(--on)));
+  }
+
+  /* 01, 02… straight from sibling-index() */
+  .card__num {
+    align-self: end;
+    font: 750 54px / 1 "Source Sans 3", sans-serif;
+    letter-spacing: -0.03em;
+    color: hsl(var(--hue) 90% 74%);
+    opacity: var(--on);
+  }
+
+  .card__num::before {
+    content: counter(num, decimal-leading-zero);
+  }
+
+  /* "3 of 5", written by counters */
+  .card__badge {
+    margin-top: 8px;
+    font: 600 15px / 1 "Source Sans 3", sans-serif;
+    color: var(--muted);
+    white-space: nowrap;
+    opacity: var(--on);
+  }
+
+  .card__badge::before {
+    content: counter(num) " of " counter(total);
+  }
+
+  /* "The rest is automatic": the numbers and colours pulse, in order */
+  .card__dot,
+  .card__num {
+    animation: pulse 0.5s ease-in-out calc(9.8s + (var(--i) - 1) * 150ms);
+  }
+
+  @keyframes pulse { 45% { scale: 1.22; } }
+
+  /* Design-tool selection around the first card while it's the only one */
+  .sel {
+    position: absolute;
+    top: -7px;
+    left: -7px;
+    width: calc((100% - 4 * 14px) / 5 + 14px);
+    height: calc(100% + 14px);
+    outline: 1.5px solid var(--blue);
+    pointer-events: none;
+    /* one element, both moves (an absolute child can't sit in the kit's .in/.out wrappers: their translate
+       would become its containing block) */
+    animation:
+      fade-in 0.4s cubic-bezier(.2, .7, .2, 1) 5.3s both,
+      fade-out 0.3s ease-in 9.1s both;
+  }
+
+  .sel .box__handle:nth-child(1) { top: -5px; left: -5px; }
+  .sel .box__handle:nth-child(2) { top: -5px; right: -5px; }
+  .sel .box__handle:nth-child(3) { bottom: -5px; left: -5px; }
+  .sel .box__handle:nth-child(4) { bottom: -5px; right: -5px; }
+
+  .sel .box__name { left: 0; }
+
+  .row-status {
+    top: -50px;
+    left: 0;
+  }
+
+  /* ───── Scenes 5–6: a menu that opens in order, a hand of cards ───── */
+  .menu {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    width: 340px;
+  }
+
+  .menu__toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 22px;
+    border-radius: 12px;
+    background: #7c3aed;
+    color: #fff;
+    font: 650 20px / 1 "Source Sans 3", sans-serif;
+    animation:
+      press 0.3s ease 23.4s both,
+      press 0.3s ease 27.8s both;
+  }
+
+  @keyframes press { 50% { scale: 0.93; background: #6d28d9; } }
+
+  .menu__icon {
+    width: 18px;
+    height: 14px;
+    background: linear-gradient(#fff 0 0) top / 100% 2px no-repeat, linear-gradient(#fff 0 0) center / 100% 2px no-repeat, linear-gradient(#fff 0 0) bottom / 100% 2px no-repeat;
+  }
+
+  .menu__list {
+    display: grid;
+    gap: var(--menu-gap, 10px);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .menu__item {
+    --i: sibling-index();
+    --n: sibling-count();
+    --hue: calc(360deg / var(--n) * var(--i));
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: var(--menu-pad, 14px 18px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    font: 600 20px / 1.2 "Source Sans 3", sans-serif;
+    /* Opening: the first one first. Closing: the last one first. Both from the item's own position. */
+    animation:
+      item-open 0.35s cubic-bezier(.2, .7, .2, 1) calc(23.6s + (var(--i) - 1) * 140ms) both,
+      item-close 0.3s ease-in calc(28s + (var(--n) - var(--i)) * 140ms) forwards;
+  }
+
+  .menu__item::before {
+    content: "";
+    width: 12px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: hsl(var(--hue) 85% 62%);
+  }
+
+  @keyframes item-open { from { opacity: 0; translate: 0 -10px; } }
+  @keyframes item-close { to { opacity: 0; translate: 0 -10px; } }
+
+  /* "Ask for it": what to ask a developer for */
+  .ask {
+    margin: 0;
+    padding: 10px 16px;
+    border: 1px dashed #8b5cf680;
+    border-radius: 12px;
+    background: #8b5cf614;
+    font: 500 17px / 1.3 "Source Sans 3", sans-serif;
+    color: #c4b5fd;
+  }
+
+  .ask b {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .menu-block {
+    display: grid;
+    justify-items: center;
+    gap: 28px;
+  }
+
+  .fan {
+    display: grid;
+    justify-items: center;
+    padding-top: 40px;
+    animation: spread 0.9s cubic-bezier(.3, 1.3, .5, 1) 32.6s both;
+  }
+
+  @keyframes spread { from { --spread: 0; } to { --spread: 1; } }
+
+  .fan__card {
+    /* -2, -1, 0, 1, 2 with five cards: 0 is the middle one */
+    --offset: calc(sibling-index() - (sibling-count() + 1) / 2);
+
+    grid-area: 1 / 1;
+    display: grid;
+    align-content: start;
+    width: 116px;
+    aspect-ratio: 5 / 7;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 24px -8px #000000b0;
+    color: #111827;
+    font: 700 28px / 1 "Source Sans 3", sans-serif;
+    rotate: calc(var(--offset) * min(12deg, 60deg / sibling-count()) * var(--spread));
+    transform-origin: 50% 220%;
+  }
+
+  .fan__card--red { color: #dc2626; }
+
+  /* ───── Scene 7: bars ───── */
+  .chart-wrap {
+    position: relative;
+  }
+
+  .chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 16px;
+    width: var(--chart-w, 624px);
+    height: var(--chart-h, 380px);
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--panel);
+  }
+
+  .bar {
+    flex: 0 1 72px;
+    min-width: 8px;
+    /* 1 of 7 is a seventh of the height, 7 of 7 the full height */
+    height: calc(var(--share) * 100%);
+    border-radius: 9px 9px 3px 3px;
+    background: hsl(var(--hue) 80% 60%);
+    transform-origin: bottom;
+    animation:
+      bar-grow 0.6s cubic-bezier(.2, .8, .2, 1) var(--arrive, calc(36.8s + (var(--i) - 1) * 120ms)) both,
+      rescale 0.8s cubic-bezier(.4, 0, .2, 1) var(--added, 9999s) forwards;
+  }
+
+  @keyframes bar-grow { from { scale: 1 0; opacity: 0; } }
+
+  .chart-status {
+    top: -50px;
+    right: 0;
+  }
+
+  /* ───── End ───── */
+  .end__dev {
+    font: 500 16px / 1.3 var(--mono);
+    color: #6b7280;
+  }
+
+  /* ───── Landscape (the kit moves the shared parts) ───── */
+  @container frame (orientation: landscape) {
+    .area { --area-inset: 220px 64px 40px; }
+    .row,
+    .row-wrap { --row-w: 900px; --row-h: 250px; }
+    .chart { --chart-w: 860px; --chart-h: 340px; }
+    .menu__list { --menu-gap: 8px; }
+    .menu__item { --menu-pad: 9px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+
+  <!-- Chapters -->
+  <div class="chapters out" style="--out: 40.8s">
+    <div class="chapter" style="--at: 0s; --len: 13.5s"><span class="chapter__bar"></span><span class="chapter__label">Position</span></div>
+    <div class="chapter" style="--at: 13.5s; --len: 9.1s"><span class="chapter__bar"></span><span class="chapter__label">Count</span></div>
+    <div class="chapter" style="--at: 22.6s; --len: 18.2s"><span class="chapter__bar"></span><span class="chapter__label">Motion</span></div>
+  </div>
+
+  <!-- Captions: words come in one by one (--in), the line leaves at --out -->
+  <p class="caption out" style="--in: 0.4s; --out: 4.4s" data-words>Every item knows <span class="mark mark--blue">where it is.</span></p>
+  <p class="caption out" style="--in: 4.7s; --out: 9s" data-words>Design <span class="mark mark--violet">one card.</span></p>
+  <p class="caption out" style="--in: 9.3s; --out: 13.4s" data-words>The rest is <span class="mark mark--green">automatic.</span></p>
+  <p class="caption out" style="--in: 13.7s; --out: 17.9s" data-words>Add one. <span class="mark mark--violet">Everything updates.</span></p>
+  <p class="caption out" style="--in: 18.2s; --out: 22.4s" data-words>One more. The colours <span class="mark mark--green">make room.</span></p>
+  <p class="caption out" style="--in: 22.8s; --out: 27s" data-words>Menus that open <span class="mark mark--violet">one by one…</span></p>
+  <p class="caption out" style="--in: 27.3s; --out: 31.5s" data-words>…and close <span class="mark mark--violet">last one first.</span></p>
+  <p class="caption out" style="--in: 31.8s; --out: 36s" data-words>Cards that <span class="mark mark--green">fan out.</span></p>
+  <p class="caption out" style="--in: 36.3s; --out: 40.6s" data-words>Charts that <span class="mark mark--green">fit themselves.</span></p>
+
+  <!-- Scene 1: five items, the third picked out -->
+  <div class="area out" style="--out: 4.5s">
+    <ul class="row">
+      <li class="tile"></li>
+      <li class="tile"></li>
+      <li class="tile tile--picked">
+        <span class="tile__handle"></span><span class="tile__handle"></span><span class="tile__handle"></span><span class="tile__handle"></span>
+        <span class="status status--info tile__label pop" style="--in: 1.8s">3rd of 5</span>
+      </li>
+      <li class="tile"></li>
+      <li class="tile"></li>
+    </ul>
+  </div>
+
+  <!-- Scenes 2–4: one card, its copies, then a 6th and a 7th -->
+  <div class="area out" style="--out: 22.6s">
+    <div class="row-wrap">
+      <ul class="row" id="cards" style="--row-w: 100%; --row-h: 100%">
+        <li class="card counted"><span class="card__dot"></span><span class="card__num"></span><span class="card__badge"></span></li>
+        <li class="card counted"><span class="card__dot"></span><span class="card__num"></span><span class="card__badge"></span></li>
+        <li class="card counted"><span class="card__dot"></span><span class="card__num"></span><span class="card__badge"></span></li>
+        <li class="card counted"><span class="card__dot"></span><span class="card__num"></span><span class="card__badge"></span></li>
+        <li class="card counted"><span class="card__dot"></span><span class="card__num"></span><span class="card__badge"></span></li>
+      </ul>
+      <div class="sel">
+        <span class="box__handle"></span><span class="box__handle"></span><span class="box__handle"></span><span class="box__handle"></span>
+        <span class="box__name">Card</span>
+      </div>
+      <span class="status status--good row-status pop out" style="--in: 10.2s; --out: 13.4s">✓ Colours and numbers: automatic</span>
+      <span class="status status--good row-status pop out" style="--in: 14.9s; --out: 18.4s">✓ 6 cards: every number still right</span>
+      <span class="status status--good row-status pop" style="--in: 19.3s">✓ 7 cards: the colours spread out</span>
+    </div>
+  </div>
+
+  <!-- Scene 5: a menu that opens one by one and closes last one first -->
+  <div class="area out" style="--out: 31.5s">
+    <div class="menu-block in" style="--in: 23s">
+      <div class="menu">
+        <span class="menu__toggle"><span class="menu__icon"></span>Menu</span>
+        <ul class="menu__list">
+          <li class="menu__item">Dashboard</li>
+          <li class="menu__item">Analytics</li>
+          <li class="menu__item">Customers</li>
+          <li class="menu__item">Messages</li>
+          <li class="menu__item">Settings</li>
+        </ul>
+      </div>
+      <p class="ask in" style="--in: 24.6s"><b>Ask for:</b> a menu whose items open one after another</p>
+    </div>
+  </div>
+
+  <!-- Scene 6: a hand of cards -->
+  <div class="area out" style="--out: 36.1s">
+    <div class="in" style="--in: 31.9s">
+      <div class="fan">
+        <span class="fan__card">A♠</span>
+        <span class="fan__card fan__card--red">K♥</span>
+        <span class="fan__card">Q♣</span>
+        <span class="fan__card fan__card--red">J♦</span>
+        <span class="fan__card">10♠</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scene 7: bars whose height comes from their position -->
+  <div class="area out" style="--out: 40.7s">
+    <div class="chart-wrap in" style="--in: 36.5s">
+      <div class="chart" id="bars">
+        <span class="bar counted"></span><span class="bar counted"></span><span class="bar counted"></span><span class="bar counted"></span><span class="bar counted"></span><span class="bar counted"></span>
+      </div>
+      <span class="status status--good chart-status pop" style="--in: 39.4s">✓ The last bar always reaches the top</span>
+    </div>
+  </div>
+
+  <!-- The end -->
+  <div class="end">
+    <p class="end__line" style="--in: 41s" data-words>Design it once. <span class="grad">CSS does the counting.</span></p>
+    <div class="wordmark in" style="--in: 43.4s"><span class="wordmark__css">{ css }</span><span class="grad">playgrounds</span></div>
+    <div class="end__sub in" style="--in: 44.1s">Try it: Siblings playground</div>
+    <div class="end__dev in" style="--in: 44.6s">For developers: sibling-index() · sibling-count()</div>
+  </div>
+</div>
+
+<script src="../kit/kit.js"></script>
+<script>
+  // Lists that grow: real elements are added at their second, so sibling-count() changes. The DOM at time t
+  // depends only on t: any second can be rendered on its own, forwards or backwards.
+  const lists = [
+    { list: document.getElementById("cards"), base: 5, adds: [14.6, 19] },
+    { list: document.getElementById("bars"), base: 6, adds: [38.8] },
+  ];
+  for (const entry of lists) entry.template = entry.list.lastElementChild.cloneNode(true);
+
+  window.onTime((t) => {
+    for (const { list, base, adds, template } of lists) {
+      const added = adds.filter((at) => t >= at).length;
+      const wanted = base + added;
+      let changed = false;
+      while (list.children.length > wanted) {
+        list.lastElementChild.remove();
+        changed = true;
+      }
+      while (list.children.length < wanted) {
+        const at = adds[list.children.length - base];
+        const item = template.cloneNode(true);
+        item.classList.add("is-added");
+        item.style.setProperty("--arrive", `${at}s`);
+        list.append(item);
+        changed = true;
+      }
+      for (const item of list.children) item.classList.toggle("is-new", added > 0 && item === list.lastElementChild);
+      if (added) list.style.setProperty("--added", `${adds[added - 1]}s`);
+      else list.style.removeProperty("--added");
+      // Live playback: animations made just now start on their own clock, so put them on the video's
+      if (changed) for (const animation of list.getAnimations({ subtree: true })) animation.currentTime = t * 1000;
+    }
+  });
+</script>
+</body>
+</html>
