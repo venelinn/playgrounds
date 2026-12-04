@@ -13,6 +13,9 @@ import revealWork from "../playgrounds/siblings/examples/reveal-1.css?raw";
 import revealLook from "../playgrounds/siblings/examples/reveal-2.css?raw";
 import revealDemo from "../playgrounds/siblings/examples/reveal-3.css?raw";
 import portrait from "../shared/videos/siblings.mp4?url";
+import designPortrait from "../shared/videos/siblings-design.mp4?url";
+import designPoster from "../shared/videos/siblings-design-landscape.jpg?url";
+import designLandscape from "../shared/videos/siblings-design-landscape.mp4?url";
 import poster from "../shared/videos/siblings-landscape.jpg?url";
 import landscape from "../shared/videos/siblings-landscape.mp4?url";
 import "../shared/controls.css";
@@ -41,6 +44,7 @@ const people = ["AL", "BK", "CJ", "DM", "EP", "FR", "GS", "HT"];
   title="Siblings"
   views
   video={{ src: landscape, portrait, poster, title: "Siblings in 46 seconds", length: "46 seconds" }}
+  designVideo={{ src: designLandscape, portrait: designPortrait, poster: designPoster, title: "Siblings for designers, in 47 seconds", length: "47 seconds" }}
   description="Try CSS sibling-index() and sibling-count(): cards that pick their own color, number and animation delay."
   appClass="siblings"
   tour

@@ -14,5 +14,5 @@ export const SITE = {
   },
 
   // Google Search Console: the content="…" value of its google-site-verification meta tag
-  googleSiteVerification: "",
+  googleSiteVerification: "JW8j7uHwb26sH3HapKlfJNXSu2kZ8y9V3tny4M_MM7Q",
 };

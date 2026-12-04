@@ -53,7 +53,7 @@ box; it adapts as the box resizes) → Everywhere (one card, three slots). End: 
 | 34–40 | And charts. | Bars whose heights come from their position |
 | 40–45 | Let the items **count themselves.** | End card: wordmark, "Try it: Siblings playground" |
 
-## Siblings — designer version (draft)
+## Siblings — designer version (on the site in the "I design" view)
 
 `video/siblings-design/` (≈ 47 s). Same chapters, no code panels: what a designer can design, not how the CSS counts.
 At most one short line of code per scene (here: none, plus one "For developers" line on the end card). The page

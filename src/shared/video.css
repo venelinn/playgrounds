@@ -5,12 +5,18 @@
 /* ---------- "▶ Watch the video": a pill beside the title ----------
    In the title row (layouts/Playground.astro), so it wraps under the title when there's no room. */
 
+/* Two videos on a page (layout prop designVideo): the designer one in the "I design" view, the other in "I build" */
+:root[data-view="design"] .video-only--build,
+:root:not([data-view="design"]) .video-only--design {
+  --_video-only: none;
+}
+
 .title-play {
   --_play-bg: --transparent(var(--accent), 10%);
   --_play-line: --transparent(var(--accent), 35%);
 
   anchor-name: --title-play;
-  display: inline-flex;
+  display: var(--_video-only, inline-flex);
   align-items: center;
   gap: var(--spacing-2);
   padding: var(--spacing-1) var(--spacing-3-5) var(--spacing-1) var(--spacing-1); /* the dot sits evenly in the round end */
@@ -27,6 +33,37 @@
     --_play-bg: --transparent(var(--accent), 18%);
     --_play-line: --transparent(var(--accent2), 50%);
   }
+
+  /* A glow ring around the whole pill, three times when it appears: on page load, and again when switching
+     views brings in the other video's pill (a pill coming back from display: none starts its animations over) */
+  @media (prefers-reduced-motion: no-preference) {
+    animation: title-play-glow 2.2s ease-out 0.6s 3;
+  }
+}
+
+@keyframes title-play-glow {
+  from {
+    box-shadow:
+      inset 0 0 0 1px var(--_play-line),
+      0 0 0 0 --transparent(var(--accent), 50%),
+      0 0 24px 2px --transparent(var(--accent2), 45%);
+  }
+
+  to {
+    box-shadow:
+      inset 0 0 0 1px var(--_play-line),
+      0 0 0 14px --transparent(var(--accent), 0%),
+      0 0 24px 2px --transparent(var(--accent2), 0%);
+  }
+}
+
+/* Two videos on a page: which one this is */
+.title-play__for {
+  padding: var(--spacing-0-5) var(--spacing-2);
+  border-radius: 999px;
+  background: var(--title-gradient);
+  color: var(--on-accent);
+  font: 700 var(--text-xs) / normal var(--font-ui);
 }
 
 /* the round play dot, in the title's gradient */
@@ -44,7 +81,7 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      animation: title-play-pulse 2.2s ease-out 0.8s 3;
+      animation: title-play-pulse 2.2s ease-out 0.6s 3;
     }
   }
 }
@@ -55,7 +92,7 @@
   }
 
   to {
-    box-shadow: 0 0 0 12px --transparent(var(--accent), 0%);
+    box-shadow: 0 0 0 16px --transparent(var(--accent), 0%);
   }
 }
 
@@ -103,7 +140,8 @@
   translate: 0 var(--_peek-shift);
   pointer-events: none;
 
-  .app:has(.title-play:is(:hover, :focus-visible)) & {
+  .app:has(.title-play[commandfor="explainer"]:is(:hover, :focus-visible)) &[data-for="explainer"],
+  .app:has(.title-play[commandfor="explainer-design"]:is(:hover, :focus-visible)) &[data-for="explainer-design"] {
     --_peek-opacity: 1;
     --_peek-shift: 0;
   }
@@ -150,7 +188,7 @@
 .toc__video {
   --_toc-video-bg: --transparent(var(--accent), 10%);
 
-  display: flex;
+  display: var(--_video-only, flex);
   align-items: center;
   gap: var(--spacing-2-5);
   inline-size: 100%;

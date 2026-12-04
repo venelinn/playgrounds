@@ -55,6 +55,7 @@ interface Props {
   references?: Reference[]; // articles the playground is based on, under the panel
   video?: Video; // an explainer: a play button next to the title, a link in the sidebar, the video in a dialog
   //                (the page imports shared/wild.css + shared/video.css and shared/video.js)
+  designVideo?: Video; // a designer version: then the "I design" view plays it, "I build" plays `video`
   views?: boolean; // the "I design / I build" switch under the title (the page has a guide: components/ForDesigners.astro)
 }
 
@@ -71,8 +72,13 @@ const {
   references = [],
   views = false,
   video,
+  designVideo,
 } = Astro.props;
-const videoId = "explainer";
+// One video, or two (builder + designer): each with its own dialog; with two, each trigger only shows in its view
+const videos = [
+  video && { ...video, id: "explainer", only: designVideo ? "build" : undefined },
+  designVideo && { ...designVideo, id: "explainer-design", only: "design" },
+].filter((v): v is Video & { id: string; only?: string } => Boolean(v));
 
 // Sharing and search: the page's own address, and its share image (scripts/og.mjs makes public/og/<page>.png)
 const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
@@ -142,15 +148,15 @@ const { analytics } = SITE;
             <ul class="toc__list">
               {nav.map((item) => <li><a class="toc__link" href={`#${item.id}`}>{item.label}</a></li>)}
             </ul>
-            {video && (
-              <button class="toc__video" type="button" commandfor={videoId} command="show-modal">
+            {videos.map((v) => (
+              <button class:list={["toc__video", v.only && `video-only--${v.only}`]} type="button" commandfor={v.id} command="show-modal">
                 <span class="toc__video-icon" aria-hidden="true"></span>
                 <span class="toc__video-text">
                   <span class="toc__video-label">Play walkthrough</span>
-                  <span class="toc__video-length">{video.length}</span>
+                  <span class="toc__video-length">{v.only ? `${v.only === "design" ? "Designer" : "Developer"} version · ${v.length}` : v.length}</span>
                 </span>
               </button>
-            )}
+            ))}
           </div>
         </nav>
       )}
@@ -179,13 +185,14 @@ const { analytics } = SITE;
             <div class="app__lead">
               <div class="app__title-row">
                 <h1 class="app__title"><span class="app__title-text">{title}</span></h1>
-                {video && (
-                  <button class="title-play" type="button" commandfor={videoId} command="show-modal" aria-label={`Watch the video: ${video.title}`}>
+                {videos.map((v) => (
+                  <button class:list={["title-play", v.only && `video-only--${v.only}`]} type="button" commandfor={v.id} command="show-modal" aria-label={`Watch the video: ${v.title}`}>
                     <span class="title-play__icon" aria-hidden="true"></span>
                     <span aria-hidden="true">Play walkthrough</span>
-                    {/* <span class="title-play__length" aria-hidden="true">{video.length}</span> */}
+                    {v.only && <span class="title-play__for" aria-hidden="true">{v.only === "design" ? "Designer version" : "Developer version"}</span>}
+                    {/* <span class="title-play__length" aria-hidden="true">{v.length}</span> */}
                   </button>
-                )}
+                ))}
               </div>
               <slot name="intro" />
             </div>
@@ -193,16 +200,16 @@ const { analytics } = SITE;
           </div>
         </header>
       )}
-      {video && (
+      {videos.map((v) => (
         <>
-          {/* The preview under the "Watch the video" pill, while it's hovered or focused */}
-          <span class="title-play__peek" aria-hidden="true">
-            <img class="title-play__image" src={video.poster} alt="" width="240" height="135">
-            <span class="title-play__caption"><strong>{video.title}</strong> Click to watch</span>
+          {/* The preview under its "Play walkthrough" pill, while that pill is hovered or focused */}
+          <span class="title-play__peek" data-for={v.id} aria-hidden="true">
+            <img class="title-play__image" src={v.poster} alt="" width="240" height="135">
+            <span class="title-play__caption"><strong>{v.title}</strong> Click to watch</span>
           </span>
-          <VideoDialog id={videoId} src={video.src} portrait={video.portrait} poster={video.poster} title={video.title} />
+          <VideoDialog id={v.id} src={v.src} portrait={v.portrait} poster={v.poster} title={v.title} />
         </>
-      )}
+      ))}
 
       <slot />
 
