@@ -1,0 +1,25 @@
+---
+/*
+  "Show it for: I design / I build", centred under the page title. Changes what the page puts first, never what it
+  holds: designers get "What this means for your designs" and the code folded away; builders get the page as it
+  always was. The choice is saved and set on <html data-view> before first paint (layouts/Playground.astro).
+  Script: shared/view.js. Styles: shared/view.css.
+*/
+---
+
+<fieldset class="view-switch">
+  <legend class="sr-only">Show the page for</legend>
+  <span class="view-switch__label" aria-hidden="true">Show it for</span>
+  <span class="view-switch__options">
+    <label class="view-switch__option">
+      <input class="view-switch__input" type="radio" name="view" value="design">
+      <svg class="view-switch__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      I design
+    </label>
+    <label class="view-switch__option">
+      <input class="view-switch__input" type="radio" name="view" value="build" checked>
+      <svg class="view-switch__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>
+      I build
+    </label>
+  </span>
+</fieldset>

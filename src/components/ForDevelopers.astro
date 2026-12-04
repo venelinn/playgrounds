@@ -1,0 +1,21 @@
+---
+/*
+  Wraps a page's code section. In the "I build" view it looks as if it weren't there; in "I design" it collapses
+  into one bar ("The code · for developers · Show") that opens it. Styles: shared/view.css, script: shared/view.js.
+*/
+interface Props {
+  label?: string;
+}
+
+const { label = "The code" } = Astro.props;
+---
+
+<details class="for-devs">
+  <summary class="for-devs__bar">
+    <span class="for-devs__icon" aria-hidden="true"></span>
+    <span class="for-devs__label">{label}</span>
+    <span class="for-devs__note">for developers</span>
+    <span class="for-devs__toggle" aria-hidden="true"></span>
+  </summary>
+  <slot />
+</details>

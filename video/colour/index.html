@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=720">
+<title>Colour · video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<!--
+  A 46-second explainer in two formats from one page: portrait 720×1280 and landscape 1280×720 (?format=landscape),
+  rendered at 1.5× (1080×1920, 1920×1080). The video is this page: every move is a CSS animation on one timeline
+  (animation-delay = the second it happens). The brand colour is a registered custom property (--brand) swept with
+  keyframes, so contrast-color() really picks the text and alpha() really makes the tints, live, on every frame.
+  Open it in Chrome to watch it live (click to replay). video/render.mjs seeks it frame by frame into an MP4:
+    node video/render.mjs colour 46
+-->
+<style>
+  /* ───── The brand colour: one registered property, so it can be animated ───── */
+  @property --brand {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #7c3aed;
+  }
+
+  @keyframes to-violet { to { --brand: #7c3aed; } }
+  @keyframes to-yellow { to { --brand: #facc15; } }
+  @keyframes to-cyan { to { --brand: #22d3ee; } }
+  @keyframes to-lime { to { --brand: #84cc16; } }
+  @keyframes to-navy { to { --brand: #1e3a8a; } }
+  @keyframes to-red { to { --brand: #dc2626; } }
+  @keyframes to-orange { to { --brand: #f97316; } }
+  @keyframes to-teal { to { --brand: #0d9488; } }
+  @keyframes to-pink { to { --brand: #f9a8d4; } }
+  @keyframes to-blue { to { --brand: #2563eb; } }
+
+  /* The sweep: each move starts at its second and holds (forwards only, so a later move waits its turn).
+     The hex labels follow the same list in the script below. */
+  .frame {
+    --move: 0.6s cubic-bezier(.6, 0, .2, 1);
+
+    animation:
+      to-yellow var(--move) 6.4s forwards,
+      to-cyan var(--move) 8.4s forwards,
+      to-lime var(--move) 10.2s forwards,
+      to-navy var(--move) 13.4s forwards,
+      to-yellow var(--move) 15s forwards,
+      to-red var(--move) 16.6s forwards,
+      to-cyan var(--move) 18.2s forwards,
+      to-orange var(--move) 19.8s forwards,
+      to-violet var(--move) 21.4s forwards,
+      to-teal var(--move) 24.6s forwards,
+      to-pink var(--move) 26.2s forwards,
+      to-blue var(--move) 27.8s forwards,
+      to-orange var(--move) 35s forwards,
+      to-lime var(--move) 36.6s forwards,
+      to-violet var(--move) 38.2s forwards;
+  }
+
+  /* ───── The fill, as in a design tool ───── */
+  .toolbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    margin-bottom: var(--_toolbar-gap, 18px);
+  }
+
+  .toolbar .status {
+    top: 13px;
+    right: 0;
+  }
+
+  .fill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px 8px 8px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+  }
+
+  .fill__chip {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--brand);
+    box-shadow: inset 0 0 0 1px #ffffff26;
+  }
+
+  .fill__name {
+    font: 650 16px / 1 "Source Sans 3", sans-serif;
+  }
+
+  .fill__hex {
+    font: 600 15px / 1 var(--mono);
+    color: var(--muted);
+  }
+
+  /* ───── Scene 1: text on the colour ───── */
+  .offer {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 18px 40px -24px #000;
+  }
+
+  /* White at first; from 12 s the scene says contrast-color() (the script adds .is-readable) */
+  .on-brand {
+    background: var(--brand);
+    color: var(--_on, #fff);
+  }
+
+  .is-readable .offer {
+    --_on: contrast-color(var(--brand));
+  }
+
+  .offer__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 16px 22px;
+    font: 750 22px / 1.1 "Source Sans 3", sans-serif;
+  }
+
+  .offer__ends {
+    font: 600 15px / 1 "Source Sans 3", sans-serif;
+  }
+
+  .offer__body {
+    display: grid;
+    gap: 6px;
+    padding: 18px 22px 20px;
+  }
+
+  .offer__eyebrow {
+    font: 650 12px / 1 "Source Sans 3", sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .offer__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font: 750 26px / 1.1 "Source Sans 3", sans-serif;
+  }
+
+  .offer__badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font: 700 13px / 1 "Source Sans 3", sans-serif;
+  }
+
+  .offer__meta {
+    font: 500 15px / 1.3 "Source Sans 3", sans-serif;
+    color: var(--muted);
+  }
+
+  .offer__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+
+  .offer__price {
+    font: 750 24px / 1 "Source Sans 3", sans-serif;
+  }
+
+  .offer__button {
+    padding: 11px 22px;
+    border-radius: 999px;
+    font: 700 16px / 1 "Source Sans 3", sans-serif;
+  }
+
+  /* Two code panels (or more) in one spot: one leaves, the next comes in */
+  .stack {
+    display: grid;
+  }
+
+  .stack > * {
+    grid-area: 1 / 1;
+  }
+
+  .l-bad { --_hl: #ef44441f; --_bar: var(--red); }
+  .l-good { --_hl: #22c55e1f; --_bar: var(--green); }
+  .l-brand { --_hl: #8b5cf626; --_bar: var(--violet); }
+
+  /* ───── Scene 2: tints from the same colour ───── */
+  .tinted {
+    display: grid;
+    gap: 8px;
+    padding: 20px 22px 22px;
+    border: 1px solid alpha(from var(--brand) / 40%);
+    border-radius: 18px;
+    background: alpha(from var(--brand) / 12%);
+  }
+
+  /* Text in the colour: a lighter version of it, for the dark canvas (as in the playground's dark mode) */
+  .tinted__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font: 750 24px / 1.1 "Source Sans 3", sans-serif;
+  }
+
+  .tinted__text {
+    margin: 0;
+    font: 400 16px / 1.4 "Source Sans 3", sans-serif;
+    color: #c3c8d4;
+  }
+
+  .tag {
+    padding: 4px 10px;
+    border: 1px solid alpha(from var(--brand) / 40%);
+    border-radius: 999px;
+    background: alpha(from var(--brand) / 12%);
+    color: oklch(from var(--brand) 0.82 c h);
+    font: 700 13px / 1 "Source Sans 3", sans-serif;
+  }
+
+  .states {
+    display: flex;
+    gap: 28px;
+    margin: 12px 0 0;
+  }
+
+  .state {
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+    margin: 0;
+  }
+
+  .state__label {
+    font: 600 13px / 1 var(--mono);
+    color: var(--muted);
+  }
+
+  .ghost {
+    position: relative;
+    padding: 10px 20px;
+    border: 1px solid alpha(from var(--brand) / 40%);
+    border-radius: 999px;
+    background: var(--_ghost-bg, transparent);
+    outline: var(--_ghost-ring, none);
+    color: oklch(from var(--brand) 0.82 c h);
+    font: 700 16px / 1 "Source Sans 3", sans-serif;
+  }
+
+  .ghost--hover { --_ghost-bg: alpha(from var(--brand) / 22%); }
+  .ghost--focus { --_ghost-ring: 4px solid alpha(from var(--brand) / 35%); }
+
+  .cursor {
+    position: absolute;
+    right: -10px;
+    bottom: -16px;
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Status colours: each one sets --c, the rest is the same CSS */
+  .tones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .tone {
+    display: grid;
+    gap: 6px;
+    padding: 12px 14px;
+    border: 1px solid alpha(from var(--c) / 40%);
+    border-radius: 12px;
+    background: alpha(from var(--c) / 12%);
+  }
+
+  .tone--success { --c: #16a34a; }
+  .tone--warning { --c: #d97706; }
+  .tone--error { --c: #dc2626; }
+
+  .tone__name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font: 700 13px / 1 "Source Sans 3", sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: oklch(from var(--c) 0.8 c h);
+  }
+
+  .tone__name::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c);
+  }
+
+  .tone__text {
+    font: 600 16px / 1.2 "Source Sans 3", sans-serif;
+  }
+
+  /* ───── Scene 3: the whole kit (the playground's box) ───── */
+  .kit {
+    --_on: contrast-color(var(--brand));
+    --_toolbar-gap: 2px;
+
+    display: grid;
+    gap: 16px;
+  }
+
+  .kit__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .kit__field {
+    padding: 10px 16px;
+    border: 1px solid var(--brand);
+    border-radius: 10px;
+    background: #10131b;
+    box-shadow: 0 0 0 4px alpha(from var(--brand) / 35%);
+    font: 500 16px / 1 "Source Sans 3", sans-serif;
+    color: var(--muted);
+  }
+
+  .kit__alert {
+    margin: 0;
+    padding: 14px 18px;
+    border: 1px solid alpha(from var(--brand) / 40%);
+    border-inline-start: 4px solid var(--brand);
+    border-radius: 12px;
+    background: alpha(from var(--brand) / 12%);
+    font: 400 17px / 1.4 "Source Sans 3", sans-serif;
+  }
+
+  .kit__alert-title {
+    color: oklch(from var(--brand) 0.82 c h);
+  }
+
+  .tints {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tint {
+    display: grid;
+    gap: 8px;
+  }
+
+  /* Checkerboard under the chip, so you can see how see-through it is */
+  .tint__chip {
+    display: grid;
+    place-items: center;
+    height: 64px;
+    border-radius: 10px;
+    background:
+      linear-gradient(var(--_tint-bg, transparent), var(--_tint-bg, transparent)),
+      repeating-conic-gradient(#ffffff17 0 25%, transparent 0 50%) 0 0 / 16px 16px;
+    box-shadow: var(--_tint-shadow, none);
+  }
+
+  .tint--solid { --_tint-bg: var(--brand); }
+  .tint--bg { --_tint-bg: alpha(from var(--brand) / 12%); }
+  .tint--line { --_tint-shadow: inset 0 0 0 3px alpha(from var(--brand) / 40%); }
+  .tint--hover { --_tint-bg: alpha(from var(--brand) / 22%); }
+  .tint--ring { --_tint-shadow: inset 0 0 0 8px alpha(from var(--brand) / 35%); }
+
+  .tint__text {
+    color: contrast-color(var(--brand));
+    font: 750 24px / 1 "Source Sans 3", sans-serif;
+  }
+
+  .tint__name {
+    font: 600 14px / 1.2 "Source Sans 3", sans-serif;
+    color: var(--muted);
+  }
+
+  .tint__value {
+    font: 600 13px / 1 var(--mono);
+    color: var(--ink);
+  }
+
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+
+  <!-- Chapters -->
+  <div class="chapters out" style="--out: 40s">
+    <div class="chapter" style="--at: 0s; --len: 11.6s"><span class="chapter__bar"></span><span class="chapter__label">One colour</span></div>
+    <div class="chapter" style="--at: 11.6s; --len: 10.8s"><span class="chapter__bar"></span><span class="chapter__label">Readable</span></div>
+    <div class="chapter" style="--at: 22.4s; --len: 17.6s"><span class="chapter__bar"></span><span class="chapter__label">Everything follows</span></div>
+  </div>
+
+  <!-- Captions: words come in one by one (--in), the line leaves at --out -->
+  <p class="caption out" style="--in: 0.4s; --out: 5.4s" data-words>Your brand has <span class="mark mark--violet">one colour.</span></p>
+  <p class="caption out" style="--in: 5.8s; --out: 11.3s" data-words>But which text goes <span class="mark mark--red">on top?</span></p>
+  <p class="caption out" style="--in: 11.8s; --out: 16.6s" data-words>contrast-color() <span class="mark mark--green">picks it.</span></p>
+  <p class="caption out" style="--in: 17s; --out: 22s" data-words>Black or white. <span class="mark mark--green">Always readable.</span></p>
+  <p class="caption out" style="--in: 22.6s; --out: 27.4s" data-words>Tints come from the <span class="mark mark--violet">same colour.</span></p>
+  <p class="caption out" style="--in: 27.8s; --out: 33.4s" data-words>Statuses too: <span class="mark mark--violet">one colour each.</span></p>
+  <p class="caption out" style="--in: 33.9s; --out: 39.6s" data-words>One variable. <span class="mark mark--violet">Everything follows.</span></p>
+
+  <!-- Scene 1: the brand colour on a card; white text, then contrast-color() -->
+  <div class="scene out" style="--out: 22.2s">
+    <div class="in" style="--in: 0.6s">
+      <div class="toolbar">
+        <span class="fill"><span class="fill__chip"></span><span class="fill__name">Brand</span><span class="fill__hex" data-hex>#7C3AED</span></span>
+        <span class="status status--bad pop out" style="--in: 7s; --out: 11.4s">✗ Hard to read on light colours</span>
+        <span class="status status--good pop" style="--in: 12.4s">✓ Always readable</span>
+      </div>
+      <article class="offer">
+        <div class="offer__head on-brand"><span>Summer offer</span><span class="offer__ends">Ends Sunday</span></div>
+        <div class="offer__body">
+          <span class="offer__eyebrow">Portugal</span>
+          <h3 class="offer__title">Lisbon getaway <span class="offer__badge on-brand">New</span></h3>
+          <span class="offer__meta">3 nights · ★ 4.8</span>
+          <div class="offer__foot"><span class="offer__price">$489</span><span class="offer__button on-brand">Book now</span></div>
+        </div>
+      </article>
+    </div>
+    <div class="stack">
+      <div class="out" style="--out: 11.4s">
+        <div class="in" style="--in: 6.6s">
+          <pre class="code"><span class="t-sel">.button</span> {
+  <span class="t-prop">background</span>: <span class="t-val">var(--brand)</span>;
+<span class="code__line l-bad">  <span class="t-prop">color</span>: <span class="t-val">white</span>;</span>}</pre>
+          <p class="note">White text, whatever the colour.</p>
+        </div>
+      </div>
+      <div class="in" style="--in: 11.9s">
+        <pre class="code"><span class="t-sel">.button</span> {
+  <span class="t-prop">background</span>: <span class="t-val">var(--brand)</span>;
+<span class="code__line l-good">  <span class="t-prop">color</span>: <span class="t-val">contrast-color(var(--brand))</span>;</span>}</pre>
+        <p class="note">Black or white: whichever reads better on it.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scene 2: tints, hover and focus from the brand colour; then statuses, one --c each -->
+  <div class="scene out" style="--out: 33.6s">
+    <div>
+      <div class="toolbar in" style="--in: 22.8s">
+        <span class="fill"><span class="fill__chip"></span><span class="fill__name">Brand</span><span class="fill__hex" data-hex>#7C3AED</span></span>
+      </div>
+      <article class="tinted in" style="--in: 23s">
+        <h3 class="tinted__title">Summer offer <span class="tag">New</span></h3>
+        <p class="tinted__text">Background, border, hover and focus: all the brand colour.</p>
+        <div class="states">
+          <figure class="state"><span class="ghost">Details</span><figcaption class="state__label">Default</figcaption></figure>
+          <figure class="state"><span class="ghost ghost--hover">Details<svg class="cursor" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 2 L3 16 L7 12.5 L9.8 18 L12.3 16.8 L9.6 11.5 L15 11.2 Z" fill="#fff" stroke="#0d0f14" stroke-width="1.4" stroke-linejoin="round"/></svg></span><figcaption class="state__label">Hover</figcaption></figure>
+          <figure class="state"><span class="ghost ghost--focus">Details</span><figcaption class="state__label">Focus ring</figcaption></figure>
+        </div>
+      </article>
+      <div class="tones">
+        <div class="tone tone--success pop" style="--in: 28.4s"><span class="tone__name">Success</span><span class="tone__text">Payment received</span></div>
+        <div class="tone tone--warning pop" style="--in: 28.7s"><span class="tone__name">Warning</span><span class="tone__text">Awaiting review</span></div>
+        <div class="tone tone--error pop" style="--in: 29s"><span class="tone__name">Error</span><span class="tone__text">Card declined</span></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="out" style="--out: 27.6s">
+        <div class="in" style="--in: 23.4s">
+          <pre class="code"><span class="t-sel">.card</span> {
+  <span class="t-prop">background</span>: <span class="t-val">alpha(from var(--brand) / 12%)</span>;
+  <span class="t-prop">border-color</span>: <span class="t-val">alpha(from var(--brand) / 40%)</span>;
+}
+<span class="t-sel">.button:hover</span> {
+  <span class="t-prop">background</span>: <span class="t-val">alpha(from var(--brand) / 22%)</span>;
+}
+<span class="t-sel">.button:focus-visible</span> {
+  <span class="t-prop">outline-color</span>: <span class="t-val">alpha(from var(--brand) / 35%)</span>;
+}</pre>
+          <p class="note">Each tint is the brand colour, made see-through.</p>
+        </div>
+      </div>
+      <div class="in" style="--in: 28.2s">
+        <pre class="code"><span class="t-sel">.success</span> { <span class="t-prop">--c</span>: <span class="t-val">#16a34a</span>; }
+<span class="t-sel">.warning</span> { <span class="t-prop">--c</span>: <span class="t-val">#d97706</span>; }
+<span class="t-sel">.error</span>   { <span class="t-prop">--c</span>: <span class="t-val">#dc2626</span>; }
+<span class="t-sel">.status</span> {
+  <span class="t-prop">background</span>: <span class="t-val">alpha(from var(--c) / 12%)</span>;
+  <span class="t-prop">border-color</span>: <span class="t-val">alpha(from var(--c) / 40%)</span>;
+}</pre>
+        <p class="note">One colour per status. That's all a new one needs.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scene 3: the whole kit; one variable changes, everything follows -->
+  <div class="scene out" style="--out: 39.8s">
+    <div class="kit">
+      <div class="toolbar in" style="--in: 34s">
+        <span class="fill"><span class="fill__chip"></span><span class="fill__name">Brand</span><span class="fill__hex" data-hex>#2563EB</span></span>
+      </div>
+      <div class="kit__row in" style="--in: 34.2s">
+        <span class="offer__button on-brand">Book now</span>
+        <span class="ghost">Details</span>
+        <span class="tag">New</span>
+        <span class="kit__field">Focus ring</span>
+      </div>
+      <p class="kit__alert in" style="--in: 34.4s"><strong class="kit__alert-title">Heads up:</strong> every colour here comes from the brand colour.</p>
+      <ul class="tints in" style="--in: 34.6s">
+        <li class="tint tint--solid"><span class="tint__chip"><span class="tint__text">Aa</span></span><span class="tint__name">Solid</span></li>
+        <li class="tint tint--bg"><span class="tint__chip"></span><span class="tint__name">Background <span class="tint__value">12%</span></span></li>
+        <li class="tint tint--line"><span class="tint__chip"></span><span class="tint__name">Border <span class="tint__value">40%</span></span></li>
+        <li class="tint tint--hover"><span class="tint__chip"></span><span class="tint__name">Hover <span class="tint__value">22%</span></span></li>
+        <li class="tint tint--ring"><span class="tint__chip"></span><span class="tint__name">Focus <span class="tint__value">35%</span></span></li>
+      </ul>
+    </div>
+    <div class="in" style="--in: 34.8s">
+      <pre class="code"><span class="t-sel">:root</span> {
+<span class="code__line l-brand">  <span class="t-prop">--brand</span>: <span class="t-val" data-hex-code>#2563eb</span>;</span>}</pre>
+      <p class="note">Change it once: text, tints, hover and focus follow.</p>
+    </div>
+  </div>
+
+  <!-- Scene 4: the end -->
+  <div class="end">
+    <p class="end__line" style="--in: 40.2s" data-words>Pick <span class="grad">one colour.</span> The rest follows.</p>
+    <div class="wordmark in" style="--in: 42.6s"><span class="wordmark__css">{ css }</span><span class="grad">playgrounds</span></div>
+    <div class="end__sub in" style="--in: 43.3s">Try it: Colour playground</div>
+  </div>
+</div>
+
+<script src="../kit/kit.js"></script>
+<script>
+  // What CSS can't do: print the colour's hex, and switch scene 1 to contrast-color() at 12 s.
+  // Both depend on the time only. The moves match the .frame animation list above (each takes 0.6 s; the label
+  // changes halfway through).
+  const moves = [
+    [0, "#7C3AED"], [6.4, "#FACC15"], [8.4, "#22D3EE"], [10.2, "#84CC16"], [13.4, "#1E3A8A"], [15, "#FACC15"],
+    [16.6, "#DC2626"], [18.2, "#22D3EE"], [19.8, "#F97316"], [21.4, "#7C3AED"], [24.6, "#0D9488"],
+    [26.2, "#F9A8D4"], [27.8, "#2563EB"], [35, "#F97316"], [36.6, "#84CC16"], [38.2, "#7C3AED"],
+  ];
+  const frame = document.getElementById("frame");
+  const labels = document.querySelectorAll("[data-hex]");
+  const codeHex = document.querySelector("[data-hex-code]");
+
+  window.onTime((seconds) => {
+    let hex = moves[0][1];
+    for (const [at, colour] of moves) if (seconds >= at + 0.3) hex = colour;
+    for (const label of labels) label.textContent = hex;
+    codeHex.textContent = hex.toLowerCase();
+    frame.classList.toggle("is-readable", seconds >= 12);
+  });
+</script>
+</body>
+</html>

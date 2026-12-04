@@ -1,5 +1,7 @@
 ---
 import Control from "../components/Control.astro";
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
 import WildExample from "../components/WildExample.astro";
 import WildSection from "../components/WildSection.astro";
 import Playground from "../layouts/Playground.astro";
@@ -44,6 +46,7 @@ const today = 2;
 
 <Playground
   title="Gap Lines"
+  views
   description="Lines in the gaps of a grid or flex row with rule, column-rule and row-rule: no borders, no pseudo-elements, no first and last child fixes."
   appClass="gap-lines-playground"
   tour
@@ -88,6 +91,8 @@ const today = 2;
     for all of them, <code>column-rule</code> or <code>row-rule</code> for one direction. They take no space and work on
     grid and flex.
   </p>
+
+  <ForDesigners slug="gap-lines" />
   <p class="gl-notice" role="status">
     <strong>Chrome and Edge only for now</strong> (version 149 and up). In other browsers the layout is the same, just
     without the lines.
@@ -135,6 +140,7 @@ const today = 2;
     </div>
   </section>
 
+  <ForDevelopers>
   <div class="compare" id="code">
     <div class="card">
       <div class="card__head">
@@ -156,6 +162,7 @@ const today = 2;
       </ul>
     </div>
   </div>
+  </ForDevelopers>
 
   <WildSection>
     <WildExample id="stats" title="Stat dividers" css={stats}>

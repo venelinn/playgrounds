@@ -1,5 +1,7 @@
 ---
 import Control from "../components/Control.astro";
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
 import Playground from "../layouts/Playground.astro";
 import "../shared/controls.css";
 import "../shared/compat.css";
@@ -12,6 +14,7 @@ import "../playgrounds/cq-units/style.css";
 
 <Playground
   title="Container Units"
+  views
   description="Card titles sized with cqi: they follow the card's width, not the screen's."
   appClass="cq-playground"
   tour
@@ -42,6 +45,8 @@ import "../playgrounds/cq-units/style.css";
     <code>1cqi</code> is 1% of the card's width. So the same card gets a big title when it's wide and a smaller one
     when it's narrow, wherever it's placed. Change the columns and watch the titles.
   </p>
+
+  <ForDesigners slug="cq-units" />
 
   <div class="groups" id="settings">
     <fieldset class="group group--layout">
@@ -118,6 +123,7 @@ import "../playgrounds/cq-units/style.css";
     </div>
   </section>
 
+  <ForDevelopers>
   <div class="compare" id="code">
     <div class="card">
       <div class="card__head">
@@ -164,6 +170,7 @@ import "../playgrounds/cq-units/style.css";
       </ul>
     </div>
   </div>
+  </ForDevelopers>
 
   <script>
     import "../shared/compat.js";

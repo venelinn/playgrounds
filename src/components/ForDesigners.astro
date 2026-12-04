@@ -1,0 +1,43 @@
+---
+/*
+  "What this means for your designs": shown only in the "I design" view (shared/view.css). Put it right after the
+  page intro. The copy comes from src/playgrounds/<slug>/guide.md; the Copy button is in shared/view.js.
+*/
+import { getEntry } from "astro:content";
+
+interface Props {
+  slug: string; // the playground's folder name, e.g. "accordion"
+}
+
+const { slug } = Astro.props;
+const guide = await getEntry("guides", slug);
+if (!guide) throw new Error(`No guide for "${slug}": add src/playgrounds/${slug}/guide.md`);
+const { useItFor, youCanAskFor, freeWithIt, askForIt } = guide.data;
+const promptId = `ask-${slug}`;
+---
+
+<section class="for-designers" aria-labelledby="for-designers-title">
+  <div class="for-designers__head">
+    <span class="for-designers__badge" aria-hidden="true"></span>
+    <h2 class="for-designers__title" id="for-designers-title">What this means for your designs</h2>
+  </div>
+  <div class="for-designers__item">
+    <h3 class="for-designers__label">Use it for</h3>
+    <p class="for-designers__text">{useItFor}</p>
+  </div>
+  <div class="for-designers__item">
+    <h3 class="for-designers__label">You can ask for</h3>
+    <ul class="for-designers__list">
+      {youCanAskFor.map((option) => <li class="for-designers__option">{option}</li>)}
+    </ul>
+  </div>
+  <div class="for-designers__item">
+    <h3 class="for-designers__label">Free with it</h3>
+    <p class="for-designers__text">{freeWithIt}</p>
+  </div>
+  <div class="for-designers__ask">
+    <span class="for-designers__ask-label">Ask for it</span>
+    <p class="for-designers__prompt" id={promptId}>{askForIt}</p>
+    <button class="card__button card__button--icon tip tip--end" type="button" data-copy-text={promptId} aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+  </div>
+</section>

@@ -1,5 +1,7 @@
 ---
 import Control from "../components/Control.astro";
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
 import WildExample from "../components/WildExample.astro";
 import WildSection from "../components/WildSection.astro";
 import Playground from "../layouts/Playground.astro";
@@ -45,6 +47,7 @@ const chevron = `<svg class="accordion-native__svg" viewBox="0 0 24 24" fill="no
 
 <Playground
   title="Accordion"
+  views
   description="An accordion built on native details and summary, like the component library's AccordionNative: one open at a time with name, an opening animation, and its CSS variables."
   appClass="accordion-playground"
   tour
@@ -104,6 +107,8 @@ const chevron = `<svg class="accordion-native__svg" viewBox="0 0 24 24" fill="no
     only one stays open. This is our component library's <strong>AccordionNative</strong>, styled only through its
     <code>--accordion-*</code> variables.
   </p>
+
+  <ForDesigners slug="accordion" />
 
   <div class="groups" id="settings">
     <fieldset class="group group--behaviour">
@@ -173,6 +178,7 @@ const chevron = `<svg class="accordion-native__svg" viewBox="0 0 24 24" fill="no
     <p class="stage__check" id="status" aria-live="polite"></p>
   </section>
 
+  <ForDevelopers>
   <div class="compare" id="code">
     <div class="card">
       <div class="card__head">
@@ -209,6 +215,7 @@ const chevron = `<svg class="accordion-native__svg" viewBox="0 0 24 24" fill="no
       </ul>
     </div>
   </div>
+  </ForDevelopers>
 
   <WildSection>
     <WildExample id="faq" title="FAQ: one answer at a time" css={faq}>

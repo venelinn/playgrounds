@@ -1,11 +1,16 @@
 ---
 import Control from "../components/Control.astro";
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
 import WildExample from "../components/WildExample.astro";
 import WildSection from "../components/WildSection.astro";
 import Playground from "../layouts/Playground.astro";
 import labelsCss from "../playgrounds/colour/examples/labels.css?raw";
 import offer from "../playgrounds/colour/examples/offer.css?raw";
 import status from "../playgrounds/colour/examples/status.css?raw";
+import portrait from "../shared/videos/colour.mp4?url";
+import poster from "../shared/videos/colour-landscape.jpg?url";
+import landscape from "../shared/videos/colour-landscape.mp4?url";
 import "../shared/controls.css";
 import "../shared/compat.css";
 import "../shared/tour.css";
@@ -13,6 +18,7 @@ import "../shared/info.css";
 import "../shared/groups.css";
 import "../shared/grid.css";
 import "../shared/wild.css";
+import "../shared/video.css";
 import "../playgrounds/colour/style.css";
 
 // "In the wild" data
@@ -46,6 +52,8 @@ const presets = [
 
 <Playground
   title="Colour"
+  views
+  video={{ src: landscape, portrait, poster, title: "Colour in 46 seconds", length: "46 seconds" }}
   description="One colour variable drives a whole component: contrast-color() picks readable black or white text, alpha() makes the tints for backgrounds, borders, hover and focus."
   appClass="colour-playground"
   tour
@@ -96,6 +104,8 @@ const presets = [
     and <code>alpha()</code> makes the see-through versions for backgrounds, borders, hover and focus rings. Change the
     colour and the whole set follows, with nothing else to update.
   </p>
+
+  <ForDesigners slug="colour" />
 
   <div class="groups" id="settings">
     <fieldset class="group group--brand">
@@ -161,6 +171,7 @@ const presets = [
     </div>
   </section>
 
+  <ForDevelopers>
   <div class="compare" id="code">
     <div class="card">
       <div class="card__head">
@@ -180,6 +191,7 @@ const presets = [
       </ul>
     </div>
   </div>
+  </ForDevelopers>
 
   <WildSection>
     <WildExample id="status" title="Status colours from one variable each" css={status} wide>
@@ -225,6 +237,7 @@ const presets = [
   </WildSection>
 
   <script>
+    import "../shared/video.js";
     import "../shared/compat.js";
     import "../shared/tour.js";
     import "../shared/info.js";

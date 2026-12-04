@@ -16,30 +16,43 @@ const categories = [
 //   added  when it was added (sort: Newest first)
 //   isNew  shows a "New" badge on the tile; remove it once the playground isn't new any more
 //   limited  the main feature isn't Baseline yet: a short label of where it works (remove once it is)
+//   video  the playground has an explainer video: a "▶ Video" chip on the tile, and the "With video" filter
 const tiles = {
   clamp: { cats: "text", added: "2026-11-26" },
-  siblings: { cats: "values", added: "2026-11-26" },
+  siblings: { cats: "values", added: "2026-11-26", video: true },
   grid: { cats: "layout", added: "2026-11-26" },
-  subgrid: { cats: "layout", added: "2026-11-26" },
+  subgrid: { cats: "layout", added: "2026-11-26", video: true },
   popover: { cats: "components", added: "2026-11-26" },
   "cq-units": { cats: "layout text", added: "2026-11-26" },
-  "container-queries": { cats: "layout", added: "2026-11-27" },
+  "container-queries": { cats: "layout", added: "2026-11-27", video: true },
   "style-queries": { cats: "layout", added: "2026-11-27" },
   "scroll-carousel": { cats: "components", added: "2026-11-27" },
   "optical-pills": { cats: "components text", added: "2026-11-28" },
   progress: { cats: "values", added: "2026-12-02", isNew: true },
   shapes: { cats: "colour", added: "2026-12-02", isNew: true, limited: "Corners: Chrome & Edge" },
   "gap-lines": { cats: "layout", added: "2026-12-02", isNew: true, limited: "Chrome & Edge only" },
-  colour: { cats: "colour", added: "2026-12-02", isNew: true },
+  colour: { cats: "colour", added: "2026-12-02", isNew: true, video: true },
   underlines: { cats: "text", added: "2026-12-02", isNew: true, limited: "Not in Safari yet" },
   accordion: { cats: "components", added: "2026-12-02", isNew: true },
 };
 const count = (id) => Object.values(tiles).filter((t) => t.cats.split(" ").includes(id)).length;
 // The <li> attributes and the badge for one tile
-const item = (slug) => ({ "data-cat": tiles[slug].cats, "data-added": tiles[slug].added });
-const badge = (slug) =>
-  (tiles[slug].isNew ? `<span class="tile__badge">New</span>` : "") +
-  (tiles[slug].limited ? `<span class="tile__support" title="Not Baseline yet">${tiles[slug].limited}</span>` : "");
+// "video" joins the categories, so the "With video" filter works like the others
+const item = (slug) => ({
+  "data-cat": tiles[slug].video ? `${tiles[slug].cats} video` : tiles[slug].cats,
+  "data-added": tiles[slug].added,
+});
+const videos = Object.values(tiles).filter((t) => t.video).length;
+const badge = (slug) => {
+  const t = tiles[slug];
+  const corner =
+    (t.isNew ? `<span class="tile__badge">New</span>` : "") +
+    (t.video ? `<span class="tile__video"><span class="tile__video-icon"></span>Video</span>` : "");
+  return (
+    (corner ? `<span class="tile__corner">${corner}</span>` : "") +
+    (t.limited ? `<span class="tile__support" title="Not Baseline yet">${t.limited}</span>` : "")
+  );
+};
 ---
 
 <Playground
@@ -57,6 +70,7 @@ const badge = (slug) =>
       {categories.map((c) => (
         <label class="filter"><input class="filter__input" type="radio" name="category" value={c.id}> {c.label} <span class="filter__count">{count(c.id)}</span></label>
       ))}
+      <label class="filter filter--video"><input class="filter__input" type="radio" name="category" value="video"> <span class="filter__play" aria-hidden="true"></span>With video <span class="filter__count">{videos}</span></label>
     </fieldset>
     <fieldset class="sort">
       <legend class="sr-only">Sort the playgrounds</legend>

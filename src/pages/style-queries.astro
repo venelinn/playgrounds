@@ -1,5 +1,7 @@
 ---
 import Control from "../components/Control.astro";
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
 import Playground from "../layouts/Playground.astro";
 import "../shared/controls.css";
 import "../shared/compat.css";
@@ -28,6 +30,7 @@ const SIDEBAR = [
 
 <Playground
   title="Style Queries"
+  views
   description="Cards that change with the area they're in: @container style() reads a setting from the parent, no modifier classes."
   appClass="sq-playground"
   tour
@@ -66,6 +69,8 @@ const SIDEBAR = [
     With style queries the <strong>area</strong> holds a setting, <code>--deal-density: compact</code>, and every card
     inside reacts to it with <code>@container style(…)</code>. Same HTML everywhere: the area decides.
   </p>
+
+  <ForDesigners slug="style-queries" />
 
   <div class="groups" id="settings">
     <fieldset class="group group--page">
@@ -161,6 +166,7 @@ const SIDEBAR = [
     <style is:inline id="live-css"></style>
   </section>
 
+  <ForDevelopers>
   <div class="compare" id="code">
     <div class="card">
       <div class="card__head">
@@ -181,6 +187,7 @@ const SIDEBAR = [
       </ul>
     </div>
   </div>
+  </ForDevelopers>
 
   <script>
     import "../shared/compat.js";

@@ -1,5 +1,7 @@
 ---
 import Control from "../components/Control.astro";
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
 import WildExample from "../components/WildExample.astro";
 import WildSection from "../components/WildSection.astro";
 import Playground from "../layouts/Playground.astro";
@@ -18,6 +20,7 @@ import "../playgrounds/progress/style.css";
 
 <Playground
   title="Progress"
+  views
   description="progress() turns any value into a number from 0 to 1 between a start and an end. One number, then every style reads it: width, colour, size, angle, opacity."
   appClass="progress-playground"
   tour
@@ -63,6 +66,8 @@ import "../playgrounds/progress/style.css";
     start, 1 at the end, never outside. Work that number out once, and every style can read it: a width, a colour, an
     angle, an opacity. No JavaScript to keep them in step.
   </p>
+
+  <ForDesigners slug="progress" />
 
   <div class="groups" id="settings">
     <fieldset class="group group--value">
@@ -119,6 +124,7 @@ import "../playgrounds/progress/style.css";
     </div>
   </section>
 
+  <ForDevelopers>
   <div class="compare" id="code">
     <div class="card">
       <div class="card__head">
@@ -138,6 +144,7 @@ import "../playgrounds/progress/style.css";
       </ul>
     </div>
   </div>
+  </ForDevelopers>
 
   <WildSection>
     <WildExample id="cart" title="Free-shipping bar" css={cart} control={{ label: "Cart total", var: "--total", min: 0, max: 100, step: 5, value: 35, unit: "$", prefix: true }}>

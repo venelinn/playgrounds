@@ -1,5 +1,7 @@
 ---
 import Control from "../components/Control.astro";
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
 import WildExample from "../components/WildExample.astro";
 import WildSection from "../components/WildSection.astro";
 import Playground from "../layouts/Playground.astro";
@@ -29,6 +31,7 @@ const keywords = [
 
 <Playground
   title="Shapes"
+  views
   description="corner-shape gives corners a new form (squircle, bevel, scoop, notch), and shape() draws clip-paths that stretch with their box. No SVG, no images."
   appClass="shapes-playground"
   tour
@@ -82,6 +85,8 @@ const keywords = [
     <code>clip-path</code> with lines and curves in <code>%</code> and <code>calc()</code>, so it
     <strong>stretches with the box</strong>. No SVG, no images.
   </p>
+
+  <ForDesigners slug="shapes" />
 
   <div class="groups" id="settings">
     <fieldset class="group group--corners">
@@ -141,6 +146,7 @@ const keywords = [
     </div>
   </section>
 
+  <ForDevelopers>
   <div class="compare" id="code">
     <div class="card">
       <div class="card__head">
@@ -161,6 +167,7 @@ const keywords = [
       </ul>
     </div>
   </div>
+  </ForDevelopers>
 
   <WildSection>
     <WildExample id="ticket" title="Event ticket" css={ticket}>

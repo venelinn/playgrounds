@@ -1,25 +1,20 @@
 ---
 /*
-  An explainer video: a "Watch" pill (put it right under the page title, before the intro) that opens the video in
-  the site's dialog. Styles: shared/video.css, and shared/wild.css for the dialog. Script: shared/video.js plays it
-  on open and pauses it on close. Import the files with ?url so they get hashed.
+  An explainer video in the site's dialog (shared/wild.css + shared/video.css). Opened by the play button next to the
+  page title and the sidebar link (layouts/Playground.astro, prop `video`). shared/video.js plays it on open and
+  pauses it on close.
 */
 interface Props {
-  id: string; // the dialog's id
+  id: string;
   src: string; // the MP4, landscape 16:9 (desktop)
   portrait?: string; // a 9:16 version, played on screens held upright (phones)
-  poster: string; // a still of the landscape one, shown before the video starts
-  label: string; // the pill's text, e.g. "Watch it in 52 seconds"
-  title: string; // the dialog's title
+  poster: string; // a still of the landscape one
+  title: string;
 }
 
-const { id, src, portrait, poster, label, title } = Astro.props;
+const { id, src, portrait, poster, title } = Astro.props;
 ---
 
-<button class="video-button" type="button" commandfor={id} command="show-modal">
-  <span class="video-button__play" aria-hidden="true"></span>
-  {label}
-</button>
 <dialog class="wild-dialog wild-dialog--video" id={id} closedby="any" aria-labelledby={`${id}-title`}>
   <div class="wild-dialog__head">
     <div class="wild-dialog__heading">

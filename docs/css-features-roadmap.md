@@ -73,14 +73,15 @@ Ideas from 2026-12-04. Goal: answer the team lead's "education for everyone" (kn
 
 | # | Task | Notes | Status |
 |---|------|-------|--------|
-| 1 | Short explainer video: **Container Queries** | Ariakit style (captions word by word, measurement badges, chapter bar). The video is itself an HTML/CSS page recorded to MP4. `video/container-queries/`, render with `node video/render.mjs` → `video/out/` | ✅ v1 (52 s), waiting for feedback |
+| 1 | Short explainer videos | Container Queries, Subgrid, Colour, Siblings (45–52 s, landscape + portrait). Each is an HTML/CSS page on the shared kit (`video/kit/`), rendered with `node video/render.mjs <name> [--landscape] <seconds>`; stories in `video/storyboards.md`. On the playground: play button next to the title + sidebar link; on the home page a "▶ Video" chip and a "With video" filter | ✅ 4 done; next maybe Shapes, Gap Lines, Clamp, Popover, our own Optical Pills |
 | 2 | **"How to ask for it"** on every playground | A ready prompt for AI / design specs: "an accordion" vs "an accordion that animates both ways, closes the others, works without JS" | ⬜ |
 | 3 | **Shared skill** from the playgrounds | One file per feature the team's AI reads: what exists, when to use it, pitfalls. "Playgrounds = human version, skill = AI version" | ⬜ |
 | 4 | **Before / after** demo | Same task to AI with a plain prompt vs an informed one, results side by side | ⬜ |
 | 5 | Weekly feature post | One short video or example a week in Slack | ⬜ |
 | 6 | Designer quote | One sentence from a designer on what they learned | ⬜ |
-| 7 | **"I design / I build" switch** | Not an onboarding quiz. One header switch (remembered) changes emphasis: designers get "what it means for your designs" + examples first, code collapsed; devs get code + support first | ⬜ |
+| 7 | **"I design / I build" switch** | Not an onboarding quiz. One header switch (remembered) changes emphasis: designers get "what it means for your designs" + examples first, code collapsed; devs get code + support first | ✅ Done 2026-12-04: switch in the header, guide per playground (`guide.md`), code folds away for designers. Copy needs a designer's review |
 | 8 | Pitch to the team lead | 15 min, one slide: your education goal → what exists → next step (skill + prompts). Mention foundations for legacy projects | ⬜ |
+| 9 | **Custom properties** playground (idea) | Registered vs plain, side by side: *where* it's worked out (`1em` on the card vs on a big heading), *what* children inherit (the number vs the words `sibling-index()`), and *can it animate* (Progress's `--p`). From Kevin Powell's lesson on when custom properties are computed | ⬜ |
 
 ### Why a switch, not an onboarding quiz (task 7)
 
@@ -121,3 +122,6 @@ Not more features. 15 minutes, one slide: the education goal → what exists tod
 | 2026-12-03 | **Popover** In the wild: a submenu that doesn't slam shut (from Ariakit's video): no fix / delay / triangle / five points, the safe area drawn with `clip-path: polygon()`. The code dialog can now show a JS part too |
 | 2026-12-04 | **Container Queries** explainer video (`video/`), in landscape (desktop) and portrait (phones) from one page, shown on its playground: a "Watch it in 52 seconds" pill under the title opens it in the site's dialog (`partials/video.ejs`, `shared/video.css`, `shared/video.js`) |
 | 2026-12-04 | **Moved from EJS to Astro** (branch `astro`): pages in `src/pages/*.astro`, each playground's parts in `src/playgrounds/<name>/`, a `Playground` layout and `Control`, `WildSection`, `WildExample`, `VideoButton` components; In the wild CSS in real files (`examples/*.css`). Every page checked against the EJS build: identical pixels in dark, light and phone |
+| 2026-12-04 | **I design / I build**: header switch (saved, set before first paint); designers get "What this means for your designs" + an "Ask for it" prompt per playground (`src/playgrounds/<name>/guide.md`, an Astro content collection) and the code folded into one bar; builders get the page as before. On phones the title now sits under the header buttons |
+| 2026-12-04 | Explainer videos for **Subgrid**, **Colour** and **Siblings** on a shared video kit (`video/kit/`; the Container Queries video moved onto it, renders identically). Play button next to the title, a sidebar link, and on the home page a "▶ Video" chip + "With video" filter |
+| 2026-12-04 | **Siblings** In the wild: "Cards, then what's inside them", with a "Register `--card-i`" switch that shows what goes wrong with a plain custom property, plus a Good to know note. **Home page**: tiles come in one by one, then each tile's parts, using the same registered-property technique |

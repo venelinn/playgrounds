@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=720">
+<title>Subgrid · video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<!--
+  A 45-second explainer in two formats from one page: portrait 720×1280 and landscape 1280×720 (?format=landscape).
+  The video is this page: every move is a CSS animation on one timeline (animation-delay = the second it happens).
+  The UI is the real thing: the cards share their grid's rows with grid-template-rows: subgrid, the form's fields
+  share its columns with grid-template-columns: subgrid. Text grows by animating a max-height, so the rows follow.
+  Open it in Chrome to watch it live (click to replay). video/render.mjs seeks it frame by frame into an MP4:
+    node video/render.mjs subgrid 45
+-->
+<style>
+  /* ───── Shared bits ───── */
+  .stack {
+    display: grid;
+  }
+
+  .stack > * {
+    grid-area: 1 / 1;
+  }
+
+  .hl {
+    animation: hl 0.4s ease var(--at) both;
+  }
+
+  @keyframes hl {
+    from { background-color: transparent; border-left-color: transparent; }
+    to { background-color: #8b5cf626; border-left-color: var(--violet); }
+  }
+
+  @keyframes guide-on { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes guide-off { to { opacity: 0; } }
+  @keyframes guide-green { from { opacity: 0; color: var(--green); } to { opacity: 1; color: var(--green); } }
+  @keyframes guide-turn { to { color: var(--green); } }
+
+  /* ───── The cards (the real thing: subgrid) ───── */
+  .deals {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 14px;
+    overflow-x: clip; /* the guide lines run across the row, not past it */
+  }
+
+  .card {
+    display: grid;
+    grid-row: span 4; /* image, title, text, price */
+    grid-template-rows: var(--_rows, none);
+    align-content: start;
+    row-gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 18px 40px -24px #000;
+  }
+
+  /* Before: each card stacks its own parts. With subgrid: the cards use the grid's rows */
+  .deals[data-subgrid="true"] .card {
+    --_rows: subgrid;
+  }
+
+  .card__img {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    background:
+      radial-gradient(circle at var(--sun, 68% 38%), #fde68a 0 9%, #fde68a00 10%),
+      linear-gradient(var(--sky, #f9a8d4) 0%, var(--dusk, #fb923c) 52%, var(--sea, #38bdf8) 53%, var(--deep, #0369a1) 100%);
+  }
+
+  .card__where {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: #0d0f14b3;
+    font: 650 11px / 1 "Source Sans 3", sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+
+  /* The parts sit above the guide lines, so a line never crosses out the text */
+  .card__title,
+  .card__desc,
+  .card__price,
+  .card__button {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+  }
+
+  /* An outline in the card's colour behind the letters: where a guide line passes, it stops short of them */
+  .card__title,
+  .card__desc,
+  .card__price {
+    -webkit-text-stroke: 6px var(--card);
+    paint-order: stroke fill;
+    animation: stroke-off 0.3s ease 14.6s forwards; /* once the rows show, no line crosses the text */
+  }
+
+  @keyframes stroke-off { to { -webkit-text-stroke-color: transparent; } }
+
+  .card__title {
+    font: 750 19px / 1.15 "Source Sans 3", sans-serif;
+  }
+
+  .card__desc {
+    font: 400 15px / 1.35 "Source Sans 3", sans-serif;
+    color: #c3c8d4;
+  }
+
+  .line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  /* The text grows and shrinks for real (max-height), so the rows around it follow */
+  .clip {
+    display: block;
+    overflow: hidden;
+  }
+
+  .card__title .clip {
+    max-height: 1lh;
+    animation:
+      t-open 0.9s cubic-bezier(.6, 0, .2, 1) 5.4s both,
+      t-shut 0.7s cubic-bezier(.6, 0, .2, 1) 10s forwards,
+      t-open 0.9s cubic-bezier(.6, 0, .2, 1) 15.8s forwards;
+  }
+
+  @keyframes t-open { from { max-height: 1lh; } to { max-height: calc(var(--lines) * 1lh); } }
+  @keyframes t-shut { from { max-height: calc(var(--lines) * 1lh); } to { max-height: 1lh; } }
+
+  .card__desc .clip {
+    max-height: 2lh;
+  }
+
+  .card__desc .clip--grow {
+    animation: d-open 0.8s cubic-bezier(.6, 0, .2, 1) 20s forwards;
+  }
+
+  @keyframes d-open { to { max-height: 3lh; } }
+
+  .card__foot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+
+  .card__price {
+    font: 750 20px / 1 "Source Sans 3", sans-serif;
+  }
+
+  .card__button {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--gradient);
+    color: #fff;
+    font: 700 14px / 1 "Source Sans 3", sans-serif;
+  }
+
+  /* Guide line across the row, at the top of each card's price */
+  .card__foot::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -2000px;
+    right: -2000px;
+    z-index: 0;
+    border-top: 2px dashed;
+    color: var(--red);
+    opacity: 0;
+    animation:
+      guide-on 0.4s ease 6.4s both,
+      guide-off 0.3s ease 9.9s forwards,
+      guide-green 0.4s ease 14.8s forwards;
+  }
+
+  /* The cut titles */
+  .cut {
+    position: absolute;
+    inset: -4px -6px;
+    border: 1.5px dashed var(--red);
+    border-radius: 6px;
+  }
+
+  .cut__chip {
+    position: absolute;
+    right: -2px;
+    bottom: calc(100% + 8px);
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #fff;
+    font: 700 12px / 1 "Source Sans 3", sans-serif;
+    white-space: nowrap;
+    -webkit-text-stroke: 0;
+  }
+
+  /* The grid's four rows, drawn from the first card's parts across the whole row */
+  .card:first-child > :not(.card__img)::after,
+  .card:first-child > .card__img .band {
+    content: "";
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    left: -13px;
+    width: 624px;
+    border-block: 1px dashed #a78bfa88;
+    background: #8b5cf61f;
+    pointer-events: none;
+    animation: fade-in 0.5s ease 14.8s both;
+  }
+
+  /* ───── The form (the real thing: subgrid columns) ───── */
+  .form {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 14px 16px;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 18px 40px -24px #000;
+    overflow-y: clip; /* the guide lines run down the form, not past it */
+  }
+
+  .field {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: var(--_cols, auto 1fr auto);
+    align-items: center;
+    column-gap: 16px;
+  }
+
+  .form[data-subgrid="true"] {
+    --_cols: subgrid;
+  }
+
+  .field__label,
+  .field__value,
+  .field__hint {
+    position: relative;
+    z-index: 1;
+    -webkit-text-stroke: 6px var(--card); /* the guide lines stop short of the letters */
+    paint-order: stroke fill;
+  }
+
+  .field__value {
+    --card: #10131b;
+  }
+
+  .field__label {
+    font: 650 18px / 1.2 "Source Sans 3", sans-serif;
+    white-space: nowrap;
+  }
+
+  .field__more {
+    display: inline-block;
+    max-width: 0;
+    overflow: hidden;
+    vertical-align: bottom;
+    white-space: pre;
+    color: #c4b5fd;
+    animation: l-grow 1s cubic-bezier(.6, 0, .2, 1) 34.6s both;
+  }
+
+  @keyframes l-grow { from { max-width: 0; } to { max-width: 6em; } }
+
+  .field__input {
+    position: relative;
+    min-width: 0;
+    padding: 10px 14px;
+    border: 1px solid #343b4b;
+    border-radius: 10px;
+    background: #10131b;
+    font: 500 16px / 1.2 "Source Sans 3", sans-serif;
+    color: var(--muted);
+  }
+
+  .field__value {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .field__input::before {
+    content: "";
+    position: absolute;
+    top: -400px;
+    bottom: -400px;
+    left: -1px;
+    z-index: 0;
+    border-left: 2px dashed;
+    color: var(--red);
+    opacity: 0;
+    animation:
+      guide-on 0.4s ease 25s both,
+      guide-turn 0.4s ease 30.2s forwards;
+  }
+
+  .field__hint {
+    justify-self: start;
+    font: 500 14px / 1.2 "Source Sans 3", sans-serif;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .swap {
+    display: inline-grid;
+  }
+
+  .swap > * {
+    grid-area: 1 / 1;
+  }
+
+  /* Once it has faded, the old value stops taking room, so the semicolon follows the new one */
+  .swap__old {
+    animation:
+      fade-out 0.35s ease-in var(--out) both,
+      gone 0.01s linear 29.75s both;
+  }
+
+  @keyframes gone { to { max-width: 0; } }
+
+  /* ───── Landscape (the kit moves the shared parts) ───── */
+  @container frame (orientation: landscape) {
+    .code { --code-size: 15px; }
+  }
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+
+  <!-- Chapters -->
+  <div class="chapters out" style="--out: 38.8s">
+    <div class="chapter" style="--at: 0s; --len: 14s"><span class="chapter__bar"></span><span class="chapter__label">The problem</span></div>
+    <div class="chapter" style="--at: 14s; --len: 9.8s"><span class="chapter__bar"></span><span class="chapter__label">The fix</span></div>
+    <div class="chapter" style="--at: 23.8s; --len: 15s"><span class="chapter__bar"></span><span class="chapter__label">Forms too</span></div>
+  </div>
+
+  <!-- Captions: words come in one by one (--in), the line leaves at --out -->
+  <p class="caption out" style="--in: 0.4s; --out: 4.3s" data-words>Three cards. <span class="mark mark--green">Same design.</span></p>
+  <p class="caption out" style="--in: 4.6s; --out: 9.2s" data-words>Until the text <span class="mark mark--red">changes.</span></p>
+  <p class="caption out" style="--in: 9.5s; --out: 13.8s" data-words>Fixed heights? Text gets <span class="mark mark--red">cut.</span></p>
+  <p class="caption out" style="--in: 14.2s; --out: 18.6s" data-words>Subgrid: the cards <span class="mark mark--violet">share rows.</span></p>
+  <p class="caption out" style="--in: 18.9s; --out: 23.4s" data-words>Any text. <span class="mark mark--green">Still lined up.</span></p>
+  <p class="caption out" style="--in: 24s; --out: 28.4s" data-words>Forms have the same <span class="mark mark--red">problem.</span></p>
+  <p class="caption out" style="--in: 28.7s; --out: 33.2s" data-words>The longest label sets the <span class="mark mark--violet">column.</span></p>
+  <p class="caption out" style="--in: 33.5s; --out: 38.6s" data-words>Longer label? <span class="mark mark--green">All inputs follow.</span></p>
+
+  <!-- Scenes 1–2: three cards, first stacking their own parts, then sharing the grid's rows -->
+  <div class="scene out" style="--out: 23.6s">
+    <div class="in" style="--in: 0.6s">
+      <div class="box" style="--w: 624">
+        <span class="box__handle"></span><span class="box__handle"></span><span class="box__handle"></span><span class="box__handle"></span>
+        <span class="box__name">Deals grid</span>
+        <div class="deals" id="deals">
+          <article class="card" style="--lines: 1">
+            <div class="card__img"><span class="card__where">Portugal</span><span class="band"></span></div>
+            <h3 class="card__title"><span class="clip"><span class="line">Lisbon getaway</span></span></h3>
+            <p class="card__desc"><span class="clip clip--grow"><span class="line">Old-town hotel,</span><span class="line">breakfast included.</span><span class="line">Tram pass for 3 days.</span></span></p>
+            <div class="card__foot"><span class="card__price">$489</span><span class="card__button">Book</span></div>
+          </article>
+          <article class="card" style="--lines: 2; --sky: #c4b5fd; --dusk: #f472b6; --sea: #818cf8; --deep: #312e81; --sun: 30% 42%">
+            <div class="card__img"><span class="card__where">France</span></div>
+            <h3 class="card__title">
+              <span class="clip"><span class="line">Paris weekend</span><span class="line">and Seine cruise</span></span>
+              <span class="cut pop out" style="--in: 10.8s; --out: 14.6s"><span class="cut__chip">+1 line hidden</span></span>
+            </h3>
+            <p class="card__desc"><span class="clip"><span class="line">Left-bank hotel,</span><span class="line">two museum passes.</span></span></p>
+            <div class="card__foot"><span class="card__price">$612</span><span class="card__button">Book</span></div>
+          </article>
+          <article class="card" style="--lines: 3; --sky: #fcd34d; --dusk: #fb7185; --sea: #2dd4bf; --deep: #115e59; --sun: 50% 30%">
+            <div class="card__img"><span class="card__where">Italy</span></div>
+            <h3 class="card__title">
+              <span class="clip"><span class="line">Rome escape</span><span class="line">with Vatican tour</span><span class="line">and street food</span></span>
+              <span class="cut pop out" style="--in: 10.9s; --out: 14.6s"><span class="cut__chip">+2 lines hidden</span></span>
+            </h3>
+            <p class="card__desc"><span class="clip"><span class="line">Hotel by the Forum,</span><span class="line">airport transfer.</span></span></p>
+            <div class="card__foot"><span class="card__price">$735</span><span class="card__button">Book</span></div>
+          </article>
+        </div>
+        <span class="status status--good pop out" style="--in: 1.6s; --out: 5.2s; top: -46px; right: -6px">✓ Lined up</span>
+        <span class="status status--bad pop out" style="--in: 6.8s; --out: 9.8s; top: -46px; right: -6px">✗ Prices don't line up</span>
+        <span class="status status--bad pop out" style="--in: 11s; --out: 14.4s; top: -46px; right: -6px">✗ Long titles get cut</span>
+        <span class="status status--good pop out" style="--in: 16.9s; --out: 19.7s; top: -46px; right: -6px">✓ Prices line up</span>
+        <span class="status status--good pop" style="--in: 20.9s; top: -46px; right: -6px">✓ The whole row grows</span>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="out" style="--out: 14s">
+        <div class="in" style="--in: 10.4s">
+          <pre class="code"><span class="t-sel">.card__title</span> {
+  <span class="t-prop">height</span>: <span class="t-val">1lh</span>; <span class="t-com">/* one line, always */</span>
+  <span class="t-prop">overflow</span>: <span class="t-val">hidden</span>;
+}</pre>
+          <p class="note">Lines up only while every title fits on one line.</p>
+        </div>
+      </div>
+      <div class="in" style="--in: 15s">
+        <pre class="code"><span class="code__line"><span class="t-sel">.deals</span> {</span><span class="code__line">  <span class="t-prop">display</span>: <span class="t-val">grid</span>;</span><span class="code__line">  <span class="t-prop">grid-template-columns</span>: <span class="t-val">repeat(3, 1fr)</span>;</span><span class="code__line">}</span><span class="code__line"><span class="t-sel">.card</span> {</span><span class="code__line hl" style="--at: 15.6s">  <span class="t-prop">grid-row</span>: <span class="t-val">span 4</span>; <span class="t-com">/* image, title, text, price */</span></span><span class="code__line hl" style="--at: 15.8s">  <span class="t-prop">grid-template-rows</span>: <span class="t-val">subgrid</span>;</span><span class="code__line">}</span></pre>
+        <p class="note">Each card spans four rows of the grid and uses them as its own.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scene 3: a form, its fields sharing the form's columns -->
+  <div class="scene out" style="--out: 38.8s">
+    <div class="in" style="--in: 24.2s">
+      <div class="box" style="--w: 624">
+        <span class="box__handle"></span><span class="box__handle"></span><span class="box__handle"></span><span class="box__handle"></span>
+        <span class="box__name">Booking form</span>
+        <div class="form" id="form" data-subgrid="false">
+          <div class="field">
+            <span class="field__label">Name</span>
+            <span class="field__input"><span class="field__value">Alex Martin</span></span>
+            <span class="field__hint">As on your passport</span>
+          </div>
+          <div class="field">
+            <span class="field__label">Email address</span>
+            <span class="field__input"><span class="field__value">alex@example.com</span></span>
+            <span class="field__hint">For your tickets</span>
+          </div>
+          <div class="field">
+            <span class="field__label">Departure city<span class="field__more"> or airport</span></span>
+            <span class="field__input"><span class="field__value">Toronto</span></span>
+            <span class="field__hint">Where you fly from</span>
+          </div>
+          <div class="field">
+            <span class="field__label">Travellers</span>
+            <span class="field__input"><span class="field__value">2</span></span>
+            <span class="field__hint">Up to 9</span>
+          </div>
+        </div>
+        <span class="status status--bad pop out" style="--in: 25.4s; --out: 29.4s; top: -46px; right: -6px">✗ Inputs start in different places</span>
+        <span class="status status--good pop out" style="--in: 30.8s; --out: 34.4s; top: -46px; right: -6px">✓ Inputs line up</span>
+        <span class="status status--good pop" style="--in: 35.8s; top: -46px; right: -6px">✓ Still one column</span>
+      </div>
+    </div>
+    <div class="in" style="--in: 24.8s">
+      <pre class="code"><span class="code__line"><span class="t-sel">.form</span> {</span><span class="code__line">  <span class="t-prop">display</span>: <span class="t-val">grid</span>;</span><span class="code__line">  <span class="t-prop">grid-template-columns</span>: <span class="t-val">auto 1fr auto</span>;</span><span class="code__line">}</span><span class="code__line"><span class="t-sel">.field</span> {</span><span class="code__line">  <span class="t-prop">grid-column</span>: <span class="t-val">1 / -1</span>;</span><span class="code__line hl" style="--at: 29.8s">  <span class="t-prop">grid-template-columns</span>: <span class="swap"><span class="t-val swap__old" style="--out: 29.4s">auto 1fr auto</span><span class="t-val in" style="--in: 29.6s">subgrid</span></span>;</span><span class="code__line">}</span></pre>
+      <p class="note">Every field uses the form's three columns: label, input, hint.</p>
+    </div>
+  </div>
+
+  <!-- Scene 4: the end -->
+  <div class="end">
+    <p class="end__line" style="--in: 39.2s" data-words>Line up the <span class="grad">parts,</span> not the boxes.</p>
+    <div class="wordmark in" style="--in: 41.4s"><span class="wordmark__css">{ css }</span><span class="grad">playgrounds</span></div>
+    <div class="end__sub in" style="--in: 42.1s">Try it: Subgrid playground</div>
+  </div>
+</div>
+
+<script src="../kit/kit.js"></script>
+<script>
+  // Discrete switches (subgrid on/off) depend on the time only, so any second renders on its own.
+  const deals = document.getElementById("deals");
+  const form = document.getElementById("form");
+  const fields = [...form.querySelectorAll(".field")];
+  const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
+
+  // The cards switch to subgrid while every title is cut to one line: the layout is the same, so nothing jumps.
+  onTime((t) => {
+    deals.dataset.subgrid = String(t >= 14.3);
+  });
+
+  // The form switches to subgrid at 29.6 s. For 0.9 s, each input and hint starts where it was and slides into the
+  // shared column: margins make up the difference between the two real layouts, measured on the spot.
+  const FORM_AT = 29.6;
+  const FORM_LEN = 0.9;
+  const parts = (field) => [field.querySelector(".field__input"), field.querySelector(".field__hint")];
+  const measure = () => fields.map((field) => {
+    const [input, hint] = parts(field).map((el) => el.getBoundingClientRect());
+    return { l: input.left, r: input.right, h: hint.left };
+  });
+
+  onTime((t) => {
+    for (const field of fields) {
+      const [input, hint] = parts(field);
+      input.style.margin = "";
+      hint.style.marginLeft = "";
+    }
+    if (t < FORM_AT || t >= FORM_AT + FORM_LEN) {
+      form.dataset.subgrid = String(t >= FORM_AT);
+      return;
+    }
+    form.dataset.subgrid = "false";
+    const before = measure();
+    form.dataset.subgrid = "true";
+    const after = measure();
+    const k = 1 - ease((t - FORM_AT) / FORM_LEN);
+    fields.forEach((field, i) => {
+      const [input, hint] = parts(field);
+      input.style.marginLeft = `${(before[i].l - after[i].l) * k}px`;
+      input.style.marginRight = `${(after[i].r - before[i].r) * k}px`;
+      hint.style.marginLeft = `${(before[i].h - after[i].h) * k}px`;
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=720">
+<title>Siblings · video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<!--
+  A 46-second explainer in two formats from one page: portrait 720×1280 and landscape 1280×720 (?format=landscape).
+  The video is this page: every move is a CSS animation on one timeline (animation-delay = the second it happens),
+  and the cards, the menu, the fan and the bars really use sibling-index() and sibling-count(). The 6th and 7th
+  card and the 7th bar are real elements added by onTime (sibling-count() counts the DOM), so the rest recount.
+  Open it in Chrome to watch it live (click to replay). video/render.mjs seeks it frame by frame into an MP4.
+-->
+<style>
+  /* Typed, so each item computes its own numbers and they can animate */
+  @property --i { syntax: "<integer>"; inherits: true; initial-value: 1; }
+  @property --n { syntax: "<integer>"; inherits: true; initial-value: 1; }
+  @property --hue { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+  @property --share { syntax: "<number>"; inherits: true; initial-value: 1; }
+  @property --spread { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+  /* ───── Items that count themselves (the real thing: sibling-index() / sibling-count()) ───── */
+  .counted {
+    --i: sibling-index();
+    --n: sibling-count();
+    --hue: calc(360deg / var(--n) * var(--i));
+    --share: calc(var(--i) / var(--n));
+
+    /* Arriving: the first ones in order (the delay comes from sibling-index() too); onTime sets --arrive on added
+       ones. When one is added (--added, set on the list), the others ease from their old share to the new one. */
+    animation:
+      var(--_arrive-name) 0.6s cubic-bezier(.2, .8, .2, 1) var(--arrive, calc(var(--enter) + (var(--i) - 1) * 120ms)) both,
+      rescale 0.8s cubic-bezier(.4, 0, .2, 1) var(--added, 9999s) forwards;
+  }
+
+  /* The newest one arrives; it doesn't rescale */
+  .counted.is-new { --added: 9999s; }
+
+  @keyframes rescale {
+    from {
+      --hue: calc(360deg / (var(--n) - 1) * var(--i));
+      --share: calc(var(--i) / (var(--n) - 1));
+    }
+  }
+
+  /* ───── Scene 1: the cards ───── */
+  .scene--cards {
+    grid-template-areas: var(--cards-areas, "row" "html" "css");
+  }
+
+  .row {
+    grid-area: row;
+    position: relative;
+    display: flex;
+    gap: 12px;
+    height: 200px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    --enter: 0.6s;
+    --_arrive-name: card-in;
+    --_c: hsl(var(--hue) 85% 62%);
+
+    flex: 1 1 0;
+    min-width: 0;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    justify-items: start;
+    padding: 14px 12px 12px;
+    border: 1px solid hsl(var(--hue) 85% 62% / 0.55);
+    border-radius: 18px;
+    background: linear-gradient(170deg, hsl(var(--hue) 85% 55% / 0.38), var(--card) 68%);
+    box-shadow: 0 18px 40px -24px #000;
+    overflow: hidden;
+    counter-reset: num var(--i) total var(--n);
+  }
+
+  .card.is-added { --_arrive-name: card-grow; }
+
+  @keyframes card-in { from { opacity: 0; translate: 0 30px; scale: 0.94; } }
+  @keyframes card-grow { from { flex-grow: 0; opacity: 0; scale: 0.6; } }
+
+  .card__dot {
+    width: 24px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--_c);
+    box-shadow: 0 0 18px hsl(var(--hue) 85% 62% / 0.6);
+  }
+
+  /* 01, 02… straight from sibling-index() */
+  .card__num {
+    align-self: end;
+    font: 750 46px / 1 "Source Sans 3", sans-serif;
+    letter-spacing: -0.03em;
+    color: hsl(var(--hue) 90% 74%);
+  }
+
+  .card__num::before {
+    content: counter(num, decimal-leading-zero);
+  }
+
+  /* "3 / 7", written by counters */
+  .card__badge {
+    margin-top: 8px;
+    font: 600 13px / 1 var(--mono);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .card__badge::before {
+    content: counter(num) " / " counter(total);
+  }
+
+  .s1-status {
+    top: -46px;
+    left: 0;
+  }
+
+  .html { grid-area: html; }
+  .css { grid-area: css; }
+
+  .html .code {
+    height: calc(10lh + 38px); /* room for all seven cards from the start, so nothing jumps */
+  }
+
+  .code__line.is-hl { --_hl: #8b5cf626; --_bar: var(--violet); }
+  .code__line.is-hl[data-tone="green"] { --_hl: #22c55e1f; --_bar: var(--green); }
+  .code__line.is-hl[data-tone="grey"] { --_hl: #ffffff10; --_bar: #9ca3af; }
+
+  .line-in {
+    animation: fade-in 0.4s cubic-bezier(.2, .7, .2, 1) var(--in) both;
+  }
+
+  /* ───── Scene 2: motion ───── */
+  .scene--motion {
+    grid-template-columns: var(--motion-cols, 624px);
+  }
+
+  /* The menu, then the fan in the same place once the menu has gone */
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    height: 320px;
+  }
+
+  .stage > * {
+    grid-area: 1 / 1;
+  }
+
+  .menu {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 10px;
+  }
+
+  .menu__toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    border-radius: 12px;
+    background: #7c3aed;
+    color: #fff;
+    font: 650 17px / 1 "Source Sans 3", sans-serif;
+    animation:
+      press 0.3s ease 21.2s both,
+      press 0.3s ease 26s both;
+  }
+
+  @keyframes press { 50% { scale: 0.93; background: #6d28d9; } }
+
+  .menu__icon {
+    width: 16px;
+    height: 12px;
+    background: linear-gradient(#fff 0 0) top / 100% 2px no-repeat, linear-gradient(#fff 0 0) center / 100% 2px no-repeat, linear-gradient(#fff 0 0) bottom / 100% 2px no-repeat;
+  }
+
+  .menu__list {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .menu__item {
+    --i: sibling-index();
+    --n: sibling-count();
+    --hue: calc(360deg / var(--n) * var(--i));
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    font: 600 17px / 1.2 "Source Sans 3", sans-serif;
+    /* Opening: the first one first. Closing: the last one first. Both from the item's own position. */
+    animation:
+      item-open 0.35s cubic-bezier(.2, .7, .2, 1) calc(21.4s + (var(--i) - 1) * 120ms) both,
+      item-close 0.3s ease-in calc(26.2s + (var(--n) - var(--i)) * 120ms) forwards;
+  }
+
+  .menu__item::before {
+    content: "";
+    width: 10px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: hsl(var(--hue) 85% 62%);
+  }
+
+  @keyframes item-open { from { opacity: 0; translate: 0 -10px; } }
+  @keyframes item-close { to { opacity: 0; translate: 0 -10px; } }
+
+  .fan-wrap {
+    display: grid;
+  }
+
+  .fan {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    padding-bottom: 60px;
+    animation: spread 0.9s cubic-bezier(.3, 1.3, .5, 1) 30.8s both;
+  }
+
+  @keyframes spread { from { --spread: 0; } to { --spread: 1; } }
+
+  .fan__card {
+    /* -2, -1, 0, 1, 2 with five cards: 0 is the middle one */
+    --offset: calc(sibling-index() - (sibling-count() + 1) / 2);
+
+    grid-area: 1 / 1;
+    display: grid;
+    align-content: start;
+    width: 86px;
+    aspect-ratio: 5 / 7;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 8px 20px -8px #000000b0;
+    color: #111827;
+    font: 700 22px / 1 "Source Sans 3", sans-serif;
+    rotate: calc(var(--offset) * min(12deg, 60deg / sibling-count()) * var(--spread));
+    transform-origin: 50% 220%;
+  }
+
+  .fan__card--red { color: #dc2626; }
+
+  .motion-code {
+    display: grid;
+  }
+
+  .motion-code > * {
+    grid-area: 1 / 1;
+  }
+
+  /* ───── Scene 3: bars ───── */
+  .chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 14px;
+    height: 280px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--panel);
+  }
+
+  .bar {
+    --enter: 35.4s;
+    --_arrive-name: bar-grow;
+
+    flex: 0 1 60px;
+    min-width: 8px;
+    /* 1 of 7 is a seventh of the height, 7 of 7 the full height */
+    height: calc(var(--share) * 100%);
+    border-radius: 8px 8px 3px 3px;
+    background: hsl(var(--hue) 80% 60%);
+    transform-origin: bottom;
+  }
+
+  @keyframes bar-grow { from { scale: 1 0; opacity: 0; } }
+
+  .s3-status {
+    top: -46px;
+    right: 0;
+  }
+
+  /* ───── Landscape (the kit moves the shared parts) ───── */
+  @container frame (orientation: landscape) {
+    .scene--cards { --cards-areas: "row html" "css html"; }
+    .scene--motion { --motion-cols: 560px 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+
+  <!-- Chapters -->
+  <div class="chapters out" style="--out: 39.9s">
+    <div class="chapter" style="--at: 0s; --len: 10.2s"><span class="chapter__bar"></span><span class="chapter__label">Position</span></div>
+    <div class="chapter" style="--at: 10.2s; --len: 9.9s"><span class="chapter__bar"></span><span class="chapter__label">Count</span></div>
+    <div class="chapter" style="--at: 20.1s; --len: 19.8s"><span class="chapter__bar"></span><span class="chapter__label">Motion</span></div>
+  </div>
+
+  <!-- Captions: words come in one by one (--in), the line leaves at --out -->
+  <p class="caption out" style="--in: 0.4s; --out: 4.6s" data-words>Every card knows <span class="mark mark--green">its place.</span></p>
+  <p class="caption out" style="--in: 4.9s; --out: 9.8s" data-words>No numbers <span class="mark mark--violet">in the HTML.</span></p>
+  <p class="caption out" style="--in: 10.4s; --out: 15s" data-words>Add one. <span class="mark mark--violet">Everything updates.</span></p>
+  <p class="caption out" style="--in: 15.3s; --out: 19.8s" data-words>One more. The colours <span class="mark mark--green">make room.</span></p>
+  <p class="caption out" style="--in: 20.4s; --out: 24.9s" data-words>Motion <span class="mark mark--violet">in order.</span></p>
+  <p class="caption out" style="--in: 25.2s; --out: 29.6s" data-words>Closing? <span class="mark mark--violet">Last one first.</span></p>
+  <p class="caption out" style="--in: 29.9s; --out: 34.4s" data-words>A hand of cards, fanned from <span class="mark mark--green">the middle.</span></p>
+  <p class="caption out" style="--in: 34.8s; --out: 39.7s" data-words>And charts that <span class="mark mark--green">fit themselves.</span></p>
+
+  <!-- Scene 1: five cards, numbered and coloured by their position -->
+  <div class="scene scene--cards out" style="--out: 20s">
+    <ul class="row" id="cards">
+      <li class="card counted"><span class="card__dot"></span><span class="card__num"></span><span class="card__badge"></span></li>
+      <li class="card counted"><span class="card__dot"></span><span class="card__num"></span><span class="card__badge"></span></li>
+      <li class="card counted"><span class="card__dot"></span><span class="card__num"></span><span class="card__badge"></span></li>
+      <li class="card counted"><span class="card__dot"></span><span class="card__num"></span><span class="card__badge"></span></li>
+      <li class="card counted"><span class="card__dot"></span><span class="card__num"></span><span class="card__badge"></span></li>
+    </ul>
+    <span class="status status--good s1-status pop out" style="--in: 2.2s; --out: 11.4s">✓ Numbers and colours: all CSS</span>
+    <span class="status status--good s1-status pop out" style="--in: 12.2s; --out: 15.9s">✓ 6 cards: every number still right</span>
+    <span class="status status--good s1-status pop" style="--in: 16.6s">✓ 7 cards: the colours spread out</span>
+
+    <div class="html in" style="--in: 5.2s">
+      <pre class="code"><span class="code__line"><span class="t-sel">&lt;ul</span> <span class="t-prop">class</span>=<span class="t-val">"cards"</span><span class="t-sel">&gt;</span></span><span class="code__line" data-hl="5.8 9.8" data-tone="grey">  <span class="t-sel">&lt;li</span> <span class="t-prop">class</span>=<span class="t-val">"card"</span><span class="t-sel">&gt;&lt;/li&gt;</span></span><span class="code__line" data-hl="5.8 9.8" data-tone="grey">  <span class="t-sel">&lt;li</span> <span class="t-prop">class</span>=<span class="t-val">"card"</span><span class="t-sel">&gt;&lt;/li&gt;</span></span><span class="code__line" data-hl="5.8 9.8" data-tone="grey">  <span class="t-sel">&lt;li</span> <span class="t-prop">class</span>=<span class="t-val">"card"</span><span class="t-sel">&gt;&lt;/li&gt;</span></span><span class="code__line" data-hl="5.8 9.8" data-tone="grey">  <span class="t-sel">&lt;li</span> <span class="t-prop">class</span>=<span class="t-val">"card"</span><span class="t-sel">&gt;&lt;/li&gt;</span></span><span class="code__line" data-hl="5.8 9.8" data-tone="grey">  <span class="t-sel">&lt;li</span> <span class="t-prop">class</span>=<span class="t-val">"card"</span><span class="t-sel">&gt;&lt;/li&gt;</span></span><span class="code__line line-in" data-from="11.6" data-hl="11.6 15" data-tone="green" style="--in: 11.6s">  <span class="t-sel">&lt;li</span> <span class="t-prop">class</span>=<span class="t-val">"card"</span><span class="t-sel">&gt;&lt;/li&gt;</span></span><span class="code__line line-in" data-from="16" data-hl="16 19.8" data-tone="green" style="--in: 16s">  <span class="t-sel">&lt;li</span> <span class="t-prop">class</span>=<span class="t-val">"card"</span><span class="t-sel">&gt;&lt;/li&gt;</span></span><span class="code__line"><span class="t-sel">&lt;/ul&gt;</span></span><span class="code__line"><span class="t-com">&lt;!-- no numbers, no colours --&gt;</span></span></pre>
+    </div>
+
+    <div class="css in" style="--in: 10.6s">
+      <pre class="code"><span class="code__line"><span class="t-sel">.card</span> {</span><span class="code__line">  <span class="t-prop">--i</span>: <span class="t-val">sibling-index()</span>; <span class="t-com">/* 1, 2, 3… */</span></span><span class="code__line" data-hl="11.6 15.2">  <span class="t-prop">--n</span>: <span class="t-val">sibling-count()</span>; <span class="t-com">/* how many */</span></span><span class="code__line" data-hl="15.6 19.8" data-tone="green">  <span class="t-prop">--hue</span>: <span class="t-val">calc(360deg / var(--n) * var(--i))</span>;</span><span class="code__line">  <span class="t-prop">counter-reset</span>: <span class="t-val">num var(--i)</span>; <span class="t-com">/* 01, 02… */</span></span><span class="code__line">}</span></pre>
+    </div>
+  </div>
+
+  <!-- Scene 2: a menu in order, a hand of cards -->
+  <div class="scene scene--motion out" style="--out: 34.6s">
+    <div class="stage">
+      <div class="out" style="--out: 29.7s"><div class="menu in" style="--in: 20.6s">
+        <span class="menu__toggle"><span class="menu__icon"></span>Menu</span>
+        <ul class="menu__list">
+          <li class="menu__item">Dashboard</li>
+          <li class="menu__item">Analytics</li>
+          <li class="menu__item">Customers</li>
+          <li class="menu__item">Messages</li>
+          <li class="menu__item">Settings</li>
+        </ul>
+      </div></div>
+      <div class="fan-wrap in" style="--in: 30.1s"><div class="fan">
+        <span class="fan__card">A♠</span>
+        <span class="fan__card fan__card--red">K♥</span>
+        <span class="fan__card">Q♣</span>
+        <span class="fan__card fan__card--red">J♦</span>
+        <span class="fan__card">10♠</span>
+      </div></div>
+    </div>
+
+    <div class="motion-code">
+      <div class="out" style="--out: 29.7s"><div class="in" style="--in: 21s">
+        <pre class="code"><span class="code__line" data-hl="25.6 29.7"><span class="t-sel">.item</span> { <span class="t-com">/* closing: last one first */</span></span><span class="code__line" data-hl="25.6 29.7">  <span class="t-prop">transition-delay</span>:</span><span class="code__line" data-hl="25.6 29.7">    <span class="t-val">calc((sibling-count() - sibling-index()) * 120ms)</span>;</span><span class="code__line">}</span><span class="code__line" data-hl="21.2 25.4"><span class="t-sel">.open .item</span> { <span class="t-com">/* opening: first one first */</span></span><span class="code__line" data-hl="21.2 25.4">  <span class="t-prop">transition-delay</span>:</span><span class="code__line" data-hl="21.2 25.4">    <span class="t-val">calc((sibling-index() - 1) * 120ms)</span>;</span><span class="code__line">}</span></pre>
+      </div></div>
+      <div class="in" style="--in: 30.2s">
+        <pre class="code"><span class="code__line"><span class="t-sel">.fan-card</span> {</span><span class="code__line" data-hl="30.8 34.6">  <span class="t-com">/* -2 -1 0 1 2: steps from the middle */</span></span><span class="code__line" data-hl="30.8 34.6">  <span class="t-prop">--offset</span>: <span class="t-val">calc(sibling-index()</span></span><span class="code__line" data-hl="30.8 34.6">    <span class="t-val">- (sibling-count() + 1) / 2)</span>;</span><span class="code__line">  <span class="t-prop">rotate</span>: <span class="t-val">calc(var(--offset)</span></span><span class="code__line">    <span class="t-val">* min(12deg, 60deg / sibling-count()))</span>;</span><span class="code__line">}</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scene 3: bars whose height comes from their position -->
+  <div class="scene out" style="--out: 39.9s">
+    <div class="in" style="--in: 35s; position: relative">
+      <div class="chart" id="bars">
+        <span class="bar counted"></span><span class="bar counted"></span><span class="bar counted"></span><span class="bar counted"></span><span class="bar counted"></span><span class="bar counted"></span>
+      </div>
+      <span class="status status--good s3-status pop" style="--in: 38.2s">✓ The last bar always reaches the top</span>
+    </div>
+    <div class="in" style="--in: 35.6s">
+      <pre class="code"><span class="code__line"><span class="t-sel">.bar</span> {</span><span class="code__line" data-hl="36.2 39.9">  <span class="t-com">/* 1 of 7: a seventh. 7 of 7: full height */</span></span><span class="code__line" data-hl="36.2 39.9">  <span class="t-prop">height</span>: <span class="t-val">calc(sibling-index()</span></span><span class="code__line" data-hl="36.2 39.9">    <span class="t-val">/ sibling-count() * 100%)</span>;</span><span class="code__line">}</span></pre>
+    </div>
+  </div>
+
+  <!-- Scene 4: the end -->
+  <div class="end">
+    <p class="end__line" style="--in: 40.4s" data-words>Let the items <span class="grad">count themselves.</span></p>
+    <div class="wordmark in" style="--in: 42.8s"><span class="wordmark__css">{ css }</span><span class="grad">playgrounds</span></div>
+    <div class="end__sub in" style="--in: 43.5s">Try it: Siblings playground</div>
+  </div>
+</div>
+
+<script src="../kit/kit.js"></script>
+<script>
+  // Lists that grow: real elements are added at their second, so sibling-count() changes. The DOM at time t
+  // depends only on t: any second can be rendered on its own, forwards or backwards.
+  const lists = [
+    { list: document.getElementById("cards"), base: 5, adds: [11.6, 16] },
+    { list: document.getElementById("bars"), base: 6, adds: [37.4] },
+  ];
+  for (const entry of lists) entry.template = entry.list.lastElementChild.cloneNode(true);
+
+  const lines = [...document.querySelectorAll("[data-hl], [data-from]")].map((el) => ({
+    el,
+    hl: el.dataset.hl?.split(" ").map(Number),
+    from: el.dataset.from ? Number(el.dataset.from) : null,
+  }));
+
+  window.onTime((t) => {
+    for (const { list, base, adds, template } of lists) {
+      const added = adds.filter((at) => t >= at).length;
+      const wanted = base + added;
+      let changed = false;
+      while (list.children.length > wanted) {
+        list.lastElementChild.remove();
+        changed = true;
+      }
+      while (list.children.length < wanted) {
+        const at = adds[list.children.length - base];
+        const item = template.cloneNode(true);
+        item.classList.add("is-added");
+        item.style.setProperty("--arrive", `${at}s`);
+        list.append(item);
+        changed = true;
+      }
+      for (const item of list.children) item.classList.toggle("is-new", added > 0 && item === list.lastElementChild);
+      if (added) list.style.setProperty("--added", `${adds[added - 1]}s`);
+      else list.style.removeProperty("--added");
+      // Live playback: animations made just now start on their own clock, so put them on the video's
+      if (changed) for (const animation of list.getAnimations({ subtree: true })) animation.currentTime = t * 1000;
+    }
+
+    for (const { el, hl, from } of lines) {
+      if (hl) el.classList.toggle("is-hl", t >= hl[0] && t < hl[1]);
+      if (from !== null) el.style.visibility = t >= from ? "" : "hidden";
+    }
+  });
+</script>
+</body>
+</html>

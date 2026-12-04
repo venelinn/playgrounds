@@ -1,0 +1,31 @@
+/* Register it: the card works out its number once, and everything inside inherits that number */
+@property --card-i {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.deal {
+  --card-i: sibling-index();
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* card by card… */
+  .deal {
+    animation: deal-in 0.5s ease-out backwards;
+    animation-delay: calc((var(--card-i) - 1) * 450ms);
+  }
+
+  /* …then what's inside each card, one piece at a time, after its card */
+  .deal > * {
+    animation: deal-in 0.4s ease-out backwards;
+    animation-delay: calc((var(--card-i) - 1) * 450ms + sibling-index() * 150ms);
+  }
+}
+
+@keyframes deal-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}

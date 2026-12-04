@@ -415,16 +415,29 @@ body {
 }
 
 .app__title {
-  margin: 0;
   /* room for the corner buttons: two on a side (help + theme) by default; pages with one per side
      set --app-title-gutter to one button + spacing */
-  padding-inline: var(--app-title-gutter, calc(var(--action-size) * 2 + var(--spacing-3)));
+  --_title-gutter: var(--app-title-gutter, calc(var(--action-size) * 2 + var(--spacing-3)));
+  --_title-drop: 0px;
+
+  margin: 0;
+  padding-inline: var(--_title-gutter);
+  padding-block-start: var(--_title-drop);
   text-align: center;
+
+  /* Phones: a long title doesn't fit between the corner buttons, so it goes under them, full width */
+  .app:has(.app__nav) & {
+    @media (width < 640px) {
+      --_title-gutter: 0px;
+      --_title-drop: calc(var(--action-size) + var(--spacing-3));
+    }
+  }
 }
 
 /* The gradient sits on the text itself (an inline span), so a short title still shows all of it;
    box-decoration-break gives each wrapped line the whole gradient. */
 .app__title-text {
+  anchor-name: --page-title; /* the explainer's play button sits next to it (shared/video.css) */
   background: var(--title-gradient);
   background-clip: text;
   color: transparent;
@@ -453,7 +466,7 @@ body {
 }
 
 .app__intro {
-  max-width: 68ch;
+  max-width: 90ch;
   margin: calc(var(--spacing-1-5) * -1) auto var(--spacing-1);
   text-align: center;
   font: var(--type-body);

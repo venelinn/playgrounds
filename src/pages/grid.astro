@@ -1,5 +1,7 @@
 ---
 import Control from "../components/Control.astro";
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
 import Playground from "../layouts/Playground.astro";
 import "../shared/controls.css";
 import "../shared/compat.css";
@@ -11,6 +13,7 @@ import "../playgrounds/grid/style.css";
 
 <Playground
   title="Grid"
+  views
   description="A responsive grid with a maximum number of columns and a minimum column width, no media queries."
   appClass="grid-playground"
   tour
@@ -50,6 +53,8 @@ import "../playgrounds/grid/style.css";
     can adapt to the cell's width. Drag the corner of the grid or move the sliders.
   </p>
 
+  <ForDesigners slug="grid" />
+
   <div class="controls" id="settings">
     <Control id="cols" label="Max columns" min={1} max={6} step={1} value={4} />
 
@@ -88,6 +93,7 @@ import "../playgrounds/grid/style.css";
     because a container can't also be a subgrid.
   </p>
 
+  <ForDevelopers>
   <div class="compare" id="code">
     <div class="card">
       <div class="card__head">
@@ -128,6 +134,7 @@ import "../playgrounds/grid/style.css";
       <dl class="stats stats--stacked" id="values"></dl>
     </div>
   </div>
+  </ForDevelopers>
 
   <script>
     import "../shared/compat.js";

@@ -71,7 +71,8 @@ biome.json          Biome lint + format settings
 docs/
   css-features-roadmap.md  New CSS features: what's built, planned, waiting for Baseline; education tasks
 public/             Copied as is: favicon.svg, apple-touch-icon.png
-video/              Explainer videos as HTML pages, and render.mjs to turn them into MP4 (output in video/out/, not committed)
+video/              Explainer videos as HTML pages on a shared kit (video/kit/), their stories (storyboards.md), and
+                    render.mjs to turn them into MP4 (output in video/out/, not committed)
 src/
   pages/            One file per page (the routes): clamp.astro → dist/clamp/index.html, index.astro → the gallery
     brands/         westjet.astro → dist/brands/westjet/index.html
@@ -83,9 +84,14 @@ src/
     Control.astro     Slider + number box
     WildSection.astro "In the wild" section; put WildExample components inside
     WildExample.astro One In the wild example: live demo, "Show CSS" dialog with the exact CSS (and JS) it runs on
-    VideoButton.astro "Watch it" pill + the explainer video in a dialog
+    VideoDialog.astro The explainer video in a dialog; the layout's `video` prop adds a play button next to the
+                      title (preview on hover) and a link at the top of the sidebar
+    ViewSwitch.astro  "I design / I build" in the header (layout prop `views`)
+    ForDesigners.astro "What this means for your designs" + "Ask for it": the designer view only, copy from guide.md
+    ForDevelopers.astro Wraps a page's code: invisible for builders, one "Show" bar for designers
+  content.config.ts The `guides` collection: every src/playgrounds/<name>/guide.md
   playgrounds/      Each playground's parts, next to nothing else
-    clamp/          style.css, script.js, README, docs/specs (examples/*.css for pages with In the wild)
+    clamp/          style.css, script.js, guide.md (designer copy), README, docs/specs (examples/*.css for pages with In the wild)
     …               One folder per playground, same layout
     home/           The gallery's home.css and home.js (filters are CSS; the script sorts)
     brands/         Shared brand.js/.css + one folder per brand (westjet/: script.js, typography.json)
@@ -108,7 +114,8 @@ src/
     accordion-native.css  Our AccordionNative's CSS (the Accordion playground)
     wild.css        "In the wild" section and the site's dialog
     wild.js         In the wild: example sliders set their CSS variable; Copy buttons
-    video.css, video.js  The explainer video pill and dialog
+    video.css, video.js  The explainer's play button, preview, sidebar link and dialog
+    view.css, view.js    "I design / I build": the switch, the designer box, the folding code sections
     videos/         The explainer videos the site plays
 ```
 
@@ -173,8 +180,9 @@ import faq from "../playgrounds/accordion/examples/faq.css?raw";
 5. Add a "Browser support" panel: import `../shared/compat.css` and `../shared/compat.js`, and pass `features` to the layout (`feature` is the webstatus.dev feature ID; see the comment at the top of `compat.js`). Add the feature to its saved copy too.
 6. Optional walkthrough: pass `tour`, import `../shared/tour.css` and `../shared/tour.js`, and call `window.setupTour({ key, steps })` from the page script (see `siblings/script.js`).
 7. Add a tile to `src/pages/index.astro` and a row to the table above.
-8. Write its `README.md` and specs in `src/playgrounds/my-thing/docs/specs/`.
-9. Run `pnpm lint` and `pnpm build`, and fix anything they report.
+8. Write its `guide.md` (copy any other playground's: where designers use it, what they can ask for, what comes free, a ready prompt), pass `views` to the layout, put `<ForDesigners slug="my-thing" />` after the intro and wrap the code section in `<ForDevelopers>`.
+9. Write its `README.md` and specs in `src/playgrounds/my-thing/docs/specs/`.
+10. Run `pnpm lint` and `pnpm build`, and fix anything they report.
 
 ## Browser support data
 
