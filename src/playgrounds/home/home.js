@@ -4,9 +4,25 @@
 //   newest    by data-added, newest first (featured order for the same day)
 //   az        by name
 // Moving a tile replays its entrance, so the grid deals itself out again in the new order.
+//
+// The filters themselves are CSS; the only JS is the entrance. On its own, the browser replays it only for tiles
+// a filter brings back from display: none, so going back to "All" would animate just those. Replaying every
+// tile's entrance on each filter change makes the whole grid come in again, every time.
 
 const grid = document.querySelector(".home__grid:not(.home__grid--brands)");
 const sort = document.querySelector(".sort");
+const filters = document.querySelector(".filters");
+
+if (grid && filters) {
+  filters.addEventListener("change", () => {
+    for (const item of grid.children) {
+      for (const animation of item.getAnimations()) {
+        animation.cancel();
+        animation.play();
+      }
+    }
+  });
+}
 
 if (grid && sort) {
   const items = [...grid.children];
