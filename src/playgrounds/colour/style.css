@@ -83,7 +83,7 @@
 }
 
 .kit__button {
-  padding: var(--spacing-2-5) var(--spacing-4);
+  padding: var(--spacing-2) var(--spacing-4);
   border: 0;
   border-radius: 10px;
   background: var(--c);
@@ -95,7 +95,7 @@
 .kit__ghost {
   --_ghost-bg: transparent;
 
-  padding: var(--spacing-2-5) var(--spacing-4);
+  padding: var(--spacing-2) var(--spacing-4);
   border: 1px solid alpha(from var(--c) / var(--line-tint));
   border-radius: 10px;
   background: var(--_ghost-bg);
@@ -113,7 +113,7 @@
 }
 
 .kit__badge {
-  padding: var(--spacing-0-5) var(--spacing-2-5);
+  padding: var(--spacing-0-5) var(--spacing-2);
   border: 1px solid alpha(from var(--c) / var(--line-tint));
   border-radius: 999px;
   background: alpha(from var(--c) / var(--bg-tint));

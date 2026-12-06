@@ -35,7 +35,7 @@ html:has(.toc) {
 
 .toc__inner {
   position: sticky;
-  top: 24px;
+  top: var(--spacing-6);
   display: grid;
   gap: var(--spacing-2);
 }
@@ -67,7 +67,7 @@ html:has(.toc) {
   --_link-weight: 400;
 
   display: block;
-  padding: var(--spacing-2-5);
+  padding: var(--spacing-2);
   border-inline-start: 2px solid var(--_link-line);
   border-radius: 0 6px 6px 0;
   background: var(--_link-bg);

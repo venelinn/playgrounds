@@ -42,7 +42,7 @@
   color: var(--text-muted);
   font: var(--_font, var(--type-body));
 
-  @supports at-rule(@function) {
+  @supports (font: --type(1rem)) {
     --_font: --type(var(--text-lg), 400, 1.8);
   }
 }

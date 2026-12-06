@@ -30,7 +30,7 @@
 .roles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: var(--spacing-2-5);
+  gap: var(--spacing-2);
   opacity: var(--_roles-opacity, 1);
 
   @media (prefers-reduced-motion: no-preference) {
@@ -47,7 +47,7 @@
 .role {
   display: grid;
   align-content: start;
-  gap: var(--spacing-2-5);
+  gap: var(--spacing-2);
   padding: var(--spacing-3);
   border-radius: 12px;
   background: var(--card);
@@ -373,7 +373,7 @@
 .insights__number {
   font: var(--_font, var(--type-title-lg));
 
-  @supports at-rule(@function) {
+  @supports (font: --type(1rem)) {
     --_font: --type(var(--text-2xl), 700, 1.2);
   }
 }

@@ -15,10 +15,10 @@ Part of [CSS Playgrounds](../../../README.md).
 
 ## Files
 
-| File        | What it does                                                                                          |
-| ----------- | ----------------------------------------------------------------------------------------------------- |
+| File                     | What it does                                                                                          |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
 | `src/pages/shapes.astro` | Controls, the two stages, cards, and the In the wild examples (CSS written once: `<style>` + code)    |
-| `style.css` | Keyword picker, the corner shapes, the arrow and wave `shape()`s, the fallback note                   |
-| `script.js` | Sets `--radius` / `--shape` / `--k` and `--tip` / `--wave`, writes the summary and the CSS card, tour |
+| `style.css`              | Keyword picker, the corner shapes, the arrow and wave `shape()`s, the fallback note                   |
+| `script.js`              | Sets `--radius` / `--shape` / `--k` and `--tip` / `--wave`, writes the summary and the CSS card, tour |
 
 Specs: [docs/specs](docs/specs/README.md).

@@ -16,10 +16,10 @@ Part of [CSS Playgrounds](../../../README.md).
 
 ## Files
 
-| File        | What it does                                                                                     |
-| ----------- | ------------------------------------------------------------------------------------------------ |
+| File                     | What it does                                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------------ |
 | `src/pages/colour.astro` | Controls, stage, cards, the In the wild examples (each example's CSS runs the demo and is shown) |
-| `style.css` | Brand picker and presets, the kit (all colours from `--c`), the tint swatches                    |
-| `script.js` | Sets `--c` and the tints, measures the contrast, writes the CSS card, the label form, tour       |
+| `style.css`              | Brand picker and presets, the kit (all colours from `--c`), the tint swatches                    |
+| `script.js`              | Sets `--c` and the tints, measures the contrast, writes the CSS card, the label form, tour       |
 
 Specs: [docs/specs](docs/specs/README.md).

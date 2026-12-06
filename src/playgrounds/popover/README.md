@@ -35,11 +35,11 @@ Once a popover has flipped to a fallback, browsers keep it there while it still 
 
 ## Files
 
-| File           | What it does                                                  |
-| -------------- | ------------------------------------------------------------- |
-| `src/pages/popover.astro`    | Controls, builder, code, matrix, clipped box, browser support |
-| `placement.js` | The placement engine (injected CSS + code output)             |
-| `style.css`    | Popover primitive, animation, picker, demos                   |
-| `script.js`    | Controls, drag, live readout, code output, tour               |
+| File                      | What it does                                                  |
+| ------------------------- | ------------------------------------------------------------- |
+| `src/pages/popover.astro` | Controls, builder, code, matrix, clipped box, browser support |
+| `placement.js`            | The placement engine (injected CSS + code output)             |
+| `style.css`               | Popover primitive, animation, picker, demos                   |
+| `script.js`               | Controls, drag, live readout, code output, tour               |
 
 Specs: [docs/specs](docs/specs/README.md).

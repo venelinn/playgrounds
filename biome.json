@@ -18,7 +18,32 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "recommended"
+      "preset": "recommended",
+      "correctness": {
+        "noUnknownFunction": {
+          "level": "error",
+          "options": { "ignore": ["alpha", "progress"] }
+        },
+        "noUnknownProperty": {
+          "level": "error",
+          "options": {
+            "ignore": [
+              "text-decoration-inset",
+              "rule",
+              "rule-break",
+              "rule-color",
+              "rule-inset",
+              "rule-inset-cap",
+              "rule-inset-junction",
+              "rule-overlap",
+              "rule-style",
+              "rule-visibility-items",
+              "row-rule",
+              "row-rule-width"
+            ]
+          }
+        }
+      }
     }
   },
   "javascript": {
@@ -35,6 +60,17 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["**/examples/*.css"],
+      "formatter": { "enabled": false },
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noDuplicateProperties": "off"
+          }
+        }
+      }
+    },
     {
       "includes": ["**/*.astro"],
       "linter": {

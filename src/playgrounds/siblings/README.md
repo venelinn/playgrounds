@@ -32,11 +32,11 @@ Modern Chrome, Edge, Safari and Firefox support both functions. In older browser
 
 ## Files
 
-| File            | What it does                                                       |
-| --------------- | ------------------------------------------------------------------ |
-| `src/pages/siblings.astro`     | Markup: controls, the demo, CSS output and inspector               |
-| `style.css`     | The demo styles (`@property --i/--n`, card, animation)             |
-| `script.js`     | Card data, controls, fallback, CSS output, inspector               |
-| `../../shared/` | Tokens, panel, controls and theme toggle shared by all playgrounds |
+| File                       | What it does                                                       |
+| -------------------------- | ------------------------------------------------------------------ |
+| `src/pages/siblings.astro` | Markup: controls, the demo, CSS output and inspector               |
+| `style.css`                | The demo styles (`@property --i/--n`, card, animation)             |
+| `script.js`                | Card data, controls, fallback, CSS output, inspector               |
+| `../../shared/`            | Tokens, panel, controls and theme toggle shared by all playgrounds |
 
 Specs: [docs/specs](docs/specs/README.md).

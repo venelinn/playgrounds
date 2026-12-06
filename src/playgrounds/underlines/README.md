@@ -20,10 +20,10 @@ Part of [CSS Playgrounds](../../../README.md).
 
 ## Files
 
-| File        | What it does                                                                             |
-| ----------- | ---------------------------------------------------------------------------------------- |
-| `src/pages/underlines.astro` | Controls, preview, cards, and the In the wild examples (`WildExample`, CSS in `examples/`)             |
-| `style.css` | The preview links' underline from the variables; grow mode (`--_rest` / `--_inset` swap) |
-| `script.js` | Sets the variables on `.sample`, support message, CSS card, tour                         |
+| File                         | What it does                                                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------------ |
+| `src/pages/underlines.astro` | Controls, preview, cards, and the In the wild examples (`WildExample`, CSS in `examples/`) |
+| `style.css`                  | The preview links' underline from the variables; grow mode (`--_rest` / `--_inset` swap)   |
+| `script.js`                  | Sets the variables on `.sample`, support message, CSS card, tour                           |
 
 Specs: [docs/specs](docs/specs/README.md).

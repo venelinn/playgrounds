@@ -39,12 +39,12 @@ Then open <http://localhost:3010/clamp/>.
 
 ## Files
 
-| File            | What it does                                                                         |
-| --------------- | ------------------------------------------------------------------------------------ |
-| `src/pages/clamp.astro`     | Markup; the head, header and browser support panel come from `src/layouts/Playground.astro`         |
-| `../../shared/` | Tokens, panel, slider controls, code card and theme toggle shared by all playgrounds |
-| `style.css`     | Styles for this playground                                                           |
-| `script.js`     | Slider and number syncing, font loading, graph, CSS output, walkthrough steps        |
+| File                    | What it does                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------- |
+| `src/pages/clamp.astro` | Markup; the head, header and browser support panel come from `src/layouts/Playground.astro` |
+| `../../shared/`         | Tokens, panel, slider controls, code card and theme toggle shared by all playgrounds        |
+| `style.css`             | Styles for this playground                                                                  |
+| `script.js`             | Slider and number syncing, font loading, graph, CSS output, walkthrough steps               |
 
 ## Docs
 

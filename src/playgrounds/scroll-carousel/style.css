@@ -37,7 +37,7 @@
 
 /* Arrows and dots: the two sizes split the row (one each on narrow screens) */
 .group--nav {
-  --controls-min: max(180px, (100% - var(--spacing-2-5)) / 2);
+  --controls-min: max(180px, (100% - var(--spacing-2)) / 2);
 }
 
 /* Layout: at most 3 controls a row (a third of the row each), fewer when it gets narrow.
@@ -45,7 +45,7 @@
 .group--layout {
   --group-hint-basis: 100%;
   --group-hint-order: 1;
-  --controls-min: max(150px, (100% - 2 * var(--spacing-2-5)) / 3);
+  --controls-min: max(150px, (100% - 2 * var(--spacing-2)) / 3);
 }
 
 /* A labelled row of radio cards (Arrows, Dots) */
@@ -105,7 +105,7 @@
 .sc-slide__place {
   font: var(--_font, var(--type-title-lg));
 
-  @supports at-rule(@function) {
+  @supports (font: --type(1rem)) {
     --_font: --type(var(--text-2xl), 800, 1.1);
   }
 }
@@ -115,7 +115,7 @@
 .sc-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-1-5);
+  gap: var(--spacing-2);
 }
 
 .sc-extras-intro {

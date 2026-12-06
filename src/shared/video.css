@@ -19,7 +19,7 @@
   display: var(--_video-only, inline-flex);
   align-items: center;
   gap: var(--spacing-2);
-  padding: var(--spacing-1) var(--spacing-3-5) var(--spacing-1) var(--spacing-1); /* the dot sits evenly in the round end */
+  padding: var(--spacing-1) var(--spacing-4) var(--spacing-1) var(--spacing-1); /* the dot sits evenly in the round end */
   border: 0;
   border-radius: 999px;
   background: var(--_play-bg);
@@ -108,7 +108,8 @@
   position: absolute;
   inset: 0;
   background: var(--on-accent);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 7.5v9l7-4.5z'/%3E%3C/svg%3E")
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 7.5v9l7-4.5z'/%3E%3C/svg%3E")
     center / 100% no-repeat;
 }
 
@@ -120,7 +121,7 @@
 .title-play__peek {
   --_peek-display: grid;
   --_peek-opacity: 0;
-  --_peek-shift: var(--spacing-1-5);
+  --_peek-shift: var(--spacing-2);
 
   position: absolute;
   z-index: 3;
@@ -129,7 +130,7 @@
   display: var(--_peek-display);
   gap: var(--spacing-2);
   inline-size: 260px;
-  margin-block-start: var(--spacing-2-5);
+  margin-block-start: var(--spacing-2);
   padding: var(--spacing-2);
   border-radius: 14px;
   background: var(--field);
@@ -190,7 +191,7 @@
 
   display: var(--_video-only, flex);
   align-items: center;
-  gap: var(--spacing-2-5);
+  gap: var(--spacing-2);
   inline-size: 100%;
   margin-block-start: var(--spacing-3);
   padding: var(--spacing-2) var(--spacing-3);
@@ -265,7 +266,14 @@
   --_video-max: 1920px;
 
   display: block;
-  inline-size: min(var(--_video-max), (94dvh - var(--_video-chrome, 135px)) * var(--_ratio), 100vw - var(--spacing-8) - var(--spacing-10));
+  inline-size: min(
+    var(--_video-max),
+    (94dvh - var(--_video-chrome, 135px)) *
+    var(--_ratio),
+    100vw -
+    var(--spacing-8) -
+    var(--spacing-10)
+  );
   aspect-ratio: var(--_ratio);
   border-radius: 14px;
   background: var(--card);

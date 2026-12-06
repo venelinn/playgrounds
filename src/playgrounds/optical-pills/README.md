@@ -25,10 +25,10 @@ Part of [CSS Playgrounds](../../../README.md).
 
 ## Files
 
-| File        | What it does                                                                                                            |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------- |
+| File                            | What it does                                                                                                            |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `src/pages/optical-pills.astro` | Controls, the two pills, CSS / math / tips cards, browser support                                                       |
-| `style.css` | The look both pills share, the plain pill's layout, the guides (background layers + icon ring)                          |
-| `script.js` | Writes the balanced pill's CSS into `<style id="live-css">` and the CSS card, moves the icon, measures both pills, tour |
+| `style.css`                     | The look both pills share, the plain pill's layout, the guides (background layers + icon ring)                          |
+| `script.js`                     | Writes the balanced pill's CSS into `<style id="live-css">` and the CSS card, moves the icon, measures both pills, tour |
 
 Specs: [docs/specs](docs/specs/README.md).

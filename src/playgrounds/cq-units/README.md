@@ -25,10 +25,10 @@ Part of [CSS Playgrounds](../../../README.md).
 
 ## Files
 
-| File        | What it does                                                                          |
-| ----------- | ------------------------------------------------------------------------------------- |
+| File                       | What it does                                                                          |
+| -------------------------- | ------------------------------------------------------------------------------------- |
 | `src/pages/cq-units.astro` | Controls, the resizable section with its title and cards, code, tips, browser support |
-| `style.css` | Section and cards (both containers), titles with `clamp(… cqi …)`                     |
-| `script.js` | Controls, readouts, code output, tour + info icons                                    |
+| `style.css`                | Section and cards (both containers), titles with `clamp(… cqi …)`                     |
+| `script.js`                | Controls, readouts, code output, tour + info icons                                    |
 
 Specs: [docs/specs](docs/specs/README.md).

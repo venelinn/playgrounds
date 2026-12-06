@@ -22,28 +22,27 @@
   /* the logo's gradient: page titles and the home wordmark */
   --title-gradient: linear-gradient(90deg, #22d3ee, #8b5cf6, #db2777);
 
-  /* Spacing scale (Tailwind-like steps of 4px, with half steps). Use these for gap, padding, margin, inset. */
-  --spacing-0-5: 0.125rem; /* 2px */
+  /* Spacing scale: steps of 4px (the rules from the Spacing playground). Use these for gap, padding, margin, inset.
+     2px is the one exception: hairline nudges (outline offsets, tiny chip padding), never a gap between things.
+     `pnpm lint` runs scripts/check-spacing.mjs, which flags anything off this scale. */
+  --spacing-0-5: 0.125rem; /* 2px, hairline only */
   --spacing-1: 0.25rem; /* 4px */
-  --spacing-1-5: 0.375rem; /* 6px */
   --spacing-2: 0.5rem; /* 8px */
-  --spacing-2-5: 0.625rem; /* 10px */
   --spacing-3: 0.75rem; /* 12px */
-  --spacing-3-5: 0.875rem; /* 14px */
   --spacing-4: 1rem; /* 16px */
-  --spacing-4-5: 1.125rem; /* 18px */
   --spacing-5: 1.25rem; /* 20px */
-  --spacing-5-5: 1.375rem; /* 22px */
   --spacing-6: 1.5rem; /* 24px */
-  --spacing-6-5: 1.625rem; /* 26px */
   --spacing-7: 1.75rem; /* 28px */
-  --spacing-7-5: 1.875rem; /* 30px */
   --spacing-8: 2rem; /* 32px */
-  --spacing-8-5: 2.125rem; /* 34px */
   --spacing-10: 2.5rem; /* 40px */
   --spacing-12: 3rem; /* 48px */
   --spacing-14: 3.75rem; /* 60px */
   --spacing-18: 4.5rem; /* 72px */
+
+  /* Three roles: small inside a group, bigger between things, biggest between groups */
+  --space-tight: var(--spacing-2); /* 8px: label to field, icon to text, items in a group */
+  --space-default: var(--spacing-4); /* 16px: between fields and cards, card padding */
+  --space-section: var(--spacing-8); /* 32px: between sections and groups */
 
   /* Text on photos and colour fills that look the same in both themes */
   --on-image: #ffffff;
@@ -125,7 +124,9 @@
 /* --type(): any other combination, written the same way as the roles. Custom functions are in
    Chrome 139+ and Safari 27.3+ (not Firefox yet), so use it as a swap with the closest role as the default:
      font: var(--_font, var(--type-title-lg));
-     @supports at-rule(@function) { --_font: --type(var(--text-2xl), 800, 1.1); } */
+     @supports (font: --type(1rem)) { --_font: --type(var(--text-2xl), 800, 1.1); }
+   The check calls the function rather than at-rule(@function): same answer in every browser (a custom function
+   call is accepted while parsing, like var()), and Biome can read it. */
 @function --type(
   --size <length>,
   --weight <number>: 400,
@@ -154,8 +155,8 @@ body {
   /* Public: --page-align. Default: the panel sits in the middle of a short page.
      start: pinned to the top, so it doesn't move when its height changes (home page filters). */
   align-content: var(--page-align, normal);
-  gap: var(--spacing-4);
-  padding: clamp(var(--spacing-4), 3vw, var(--spacing-8));
+  gap: var(--space-default);
+  padding: clamp(var(--space-default), 3vw, var(--space-section));
   font-family: var(--font-ui);
   color: var(--text);
   background: var(--bg);
@@ -276,7 +277,7 @@ body {
   margin-inline-end: var(--app-aside, 0px);
   display: grid;
   grid-template-columns: minmax(0, 1fr); /* the panel's width wins: content can't widen it */
-  gap: var(--app-gap, var(--spacing-3-5));
+  gap: var(--app-gap, var(--space-default));
   padding: var(--app-padding, clamp(var(--spacing-4), 3vw, var(--spacing-7)));
   border-radius: 20px;
   background: var(--panel);
@@ -450,14 +451,14 @@ body {
   font: var(--type-note);
   text-align: center;
 
-  @supports at-rule(@function) {
+  @supports (font: --type(1rem)) {
     --_notice-display: none;
   }
 }
 
 .app__intro {
   max-width: var(--_intro-width, 90ch);
-  margin: var(--_intro-margin, calc(var(--spacing-1-5) * -1) auto var(--spacing-1));
+  margin: var(--_intro-margin, calc(var(--spacing-2) * -1) auto var(--spacing-1));
   text-align: var(--_intro-align, center);
   font: var(--type-body);
   color: var(--text-muted);
@@ -482,10 +483,10 @@ body {
 
 .app__actions {
   position: var(--_actions-position, absolute);
-  inset-block-start: clamp(var(--spacing-3), 2.5vw, var(--spacing-5-5));
-  inset-inline-end: clamp(var(--spacing-3), 2.5vw, var(--spacing-5-5));
+  inset-block-start: clamp(var(--spacing-3), 2.5vw, var(--spacing-6));
+  inset-inline-end: clamp(var(--spacing-3), 2.5vw, var(--spacing-6));
   display: flex;
-  gap: var(--spacing-1-5);
+  gap: var(--spacing-2);
 }
 
 /* Round icon buttons, built like the Optical Pills playground's "Icon only" pill: the icon is one
@@ -577,7 +578,7 @@ body {
 
   &::after {
     --_tip-py: var(--spacing-1);
-    --_tip-px: var(--spacing-2-5);
+    --_tip-px: var(--spacing-2);
     --_tip-pill: calc(var(--_tip-py) + 0.5lh); /* half the bubble's height */
 
     content: attr(aria-label);
@@ -660,9 +661,9 @@ body {
 
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-1-5);
+  gap: var(--spacing-2);
   block-size: var(--action-size);
-  padding-inline: var(--spacing-2-5) var(--spacing-3-5);
+  padding-inline: var(--spacing-2) var(--spacing-4);
   border-radius: 999px;
   background: var(--_back-bg);
   box-shadow: inset 0 0 0 1px var(--line);
@@ -683,8 +684,8 @@ body {
   display: grid;
   grid-template-columns: var(--_hero-columns);
   align-items: end;
-  gap: var(--spacing-4) var(--spacing-8);
-  margin-bottom: var(--spacing-4);
+  gap: var(--space-default) var(--space-section);
+  margin-bottom: var(--space-default);
 
   @media (width < 760px) {
     --_hero-columns: minmax(0, 1fr);
@@ -700,7 +701,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-2) var(--spacing-3-5);
+  gap: var(--space-tight) var(--space-default);
 }
 
 .app__icon--back {

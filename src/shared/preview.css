@@ -9,7 +9,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr); /* the box's width wins: long words and the bar can't widen it */
   gap: var(--spacing-2);
-  padding: var(--spacing-3-5) var(--spacing-4-5) var(--spacing-12);
+  padding: var(--spacing-4) var(--spacing-4) var(--spacing-12);
   border: 1px solid transparent;
   border-radius: 16px;
   /* layers: soft glow from the top, dot grid, card fill, gradient border */
@@ -43,7 +43,7 @@
 .preview__bar {
   display: flex;
   align-items: center;
-  gap: var(--spacing-2-5);
+  gap: var(--spacing-2);
 }
 
 .preview__input {

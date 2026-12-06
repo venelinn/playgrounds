@@ -16,11 +16,11 @@ A carousel where the browser does the swiping: a row of slides with CSS scroll s
 
 ## Files
 
-| File           | What it does                                                              |
-| -------------- | ------------------------------------------------------------------------- |
-| `src/pages/scroll-carousel.astro`    | Note, controls, the carousel markup, output, "what to add" list           |
-| `carousel.css` | The carousel's CSS (what "Copy with carousel CSS" copies, via `?raw`)     |
-| `style.css`    | The page around it and the demo slides                                    |
-| `script.js`    | Arrows / dots / counter, controls, CSS and HTML output, tour + info icons |
+| File                              | What it does                                                              |
+| --------------------------------- | ------------------------------------------------------------------------- |
+| `src/pages/scroll-carousel.astro` | Note, controls, the carousel markup, output, "what to add" list           |
+| `carousel.css`                    | The carousel's CSS (what "Copy with carousel CSS" copies, via `?raw`)     |
+| `style.css`                       | The page around it and the demo slides                                    |
+| `script.js`                       | Arrows / dots / counter, controls, CSS and HTML output, tour + info icons |
 
 Specs: [docs/specs](docs/specs/README.md).

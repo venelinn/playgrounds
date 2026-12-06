@@ -115,7 +115,7 @@
   translate: 0 calc(-50% - var(--spacing-1));
   z-index: 1;
   display: var(--_state-display, none);
-  gap: var(--spacing-1-5);
+  gap: var(--spacing-2);
   padding: var(--spacing-0-5) var(--spacing-2);
   border-radius: 999px;
   background: var(--card);
@@ -166,7 +166,7 @@
 
 .trip__details {
   flex-wrap: wrap;
-  gap: var(--spacing-1-5);
+  gap: var(--spacing-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -203,7 +203,6 @@
   border-radius: 8px;
   background: var(--_button-bg, transparent);
   color: var(--_button-color, var(--text));
-  font: inherit;
   font: var(--type-label);
   cursor: pointer;
 

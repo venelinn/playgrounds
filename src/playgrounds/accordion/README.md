@@ -25,7 +25,7 @@ keyboard works, find-in-page finds closed text, and items with the same `name` k
 
 | File                                | What it does                                                                                   |
 | ----------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `src/pages/accordion.astro`                         | Controls, the accordion, code cards, Good to know, the In the wild examples                    |
+| `src/pages/accordion.astro`         | Controls, the accordion, code cards, Good to know, the In the wild examples                    |
 | `../../shared/accordion-native.css` | The component's CSS (`AccordionNative.module.scss` as plain nested CSS), self-contained        |
 | `style.css`                         | Sets the component's public variables to the playground's look; controls layout                |
 | `script.js`                         | Single / multiple (`name`), not-collapsible, variables, expand all, status, CSS / HTML / React |

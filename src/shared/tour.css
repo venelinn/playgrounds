@@ -18,19 +18,19 @@
     font: var(--_font, var(--type-title));
     color: var(--text);
 
-    @supports at-rule(@function) {
+    @supports (font: --type(1rem)) {
       --_font: --type(var(--text-base), 600, normal);
     }
   }
 
   & .driver-popover-description {
-    margin-block-start: var(--spacing-1-5);
+    margin-block-start: var(--spacing-2);
     font: var(--type-body);
     color: var(--text-muted);
   }
 
   & .driver-popover-footer {
-    margin-block-start: var(--spacing-3-5);
+    margin-block-start: var(--spacing-4);
   }
 
   & .driver-popover-progress-text {

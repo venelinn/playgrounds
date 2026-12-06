@@ -49,8 +49,8 @@
 
 .info--corner {
   position: absolute;
-  inset-block-start: var(--spacing-2-5);
-  inset-inline-end: var(--spacing-2-5);
+  inset-block-start: var(--spacing-2);
+  inset-inline-end: var(--spacing-2);
   margin: 0;
 }
 
@@ -62,7 +62,7 @@
   gap: var(--spacing-0-5);
   max-width: min(260px, calc(100vw - 32px));
   margin: var(--_tip-margin, 0);
-  padding: var(--spacing-2-5) var(--spacing-3);
+  padding: var(--spacing-2) var(--spacing-3);
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--field);
@@ -85,10 +85,10 @@
       bottom span-right,
       top span-right;
     inset: auto;
-    --_tip-margin: var(--spacing-1-5);
+    --_tip-margin: var(--spacing-2);
   }
 
-  @supports at-rule(@function) {
+  @supports (font: --type(1rem)) {
     --_font: --type(var(--text-sm), 400, 1.45);
   }
 }

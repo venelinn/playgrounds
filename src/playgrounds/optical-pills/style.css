@@ -82,7 +82,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--spacing-1-5);
+  gap: var(--spacing-2);
   min-block-size: var(--spacing-6);
   margin: 0;
   padding: 0;
@@ -137,13 +137,13 @@
     --_ring-display: block;
     --_guides:
       repeating-linear-gradient(0deg, var(--_hatch) 0 1px, transparent 1px 4px) left top / var(--guide-start, 0px) 100%
-        no-repeat,
+      no-repeat,
       repeating-linear-gradient(0deg, var(--_hatch) 0 1px, transparent 1px 4px) right top / var(--guide-end, 0px) 100%
-        no-repeat,
+      no-repeat,
       repeating-linear-gradient(180deg, var(--accent2) 0 3px, transparent 3px 6px) left var(--cut-start, -9px) top 0 /
-        1px 100% no-repeat,
+      1px 100% no-repeat,
       repeating-linear-gradient(180deg, var(--accent2) 0 3px, transparent 3px 6px) right var(--cut-end, -9px) top 0 /
-        1px 100% no-repeat;
+      1px 100% no-repeat;
   }
 
   &:focus-visible {

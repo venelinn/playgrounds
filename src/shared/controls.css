@@ -13,13 +13,13 @@
 .controls {
   display: grid;
   grid-template-columns: var(--controls-columns, repeat(auto-fit, minmax(min(100%, var(--controls-min, 140px)), 1fr)));
-  gap: var(--spacing-2-5);
+  gap: var(--space-tight);
 }
 
 .control {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--control-gap, var(--spacing-2));
+  gap: var(--control-gap, var(--space-tight));
   align-content: var(--control-align, start);
   padding: var(--spacing-3);
   border-radius: 12px;
@@ -30,7 +30,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-1-5);
+  gap: var(--spacing-2);
 }
 
 .control__label {
@@ -56,7 +56,7 @@
 
 .control__number {
   width: 3.25rem;
-  padding: var(--spacing-0-5) var(--spacing-0-5) var(--spacing-0-5) var(--spacing-1-5);
+  padding: var(--spacing-0-5) var(--spacing-0-5) var(--spacing-0-5) var(--spacing-2);
   border: 0;
   background: transparent;
   color: var(--text);
@@ -74,7 +74,7 @@
 }
 
 .control__unit {
-  padding-inline-end: var(--spacing-1-5);
+  padding-inline-end: var(--spacing-2);
   font: var(--type-code);
   color: var(--text-muted);
 }
@@ -89,7 +89,7 @@
   --_input-border: var(--line);
 
   width: 100%;
-  padding: var(--spacing-1) var(--spacing-1-5);
+  padding: var(--spacing-1) var(--spacing-2);
   border: 1px solid var(--_input-border);
   border-radius: 6px;
   background: var(--field);
@@ -119,10 +119,10 @@
 
 .card {
   display: grid;
-  gap: var(--spacing-2);
+  gap: var(--space-tight);
   align-content: start;
   min-width: 0;
-  padding: var(--spacing-3-5) var(--_card-padding-end, var(--spacing-3-5)) var(--spacing-3-5) var(--spacing-3-5);
+  padding: var(--space-default) var(--_card-padding-end, var(--space-default)) var(--space-default) var(--space-default);
   border-radius: 10px;
   background: var(--card);
   font-size: var(--text-md);
@@ -178,10 +178,11 @@
   inline-size: 1lh;
   block-size: 1lh;
   background: currentColor;
-  mask: var(
-    --_copy-icon,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='14' height='14' rx='2'/%3E%3Cpath d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/%3E%3C/svg%3E")
-  )
+  mask:
+    var(
+      --_copy-icon,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='14' height='14' rx='2'/%3E%3Cpath d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/%3E%3C/svg%3E")
+    )
     center / 80% no-repeat;
 }
 
@@ -191,7 +192,7 @@
   color: var(--accent);
   font: var(--_font, var(--type-mono));
 
-  @supports at-rule(@function) {
+  @supports (font: --type(1rem)) {
     --_font: --type(var(--text-xs), 400, 1.6, var(--font-mono));
   }
 }
@@ -222,7 +223,7 @@
   --_option-outline: transparent;
 
   position: relative;
-  padding: var(--spacing-0-5) var(--spacing-2-5);
+  padding: var(--spacing-0-5) var(--spacing-2);
   border-radius: 999px;
   outline: 2px solid var(--_option-outline);
   outline-offset: 2px;
@@ -231,7 +232,7 @@
   font: var(--_font, var(--type-label));
   cursor: pointer;
 
-  @supports at-rule(@function) {
+  @supports (font: --type(1rem)) {
     --_font: --type(var(--text-xs), 600, 1.5);
   }
 
@@ -304,7 +305,7 @@
   display: grid;
   gap: var(--spacing-2);
   margin: 0;
-  padding-inline-start: var(--spacing-4-5);
+  padding-inline-start: var(--spacing-4);
   font: var(--type-note);
 
   & strong {
@@ -330,7 +331,7 @@
   --_row-display: grid;
   --_row-justify: normal;
   --_row-gap: var(--spacing-0-5);
-  --_row-padding: var(--spacing-1-5);
+  --_row-padding: var(--spacing-2);
   --_label-size: 0.75rem;
   --_value-size: 0.8rem;
   --_value-align: start;
@@ -390,5 +391,5 @@
 .compare {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--compare-card-min, 300px)), 1fr));
-  gap: var(--spacing-2-5);
+  gap: var(--spacing-2);
 }

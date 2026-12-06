@@ -56,8 +56,8 @@
   position: absolute;
   inset-block-start: 50%;
   inset-inline-start: calc(var(--value) * 1%);
-  inline-size: var(--spacing-4-5);
-  block-size: var(--spacing-4-5);
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
   border: 3px solid var(--card);
   border-radius: 50%;
   background: var(--text);
@@ -66,7 +66,7 @@
 
 .line__label {
   position: absolute;
-  inset-block-start: calc(100% + var(--spacing-1-5));
+  inset-block-start: calc(100% + var(--spacing-2));
   inset-inline-start: calc(var(--_at) * 1%);
   color: var(--text-muted);
   font: var(--type-note);
@@ -177,7 +177,7 @@
 }
 
 .use__done {
-  padding: var(--spacing-1-5) var(--spacing-3);
+  padding: var(--spacing-2) var(--spacing-3);
   border-radius: 999px;
   background: var(--min);
   color: var(--on-accent);

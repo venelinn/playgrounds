@@ -950,7 +950,10 @@
     // The gaps light up in their role's colour; then only the "between" ones stay bright
     card.layer.style.setProperty("--band", tween(t, ROLES_AT, 0.5));
     const dim = tween(t, 24.3, 0.5);
-    for (const m of card.items) m.el.style.setProperty("--_dim", m.role === "section" ? 1 : 1 - 0.6 * dim), m.band.style.setProperty("--_dim", m.role === "section" ? 1 : 1 - 0.75 * dim);
+    for (const m of card.items) {
+      m.el.style.setProperty("--_dim", m.role === "section" ? 1 : 1 - 0.6 * dim);
+      m.band.style.setProperty("--_dim", m.role === "section" ? 1 : 1 - 0.75 * dim);
+    }
     const onScale = measure(card, t >= ROLES_AT - 0.1 ? "roles" : "check");
     const all = onScale === card.items.length;
     count.textContent = `${all ? "✓" : "✗"} ${onScale} of ${card.items.length} gaps on the scale`;

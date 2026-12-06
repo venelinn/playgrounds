@@ -15,11 +15,11 @@ Part of [CSS Playgrounds](../../../README.md).
 
 ## Files
 
-| File        | What it does                                                                                                           |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------- |
+| File                       | What it does                                                                                                           |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `src/pages/progress.astro` | Controls, stage, cards, and the In the wild examples (each example's CSS is written once and used as `<style>` + code) |
-| `style.css` | `--p` (registered) and the stage: number line, the six tiles                                                           |
-| `script.js` | Sets `--value` / `--from` / `--to`, writes the summary and the CSS card, tour                                          |
+| `style.css`                | `--p` (registered) and the stage: number line, the six tiles                                                           |
+| `script.js`                | Sets `--value` / `--from` / `--to`, writes the summary and the CSS card, tour                                          |
 
 Shared: `shared/wild.css` + `shared/wild.js` (the In the wild section: layout, example sliders, Copy).
 

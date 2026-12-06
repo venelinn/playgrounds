@@ -23,10 +23,10 @@ Part of [CSS Playgrounds](../../../README.md).
 
 ## Files
 
-| File        | What it does                                                                        |
-| ----------- | ----------------------------------------------------------------------------------- |
+| File                                | What it does                                                                        |
+| ----------------------------------- | ----------------------------------------------------------------------------------- |
 | `src/pages/container-queries.astro` | Controls, the demo page (the same card seven times), tips, browser support          |
-| `style.css` | The page-level layout of the demo and the card's look; no card layout               |
-| `script.js` | Writes the card's CSS into `<style id="live-css">` and the CSS card, readouts, tour |
+| `style.css`                         | The page-level layout of the demo and the card's look; no card layout               |
+| `script.js`                         | Writes the card's CSS into `<style id="live-css">` and the CSS card, readouts, tour |
 
 Specs: [docs/specs](docs/specs/README.md).

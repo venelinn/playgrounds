@@ -66,13 +66,13 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   align-content: start;
-  gap: var(--spacing-3-5);
+  gap: var(--spacing-4);
 }
 
 .sidebar {
   display: grid;
   align-content: start;
-  gap: var(--spacing-2-5);
+  gap: var(--spacing-2);
   padding: var(--spacing-3);
   border-radius: 12px;
   background: --transparent(var(--text), 4%);

@@ -23,7 +23,7 @@ Cards in a row rarely have the same amount of content, so their titles, text and
 
 | File                                             | What it does                                                          |
 | ------------------------------------------------ | --------------------------------------------------------------------- |
-| `src/pages/subgrid.astro`                                      | Controls, card demo, explanation and code, form demo, browser support |
+| `src/pages/subgrid.astro`                        | Controls, card demo, explanation and code, form demo, browser support |
 | `style.css`                                      | Subgrid cards, editable text, form                                    |
 | `script.js`                                      | Cards, controls, live checks, CSS/React output, tour                  |
 | `../../shared/grid.css`, `../../shared/frame.js` | The component's grid CSS and the resizable frame, shared with Grid    |

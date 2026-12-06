@@ -67,7 +67,7 @@
 /* Pointer to the Subgrid playground */
 .grid-note {
   margin: 0;
-  padding: var(--spacing-2-5) var(--spacing-3-5);
+  padding: var(--spacing-2) var(--spacing-4);
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--card);

@@ -2,8 +2,8 @@
 
 .compat {
   display: grid;
-  gap: var(--spacing-2-5);
-  padding: var(--spacing-3-5);
+  gap: var(--space-tight);
+  padding: var(--space-default);
   border-radius: 10px;
   background: var(--card);
 }
@@ -18,7 +18,7 @@
 .compat__list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-2-5);
+  gap: var(--space-tight);
 }
 
 .compat__feature {
@@ -75,7 +75,7 @@
 .compat__you {
   --_you-color: var(--max);
 
-  margin-inline-start: var(--spacing-1-5);
+  margin-inline-start: var(--spacing-2);
   color: var(--_you-color);
   font-weight: 600;
   white-space: nowrap;
@@ -88,7 +88,7 @@
 .compat__browsers {
   display: grid;
   grid-template-columns: repeat(var(--_browser-cols, 3), minmax(0, 1fr));
-  gap: var(--spacing-1-5);
+  gap: var(--spacing-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -103,7 +103,7 @@
 
   display: grid;
   gap: var(--spacing-0-5);
-  padding: var(--spacing-1-5) var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-2);
   border-radius: 6px;
   background: --transparent(var(--_browser-color), 10%);
 
@@ -118,8 +118,8 @@
   --compat-ok: var(--_req-color, var(--min));
 
   display: grid;
-  gap: var(--spacing-1-5);
-  padding: var(--spacing-2-5);
+  gap: var(--spacing-2);
+  padding: var(--spacing-2);
   border: 1px solid --transparent(var(--_req-color, var(--line)), 45%);
   border-radius: 8px;
   background: --transparent(var(--_req-color, transparent), 7%);
@@ -152,7 +152,7 @@
   color: var(--_browser-color);
   font: var(--_font, var(--type-mono));
 
-  @supports at-rule(@function) {
+  @supports (font: --type(1rem)) {
     --_font: --type(var(--text-md), 600, normal, var(--font-mono));
   }
 }
@@ -186,7 +186,7 @@
 
 .compat__extra {
   margin: 0;
-  padding: var(--spacing-1-5) var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-2);
   border-radius: 6px;
   background: var(--warning-bg);
   color: var(--warning-text);
@@ -198,9 +198,9 @@
 
 .refs {
   display: grid;
-  gap: var(--spacing-2-5);
+  gap: var(--spacing-2);
   margin-block-start: var(--spacing-2);
-  padding: var(--spacing-3-5);
+  padding: var(--spacing-4);
   border-radius: 10px;
   background: var(--card);
 }
@@ -222,7 +222,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--spacing-1) var(--spacing-2-5);
+  gap: var(--spacing-1) var(--spacing-2);
   font-size: var(--text-md);
 }
 

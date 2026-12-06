@@ -2,7 +2,8 @@
 
 .home {
   /* the play triangle of the video chip and filter */
-  --play-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 7.5v9l7-4.5z'/%3E%3C/svg%3E")
+  --play-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 7.5v9l7-4.5z'/%3E%3C/svg%3E")
     center / 100% no-repeat;
 
   /* 1100px on laptops, grows with big screens (75% of the width), up to 1600px:
@@ -45,7 +46,7 @@
   font: var(--_font, var(--type-mono));
   letter-spacing: 0.2em;
 
-  @supports at-rule(@function) {
+  @supports (font: --type(1rem)) {
     --_font: --type(var(--text-base), 600, 1, var(--font-mono));
   }
 }
@@ -57,7 +58,7 @@
   font: var(--_font, 800 3rem / 1.2 var(--font-ui));
   letter-spacing: -0.03em;
 
-  @supports at-rule(@function) {
+  @supports (font: --type(1rem)) {
     --_font: --type(clamp(2.5rem, 6.5vw, 3.5rem), 800, 1.2);
   }
 }
@@ -112,8 +113,8 @@ body:has(.home) {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-1-5);
-  padding: var(--spacing-1-5) var(--spacing-3-5);
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-4);
   border-radius: 999px;
   outline: 2px solid var(--_filter-outline);
   outline-offset: 2px;
@@ -340,7 +341,7 @@ body:has(.home) {
   display: flex;
   align-items: var(--_preview-align, center);
   justify-content: var(--_preview-justify, center);
-  gap: var(--_preview-gap, var(--spacing-2-5));
+  gap: var(--_preview-gap, var(--spacing-2));
   height: 140px;
   padding: var(--_preview-padding, var(--spacing-5));
   border-block-end: 1px solid var(--line);
@@ -351,7 +352,7 @@ body:has(.home) {
 
 .tile__preview--bottom {
   --_preview-align: flex-end;
-  --_preview-gap: var(--spacing-3-5);
+  --_preview-gap: var(--spacing-4);
 }
 
 .tile__preview--start {
@@ -364,12 +365,12 @@ body:has(.home) {
 }
 
 .tile__name {
-  padding: var(--spacing-4) var(--spacing-4-5) var(--spacing-1-5);
+  padding: var(--spacing-4) var(--spacing-4) var(--spacing-2);
   font: var(--type-title-lg);
 }
 
 .tile__text {
-  padding-inline: var(--spacing-4-5);
+  padding-inline: var(--spacing-4);
   font: var(--type-body);
   color: var(--text-muted);
 }
@@ -379,16 +380,16 @@ body:has(.home) {
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-3);
-  padding: var(--spacing-3) var(--spacing-4-5) var(--spacing-4-5);
+  padding: var(--spacing-3) var(--spacing-4) var(--spacing-4);
 }
 
 .tile__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-1-5);
+  gap: var(--spacing-2);
 
   & code {
-    padding: var(--spacing-0-5) var(--spacing-1-5);
+    padding: var(--spacing-0-5) var(--spacing-2);
     border: 1px solid var(--line);
     border-radius: 999px;
     color: var(--accent);
@@ -472,12 +473,12 @@ body:has(.home) {
   inset-block-start: var(--spacing-3);
   inset-inline-end: var(--spacing-3);
   display: flex;
-  gap: var(--spacing-1-5);
+  gap: var(--spacing-2);
 }
 
 /* "New" on the playgrounds added lately (isNew in src/pages/index.astro): amber, so it doesn't read as a selected filter */
 .tile__badge {
-  padding: var(--spacing-0-5) var(--spacing-2-5);
+  padding: var(--spacing-0-5) var(--spacing-2);
   border-radius: 999px;
   background: var(--pref);
   box-shadow: 0 4px 12px -4px var(--shadow);
@@ -494,8 +495,8 @@ body:has(.home) {
 .tile__video {
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-1-5);
-  padding: var(--spacing-0-5) var(--spacing-2-5) var(--spacing-0-5) var(--spacing-0-5);
+  gap: var(--spacing-2);
+  padding: var(--spacing-0-5) var(--spacing-2) var(--spacing-0-5) var(--spacing-0-5);
   border-radius: 999px;
   background: var(--field);
   box-shadow:
@@ -529,8 +530,8 @@ body:has(.home) {
   inset-inline-start: var(--spacing-3);
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-1-5);
-  padding: var(--spacing-0-5) var(--spacing-2-5);
+  gap: var(--spacing-2);
+  padding: var(--spacing-0-5) var(--spacing-2);
   border-radius: 999px;
   background: var(--warning-bg);
   color: var(--warning-text);
@@ -539,8 +540,8 @@ body:has(.home) {
   /* a small warning dot */
   &::before {
     content: "";
-    inline-size: var(--spacing-1-5);
-    block-size: var(--spacing-1-5);
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
     border-radius: 50%;
     background: currentColor;
   }
@@ -628,9 +629,9 @@ body:has(.home) {
 .mini {
   display: grid;
   grid-template-rows: 30px 1fr 8px;
-  gap: var(--spacing-1-5);
+  gap: var(--spacing-2);
   width: 56px;
-  padding: var(--spacing-1-5);
+  padding: var(--spacing-2);
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--field);
@@ -667,7 +668,7 @@ body:has(.home) {
 .pop-mini {
   display: grid;
   justify-items: center;
-  gap: var(--spacing-1-5);
+  gap: var(--spacing-2);
 }
 
 .pop-mini__button {
@@ -734,9 +735,9 @@ body:has(.home) {
 .space-mini {
   display: grid;
   grid-template-columns: var(--_space-columns, minmax(0, 1fr));
-  gap: var(--spacing-1-5);
+  gap: var(--spacing-2);
   width: var(--_space-width, 64px);
-  padding: var(--spacing-1-5);
+  padding: var(--spacing-2);
   border-radius: 6px;
   background: var(--field);
   outline: 1px dashed --transparent(var(--accent), 70%);
@@ -786,8 +787,8 @@ body:has(.home) {
 
 .sq-side {
   display: grid;
-  gap: var(--spacing-1-5);
-  padding: var(--spacing-1-5);
+  gap: var(--spacing-2);
+  padding: var(--spacing-2);
   border-radius: 8px;
   background: --transparent(var(--text), 5%);
 }
@@ -796,7 +797,7 @@ body:has(.home) {
 .sq-mini {
   display: grid;
   grid-template-columns: var(--_mini-columns, 18px 44px);
-  gap: var(--spacing-0-5) var(--spacing-1-5);
+  gap: var(--spacing-0-5) var(--spacing-2);
   padding: var(--_mini-padding, var(--spacing-1));
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -805,7 +806,7 @@ body:has(.home) {
 
 .sq-mini--big {
   --_mini-columns: 90px;
-  --_mini-padding: var(--spacing-1-5);
+  --_mini-padding: var(--spacing-2);
   --_mini-img-rows: auto;
   --_mini-img-height: 44px;
   --_mini-img-bg: linear-gradient(
@@ -845,7 +846,7 @@ body:has(.home) {
 
 .sc-mini__track {
   display: flex;
-  gap: var(--spacing-1-5);
+  gap: var(--spacing-2);
 }
 
 .sc-mini__slide {
@@ -924,12 +925,12 @@ body:has(.home) {
 .pill-mini {
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-2-5);
+  gap: var(--spacing-2);
   padding: var(--spacing-2) var(--spacing-5) var(--spacing-2) var(--spacing-2);
   border-radius: 999px;
   background:
     repeating-linear-gradient(0deg, --transparent(var(--accent2), 70%) 0 1px, transparent 1px 4px) right /
-      var(--spacing-5) 100% no-repeat,
+    var(--spacing-5) 100% no-repeat,
     color-mix(in srgb, var(--text) 9%, var(--card));
   box-shadow: inset 0 0 0 1px --transparent(var(--text), 12%);
   font-size: var(--text-lg);
@@ -961,7 +962,7 @@ body:has(.home) {
 }
 
 .progress-mini__fill {
-  block-size: var(--spacing-2-5);
+  block-size: 0.625rem;
   border-radius: 999px;
   background:
     linear-gradient(90deg, var(--accent), var(--min)) 0 / 60% 100% no-repeat,
@@ -972,7 +973,7 @@ body:has(.home) {
   color: var(--accent);
   font: var(--_font, var(--type-mono));
 
-  @supports at-rule(@function) {
+  @supports (font: --type(1rem)) {
     --_font: --type(var(--text-lg), 600, 1, var(--font-mono));
   }
 }
@@ -1049,7 +1050,7 @@ body:has(.home) {
 }
 
 .colour-mini__tint {
-  padding: var(--spacing-0-5) var(--spacing-2-5);
+  padding: var(--spacing-0-5) var(--spacing-2);
   border: 1px solid alpha(from var(--_c) / 40%);
   border-radius: 999px;
   background: alpha(from var(--_c) / 12%);
@@ -1064,7 +1065,7 @@ body:has(.home) {
   text-decoration-inset: 0.3em;
   font: var(--_font, var(--type-title-lg));
 
-  @supports at-rule(@function) {
+  @supports (font: --type(1rem)) {
     --_font: --type(var(--text-2xl), 700, 1.4);
   }
 }
@@ -1094,7 +1095,7 @@ body:has(.home) {
 
 .accordion-mini__body {
   block-size: var(--spacing-5);
-  margin-block: var(--spacing-1-5);
+  margin-block: var(--spacing-2);
   border-radius: 4px;
   background: --transparent(var(--text), 10%);
 }
@@ -1123,8 +1124,8 @@ body:has(.home) {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  gap: var(--spacing-1-5);
-  padding-inline-start: 120px;
+  gap: var(--spacing-2);
+  padding-inline-start: 120px; /* spacing: ok: lines the gap up with the drawing above */
   color: var(--min);
   font: var(--type-code);
   font-weight: 700;

@@ -33,12 +33,32 @@ await tab.goto(pathToFileURL(page).href + (landscape ? "?format=landscape" : "")
 await tab.evaluate(() => document.fonts.ready);
 await tab.waitForTimeout(300);
 
-const ffmpeg = spawn("ffmpeg", [
-  "-y", "-loglevel", "error",
-  "-f", "image2pipe", "-framerate", fps, "-i", "-",
-  "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
-  out,
-], { stdio: ["pipe", "inherit", "inherit"] });
+const ffmpeg = spawn(
+  "ffmpeg",
+  [
+    "-y",
+    "-loglevel",
+    "error",
+    "-f",
+    "image2pipe",
+    "-framerate",
+    fps,
+    "-i",
+    "-",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "slow",
+    "-crf",
+    "18",
+    "-pix_fmt",
+    "yuv420p",
+    "-movflags",
+    "+faststart",
+    out,
+  ],
+  { stdio: ["pipe", "inherit", "inherit"] },
+);
 
 const frames = Math.round(Number(seconds) * Number(fps));
 const frame = tab.locator("#frame");

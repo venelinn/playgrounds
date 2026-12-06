@@ -6,8 +6,8 @@ Plain HTML, CSS and JavaScript. The pages are [Astro](https://astro.build/) comp
 
 ## Playgrounds
 
-| Playground                                                 | What it shows                                                                                                                                  | Docs                                                                                                        |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Playground                                             | What it shows                                                                                                                                  | Docs                                                                                                                    |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | [Clamp](src/pages/clamp.astro)                         | Fluid type with `clamp(min, preferred, max)`: sizes, fonts, graph, CSS output                                                                  | [README](src/playgrounds/clamp/README.md) · [specs](src/playgrounds/clamp/docs/specs/README.md)                         |
 | [Siblings](src/pages/siblings.astro)                   | `sibling-index()` and `sibling-count()`: cards that pick their own color, number and animation delay                                           | [README](src/playgrounds/siblings/README.md) · [specs](src/playgrounds/siblings/docs/specs/README.md)                   |
 | [Grid](src/pages/grid.astro)                           | Up to N columns that drop when too narrow, no breakpoints; cells as containers. Based on our component library's `Row` / `Cell`                | [README](src/playgrounds/grid/README.md) · [specs](src/playgrounds/grid/docs/specs/README.md)                           |
@@ -24,12 +24,12 @@ Plain HTML, CSS and JavaScript. The pages are [Astro](https://astro.build/) comp
 | [Colour](src/pages/colour.astro)                       | One colour variable drives a component: `contrast-color()` for readable text, `alpha()` for tints; contrast ratio, status colours, user labels | [README](src/playgrounds/colour/README.md) · [specs](src/playgrounds/colour/docs/specs/README.md)                       |
 | [Underlines](src/pages/underlines.astro)               | `text-decoration-inset` + thickness, offset, skip-ink: underlines shorter or longer than the text, grow from the middle                        | [README](src/playgrounds/underlines/README.md) · [specs](src/playgrounds/underlines/docs/specs/README.md)               |
 | [Accordion](src/pages/accordion.astro)                 | Our `AccordionNative` on plain `<details>`: one open at a time with `name`, opening animation, `--accordion-*` variables, HTML / React code    | [README](src/playgrounds/accordion/README.md) · [specs](src/playgrounds/accordion/docs/specs/README.md)                 |
-| [Spacing](src/pages/spacing.astro)                     | Three named gaps on an 8px scale, measured like a design tool: `gap` over margins, `round()` onto the grid, `text-box` trim around text    | [README](src/playgrounds/spacing/README.md) · [specs](src/playgrounds/spacing/docs/specs/README.md)                     |
+| [Spacing](src/pages/spacing.astro)                     | Three named gaps on an 8px scale, measured like a design tool: `gap` over margins, `round()` onto the grid, `text-box` trim around text        | [README](src/playgrounds/spacing/README.md) · [specs](src/playgrounds/spacing/docs/specs/README.md)                     |
 
 **Brands** (their own section on the index page): one page per design system, its type scale as `clamp()`.
 
-| Brand                                                   | What it shows                                                                          | Docs                                 |
-| ------------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------ |
+| Brand                                               | What it shows                                                                          | Docs                                       |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------ |
 | [WestJet Vacations](src/pages/brands/westjet.astro) | Every WestJet text style as `clamp()`, a resizable preview, the scale as CSS variables | [README](src/playgrounds/brands/README.md) |
 
 The [index page](src/pages/index.astro) links to all of them. What's planned next, and what waits for browsers to catch up: [docs/css-features-roadmap.md](docs/css-features-roadmap.md).

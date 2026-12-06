@@ -38,7 +38,7 @@
 
 .cq-section__readout {
   justify-self: start;
-  margin-block-end: var(--spacing-2-5);
+  margin-block-end: var(--spacing-2);
   padding: var(--spacing-0-5) var(--spacing-2);
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -65,8 +65,8 @@
   container-type: inline-size;
   display: grid;
   align-content: start;
-  gap: var(--spacing-2-5);
-  padding: var(--spacing-3-5);
+  gap: var(--spacing-2);
+  padding: var(--spacing-4);
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--field);

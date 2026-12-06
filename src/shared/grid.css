@@ -9,7 +9,7 @@
 .stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr); /* so the frame's 100% is the stage's width, not its own */
-  gap: var(--spacing-3-5);
+  gap: var(--spacing-4);
   padding: var(--spacing-4);
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -62,15 +62,15 @@
 
   display: grid;
   grid-template-columns: var(
-    --_grid-template-columns,
-    repeat(
-      auto-fill,
-      minmax(
-        max(var(--_min-column-width), calc((100% - (var(--_grid-cols) - 1) * var(--_grid-gap)) / var(--_grid-cols))),
-        1fr
+      --_grid-template-columns,
+      repeat(
+        auto-fill,
+        minmax(
+          max(var(--_min-column-width), calc((100% - (var(--_grid-cols) - 1) * var(--_grid-gap)) / var(--_grid-cols))),
+          1fr
+        )
       )
-    )
-  );
+    );
   gap: var(--_grid-gap);
 
   &[data-containers="false"] {

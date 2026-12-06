@@ -26,10 +26,10 @@ Usually a card's variant is a class on the card (`.deal--compact`), added to eve
 
 ## Files
 
-| File        | What it does                                                                             |
-| ----------- | ---------------------------------------------------------------------------------------- |
+| File                            | What it does                                                                             |
+| ------------------------------- | ---------------------------------------------------------------------------------------- |
 | `src/pages/style-queries.astro` | Controls, the resizable page (main area + sidebar, same card HTML), CSS, tips, support   |
-| `style.css` | The look only: colors, borders, badges. How the cards change is in the generated CSS     |
-| `script.js` | Builds the CSS from the controls into `<style id="live-css">` and the CSS card, readouts |
+| `style.css`                     | The look only: colors, borders, badges. How the cards change is in the generated CSS     |
+| `script.js`                     | Builds the CSS from the controls into `<style id="live-css">` and the CSS card, readouts |
 
 Specs: [docs/specs](docs/specs/README.md).

@@ -31,7 +31,7 @@
   position: relative;
   display: grid;
   gap: var(--spacing-0-5);
-  padding: var(--spacing-2) var(--spacing-2-5);
+  padding: var(--spacing-2) var(--spacing-2);
   border: 1px solid var(--_pick-border);
   border-radius: 10px;
   background: var(--card);
@@ -60,7 +60,7 @@
   color: var(--_pick-name);
   font: var(--_font, var(--type-mono));
 
-  @supports at-rule(@function) {
+  @supports (font: --type(1rem)) {
     --_font: --type(var(--text-sm), 700, normal, var(--font-mono));
   }
 }
@@ -120,7 +120,7 @@
 .corners__label {
   font: var(--_font, var(--type-title));
 
-  @supports at-rule(@function) {
+  @supports (font: --type(1rem)) {
     --_font: --type(var(--text-lg), 700, normal, var(--font-mono));
   }
 }

@@ -11,7 +11,7 @@
 
   display: grid;
   grid-template-columns: var(--_groups);
-  gap: var(--spacing-2-5) var(--spacing-4);
+  gap: var(--space-tight) var(--space-default);
 
   @media (width >= 900px) {
     --_groups: repeat(2, minmax(0, 1fr));
@@ -21,7 +21,7 @@
 /* A switch on a slim row of its own, under the sliders (a group can set --_switch-span: auto to keep it in line) */
 .group__switch {
   grid-column: var(--_switch-span, 1 / -1);
-  padding: var(--spacing-2-5) var(--spacing-3);
+  padding: var(--spacing-2) var(--spacing-3);
   border-radius: 12px;
   background: var(--card);
 }
@@ -45,9 +45,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--spacing-1) var(--spacing-2-5);
+  gap: var(--spacing-1) var(--spacing-2);
   /* the same height with or without an "i" icon, so titles of groups side by side line up */
-  min-block-size: var(--spacing-4-5);
+  min-block-size: 1.125rem;
   padding: 0;
   font-size: var(--text-sm);
   font-weight: 700;
@@ -77,7 +77,7 @@
 .choices {
   display: grid;
   grid-template-columns: repeat(var(--_choices, 3), minmax(0, 1fr));
-  gap: var(--spacing-2-5);
+  gap: var(--spacing-2);
 }
 
 .choices--two {
@@ -121,7 +121,7 @@
   font: var(--_font, var(--type-mono));
   white-space: nowrap; /* keeps an "i" icon on the same line */
 
-  @supports at-rule(@function) {
+  @supports (font: --type(1rem)) {
     --_font: --type(var(--text-md), 700, normal, var(--font-mono));
   }
 }

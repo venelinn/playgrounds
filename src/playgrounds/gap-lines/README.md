@@ -17,10 +17,10 @@ Part of [CSS Playgrounds](../../../README.md).
 
 ## Files
 
-| File        | What it does                                                                                    |
-| ----------- | ----------------------------------------------------------------------------------------------- |
+| File                        | What it does                                                                                    |
+| --------------------------- | ----------------------------------------------------------------------------------------------- |
 | `src/pages/gap-lines.astro` | Controls (sliders + selects), the grid, cards, In the wild examples, the "Chrome only" note     |
-| `style.css` | The demo grid: every `rule-*` property reads a variable from the script; the note's `@supports` |
-| `script.js` | Sets the variables on `.lines`, writes the CSS card, tour                                       |
+| `style.css`                 | The demo grid: every `rule-*` property reads a variable from the script; the note's `@supports` |
+| `script.js`                 | Sets the variables on `.lines`, writes the CSS card, tour                                       |
 
 Specs: [docs/specs](docs/specs/README.md).

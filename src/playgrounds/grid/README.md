@@ -36,11 +36,11 @@ The even share stops the grid from going over `cols` columns; the min width make
 
 ## Files
 
-| File            | What it does                                                   |
-| --------------- | -------------------------------------------------------------- |
-| `src/pages/grid.astro`     | Markup: controls, the resizable demo, outputs, browser support |
-| `style.css`     | The grid (same CSS as the component), cell content, layout     |
-| `script.js`     | Controls, resizing, cells, readouts, CSS/React output          |
-| `../../shared/` | Tokens, panel, controls, theme toggle and the support panel    |
+| File                   | What it does                                                   |
+| ---------------------- | -------------------------------------------------------------- |
+| `src/pages/grid.astro` | Markup: controls, the resizable demo, outputs, browser support |
+| `style.css`            | The grid (same CSS as the component), cell content, layout     |
+| `script.js`            | Controls, resizing, cells, readouts, CSS/React output          |
+| `../../shared/`        | Tokens, panel, controls, theme toggle and the support panel    |
 
 Specs: [docs/specs](docs/specs/README.md).
