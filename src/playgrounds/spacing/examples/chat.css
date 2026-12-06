@@ -1,0 +1,98 @@
+/* three named gaps */
+.chat {
+  --space-tight: 8px;
+  --space-default: 16px;
+  --space-section: 32px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: light-dark(#0f172a, #f1f5f9);
+  font:
+    15px / 1.4 system-ui,
+    sans-serif;
+}
+
+.chat__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-default);
+  padding-block: var(--space-default);
+}
+
+.chat__row + .chat__row {
+  border-top: 1px solid light-dark(#e2e8f0, #334155);
+}
+
+.chat__avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: light-dark(#e0e7ff, #312e81);
+  color: light-dark(#3730a3, #c7d2fe);
+  font-weight: 700;
+}
+
+.chat__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  min-width: 0;
+  gap: var(--space-tight);
+}
+
+.chat__top,
+.chat__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-tight);
+}
+
+.chat__name {
+  font-weight: 600;
+}
+
+.chat__time,
+.chat__text {
+  color: light-dark(#64748b, #94a3b8);
+  font-size: 13px;
+}
+
+.chat__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* the count sits in the middle of its pill: trim cuts the space above the
+   digits and below the baseline. Browsers without text-box skip that line,
+   and line-height: 1 keeps the pill close to the same size. */
+.chat__badge {
+  flex: none;
+  min-width: 24px;
+  padding: var(--space-tight);
+  border-radius: 99px;
+  background: light-dark(#4f46e5, #818cf8);
+  color: light-dark(#ffffff, #1e1b4b);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-box: trim-both cap alphabetic;
+}
+
+.chat__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

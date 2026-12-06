@@ -1098,3 +1098,43 @@ body:has(.home) {
   border-radius: 4px;
   background: --transparent(var(--text), 10%);
 }
+
+/* Spacing tile: three blocks, the gaps between them measured (8 inside, 24 between) */
+.spacing-mini {
+  display: grid;
+  grid-template-columns: 160px auto;
+  grid-template-rows: 16px 8px 16px 24px 16px;
+  column-gap: var(--spacing-2);
+}
+
+.spacing-mini__block {
+  grid-column: 1;
+  inline-size: var(--_block-size, 100%);
+  border-radius: 4px;
+  background: --transparent(var(--text), 14%);
+}
+
+.spacing-mini__block--short {
+  --_block-size: 62%;
+}
+
+/* The gap's row: a line with end ticks across it, and its size */
+.spacing-mini__gap {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1-5);
+  padding-inline-start: 120px;
+  color: var(--min);
+  font: var(--type-code);
+  font-weight: 700;
+  line-height: 1;
+
+  &::before {
+    content: "";
+    align-self: stretch;
+    inline-size: 7px;
+    border-block: 1px solid var(--min);
+    background: linear-gradient(var(--min), var(--min)) center / 1px 100% no-repeat;
+  }
+}

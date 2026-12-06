@@ -1,0 +1,481 @@
+/* Spacing playground. Tokens, panel, controls, groups and stage come from ../shared/; "In the wild" from
+   shared/wild.css (each example brings its own CSS, in examples/).
+
+   The script sets on .space-demo: --base, --space-tight, --space-default, --space-section (px), and
+   data-snap, data-trim, data-grid. Every gap in the demo comes from those three roles. With data-snap="false"
+   the --off-* values below take over: the odd gaps people guess when there's no system.
+   The script also measures the real gaps and draws the labels (.measure) in .measures. */
+
+.spacing-playground {
+  --app-width: 1200px;
+}
+
+/* ---------- Controls ---------- */
+
+.group--roles {
+  grid-column: 1 / -1;
+}
+
+.checks {
+  display: grid;
+  gap: var(--spacing-2);
+}
+
+/* Quiet second half of a switch's label */
+.switch__hint {
+  color: var(--text-muted);
+}
+
+/* The three roles: a name, what it's for, and the steps of the scale as a row of pills */
+.roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--spacing-2-5);
+  opacity: var(--_roles-opacity, 1);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 0.2s;
+  }
+}
+
+/* Snap off: the roles don't apply, so they fade */
+.group--roles:disabled {
+  --_roles-opacity: 0.45;
+  --_step-cursor: not-allowed;
+}
+
+.role {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-2-5);
+  padding: var(--spacing-3);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.role__head {
+  display: grid;
+  gap: var(--spacing-0-5);
+}
+
+.role__name {
+  font: var(--type-heading);
+}
+
+.role__text {
+  color: var(--text-muted);
+  font: var(--type-note);
+}
+
+.role__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-1);
+}
+
+.role__step {
+  --_step-bg: transparent;
+  --_step-line: var(--line);
+  --_step-color: var(--text-muted);
+  --_step-outline: transparent;
+
+  position: relative;
+  display: var(--_step-display, inline-grid);
+  place-items: center;
+  min-inline-size: var(--spacing-8);
+  block-size: var(--spacing-8);
+  padding-inline: var(--spacing-1);
+  border: 1px solid var(--_step-line);
+  border-radius: 8px;
+  outline: 2px solid var(--_step-outline);
+  outline-offset: 2px;
+  background: var(--_step-bg);
+  color: var(--_step-color);
+  font: var(--type-mono);
+  cursor: var(--_step-cursor, pointer);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      color 0.15s,
+      background-color 0.15s,
+      border-color 0.15s;
+  }
+
+  &:hover {
+    --_step-color: var(--text);
+    --_step-line: var(--text-muted);
+  }
+
+  &:has(:checked) {
+    --_step-bg: var(--accent);
+    --_step-line: var(--accent);
+    --_step-color: var(--on-accent);
+  }
+
+  &:has(:focus-visible) {
+    --_step-outline: var(--accent);
+  }
+
+  /* not on the current scale (8px base: 12, 20, 40) */
+  &[hidden] {
+    --_step-display: none;
+  }
+}
+
+/* The radio covers its pill: invisible, but clickable and focusable */
+.role__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+/* ---------- Stage ---------- */
+
+.demo-note {
+  max-width: 80ch;
+  margin: 0;
+  color: var(--text-muted);
+  font: var(--type-note);
+}
+
+.key {
+  color: var(--_key-color);
+  font-weight: 700;
+}
+
+.key--ok {
+  --_key-color: var(--min);
+}
+
+.key--off {
+  --_key-color: var(--max);
+}
+
+/* The two cards side by side from 900px; the form gets more room */
+.space-demo {
+  --_text-box: normal;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--_demo-columns, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--spacing-6);
+  padding-block: var(--spacing-2);
+
+  @media (width >= 900px) {
+    --_demo-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  &[data-trim="true"] {
+    --_text-box: trim-both cap alphabetic;
+  }
+
+  /* The grid, every --base pixels from each card's inner edge, and a tint on every text box */
+  &[data-grid="true"] {
+    --_grid:
+      repeating-linear-gradient(
+        to right,
+        color-mix(in srgb, var(--accent) 22%, transparent) 0 1px,
+        transparent 1px var(--base)
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--accent) 22%, transparent) 0 1px,
+        transparent 1px var(--base)
+      );
+    --_text-fill: color-mix(in srgb, var(--accent2) 16%, transparent);
+  }
+
+  /* No system: every gap is its own guess */
+  &[data-snap="false"] {
+    --off-card-pad: 22px;
+    --off-card-gap: 19px;
+    --off-head: 5px;
+    --off-group: 13px;
+    --off-row: 15px;
+    --off-field: 7px;
+    --off-cta: 13px;
+    --off-stats-pad: 19px;
+    --off-stats-gap: 22px;
+    --off-stats-head: 7px;
+    --off-tiles: 13px;
+    --off-tile: 5px;
+    --off-tile-pad: 15px;
+    --off-chip: 5px;
+  }
+}
+
+/* Every piece of text in the demo: trimmed to the capitals and the baseline when the switch is on */
+.demo-text {
+  margin: 0;
+  background: var(--_text-fill, none);
+  text-box: var(--_text-box);
+}
+
+/* Added by the script at the start and end of each [data-ink] text: one cap high, standing on the baseline */
+.ink-probe {
+  display: inline-block;
+  inline-size: 0;
+  block-size: 1cap;
+  vertical-align: baseline;
+}
+
+/* Padding: 1.5 × default, rounded up onto the grid with round() (default 16 → 24) */
+.demo-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  padding: var(--_card-pad);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--field);
+  box-shadow: 0 1px 2px var(--shadow);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--_grid, none);
+    pointer-events: none;
+  }
+}
+
+/* ---------- The booking card ---------- */
+
+.booking {
+  --_card-pad: var(--off-card-pad, round(up, var(--space-default) * 1.5, var(--base)));
+
+  gap: var(--off-card-gap, var(--space-section));
+}
+
+.booking__head {
+  display: grid;
+  gap: var(--off-head, var(--space-tight));
+}
+
+.booking__title {
+  font: var(--type-title-lg);
+}
+
+.booking__sub {
+  color: var(--text-muted);
+  font: var(--type-body);
+}
+
+.booking__group {
+  display: grid;
+  gap: var(--off-group, var(--space-default));
+}
+
+.booking__legend {
+  font: var(--type-heading);
+}
+
+.booking__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--off-row, var(--space-default));
+}
+
+.demo-field {
+  display: grid;
+  gap: var(--off-field, var(--space-tight));
+  min-width: 0;
+}
+
+.demo-field__label {
+  color: var(--text-muted);
+  font: var(--type-label);
+}
+
+.demo-field__input {
+  --_input-line: var(--line);
+
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: var(--space-tight) calc(var(--space-tight) * 1.5);
+  border: 1px solid var(--_input-line);
+  border-radius: 8px;
+  outline: 0;
+  background: var(--card);
+  color: var(--text);
+  font: var(--type-body);
+
+  &:focus-visible {
+    --_input-line: var(--accent);
+  }
+}
+
+.booking__cta {
+  --_cta-bg: var(--accent);
+
+  padding: var(--off-cta, var(--space-default));
+  border: 0;
+  border-radius: 10px;
+  background: var(--_cta-bg);
+  color: var(--on-accent);
+  font: var(--type-title);
+  cursor: pointer;
+
+  &:hover {
+    --_cta-bg: color-mix(in srgb, var(--accent) 85%, var(--text));
+  }
+}
+
+.booking__cta-text {
+  display: block;
+}
+
+/* ---------- The stats card ---------- */
+
+.insights {
+  --_card-pad: var(--off-stats-pad, round(up, var(--space-default) * 1.5, var(--base)));
+
+  gap: var(--off-stats-gap, var(--space-section));
+}
+
+.insights__head {
+  display: grid;
+  gap: var(--off-stats-head, var(--space-tight));
+}
+
+.insights__title {
+  font: var(--type-title-lg);
+}
+
+.insights__sub {
+  color: var(--text-muted);
+  font: var(--type-body);
+}
+
+.insights__tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--off-tiles, var(--space-default));
+}
+
+.insights__tile {
+  display: grid;
+  gap: var(--off-tile, var(--space-tight));
+  padding: var(--off-tile-pad, var(--space-default));
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.insights__label {
+  color: var(--text-muted);
+  font: var(--type-label);
+}
+
+.insights__number {
+  font: var(--_font, var(--type-title-lg));
+
+  @supports at-rule(@function) {
+    --_font: --type(var(--text-2xl), 700, 1.2);
+  }
+}
+
+.insights__chip {
+  justify-self: start;
+  padding: var(--off-chip, var(--space-tight)) var(--space-default);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--min) 16%, transparent);
+  color: var(--min);
+  font: var(--type-label);
+}
+
+/* ---------- Measurements: a line across each gap, its size in a label ---------- */
+
+.measures {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* The script sets --x, --y (from the top left of .space-demo) and --size; data-axis="y" spans a gap
+   top to bottom, "x" left to right; data-ok="true" when the size is on the scale. */
+.measure {
+  --_c: var(--max);
+  --_w: 1px;
+  --_h: var(--size);
+  --_tick-w: 7px;
+  --_tick-h: 1px;
+  --_tick-x: -3px;
+  --_tick-y: 0;
+  --_label-x: 5px;
+  --_label-y: 50%;
+  --_label-shift: 0 -50%;
+
+  position: absolute;
+  inset-inline-start: var(--x);
+  inset-block-start: var(--y);
+  display: var(--_measure-display, block);
+  inline-size: var(--_w);
+  block-size: var(--_h);
+  background: var(--_c);
+
+  &[data-axis="x"] {
+    --_w: var(--size);
+    --_h: 1px;
+    --_tick-w: 1px;
+    --_tick-h: 7px;
+    --_tick-x: 0;
+    --_tick-y: -3px;
+    --_label-x: 50%;
+    --_label-y: 50%;
+    --_label-shift: -50% -50%;
+  }
+
+  /* label on the left of the line */
+  &[data-side="start"] {
+    --_label-x: 0;
+    --_label-shift: calc(-100% - 2px) -50%;
+  }
+
+  &[data-ok="true"] {
+    --_c: var(--min);
+  }
+
+  &[hidden] {
+    --_measure-display: none;
+  }
+
+  /* the end ticks */
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inline-size: var(--_tick-w);
+    block-size: var(--_tick-h);
+    background: var(--_c);
+  }
+
+  &::before {
+    inset-inline-start: var(--_tick-x);
+    inset-block-start: var(--_tick-y);
+  }
+
+  &::after {
+    inset-inline-end: var(--_tick-x);
+    inset-block-end: var(--_tick-y);
+  }
+}
+
+.measure__label {
+  position: absolute;
+  inset-inline-start: var(--_label-x);
+  inset-block-start: var(--_label-y);
+  translate: var(--_label-shift);
+  padding: 0 var(--spacing-1);
+  border-radius: 4px;
+  background: var(--_c);
+  color: var(--on-accent);
+  font: var(--type-code);
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}

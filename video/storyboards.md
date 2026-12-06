@@ -73,3 +73,19 @@ still really uses `sibling-index()` / `sibling-count()`; only what's shown chang
 | 31.5–36 | Cards that **fan out.** | A stack of five playing cards fans out around the middle one |
 | 36–40.5 | Charts that **fit themselves.** | Six bars grow in, heights by position; a 7th is added and the rest rescale. ✓ The last bar always reaches the top |
 | 41–47 | Design it once. **CSS does the counting.** | End card: wordmark, "Try it: Siblings playground", "For developers: sibling-index() · sibling-count()" |
+
+## Spacing (≈ 45 s, designer-first)
+
+**Chapters:** The problem · The system · Everywhere. Rule: at most one short line of code per scene; captions about
+what you see and design. Measurement labels like a design tool: red when off the scale, green when on it.
+
+| Time | Caption | On screen |
+|---|---|---|
+| 0–5 | Your spacing looks **a bit off.** | A booking card with odd gaps (13, 15, 19, 22): red measurement labels next to each gap. ✗ 0 of 9 gaps on a scale |
+| 5–10 | Nobody can say **why.** | The labels pulse; the gaps are all slightly different. Nothing is broken, it just looks unplanned |
+| 10–16 | Pick **one scale.** | A row of chips appears: 4 · 8 · 16 · 24 · 32 · 48. Each red label snaps to the nearest step, turns green, and the card settles |
+| 16–23 | Then just **three gaps.** | Three named chips: **tight 8** · **default 16** · **section 32**. Every gap in the card lights up in its role's colour: tight inside a group, default between fields, section between groups |
+| 23–29 | Small inside, **big between.** | The card's two groups ("Who's travelling", "When") get outlines: tight inside, section between. The grouping reads at a glance |
+| 29–35 | Padding that **looks even.** | A button: its text box shows extra space above and below the letters (lopsided padding); the text box trims to the letters and the padding looks even. One line: `text-box: trim-both cap alphabetic` |
+| 35–41 | Same three gaps, **every screen.** | A chat, a settings screen and a stats card appear, each with its green labels in the same three colours |
+| 41–45 | Three gaps. **Everything lines up.** | End card: wordmark, "Try it: Spacing playground", small "For developers: gap · round() · text-box" |

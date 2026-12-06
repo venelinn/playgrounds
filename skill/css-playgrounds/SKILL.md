@@ -20,3 +20,4 @@ supported. Generated from the playgrounds' guides (`node scripts/build-skill.mjs
 ## Features
 
 - [Accordion](features/accordion.md): FAQs, filters, booking steps, settings. Anything people scan and open one part at a time.
+- [Spacing](features/spacing.md): Every screen: forms, cards, lists, settings. Anything where things sit next to each other.

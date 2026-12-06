@@ -1,0 +1,49 @@
+/* three named gaps on an 8px scale */
+.kpi {
+  --base: 8px;
+  --space-tight: var(--base);
+  --space-default: calc(var(--base) * 2);
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr));
+  gap: var(--space-default);
+  font:
+    calc(var(--kpi-size, 16) * 1px) / 1.4 system-ui,
+    sans-serif;
+}
+
+.kpi__tile {
+  display: grid;
+  gap: var(--space-tight);
+  /* follows the text size (1.25em), snapped back onto the grid */
+  padding: round(nearest, 1.25em, var(--base));
+  border: 1px solid light-dark(#e2e8f0, #334155);
+  border-radius: 12px;
+  background: light-dark(#ffffff, #1e293b);
+  color: light-dark(#0f172a, #f1f5f9);
+}
+
+.kpi__label {
+  color: light-dark(#64748b, #94a3b8);
+  font-size: 0.8125em;
+  font-weight: 600;
+}
+
+.kpi__value {
+  font-size: 1.75em;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.kpi__change {
+  font-size: 0.8125em;
+  color: var(--trend);
+}
+
+.kpi__change--up {
+  --trend: light-dark(#15803d, #4ade80);
+}
+
+.kpi__change--down {
+  --trend: light-dark(#b91c1c, #f87171);
+}

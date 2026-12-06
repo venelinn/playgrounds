@@ -34,6 +34,7 @@ const tiles = {
   colour: { cats: "colour", added: "2026-12-02", isNew: true, video: true },
   underlines: { cats: "text", added: "2026-12-02", isNew: true, limited: "Not in Safari yet" },
   accordion: { cats: "components", added: "2026-12-02", isNew: true },
+  spacing: { cats: "layout", added: "2026-12-05", isNew: true, video: true },
 };
 const count = (id) => Object.values(tiles).filter((t) => t.cats.split(" ").includes(id)).length;
 // The <li> attributes and the badge for one tile
@@ -320,6 +321,20 @@ const badge = (slug) => {
         <span class="tile__text">Our AccordionNative on plain details and summary: one open at a time with name, an opening animation, and its CSS variables.</span>
         <span class="tile__footer">
           <span class="tile__tags"><code>&lt;details name&gt;</code><code>::details-content</code></span>
+          <span class="tile__arrow" aria-hidden="true">→</span>
+        </span>
+      </a>
+    </li>
+    <li class="home__item" {...item("spacing")}>
+      <a class="tile" href="./spacing/index.html">
+        <Fragment set:html={badge("spacing")} />
+        <span class="tile__preview" aria-hidden="true">
+          <span class="spacing-mini"><span class="spacing-mini__block"></span><span class="spacing-mini__gap">8</span><span class="spacing-mini__block spacing-mini__block--short"></span><span class="spacing-mini__gap spacing-mini__gap--section">24</span><span class="spacing-mini__block"></span></span>
+        </span>
+        <span class="tile__name">Spacing</span>
+        <span class="tile__text">Three named gaps on an 8px scale, measured like a design tool: gap instead of margins, round() to stay on the grid, and text trimmed to its letters.</span>
+        <span class="tile__footer">
+          <span class="tile__tags"><code>gap</code><code>round()</code><code>text-box</code></span>
           <span class="tile__arrow" aria-hidden="true">→</span>
         </span>
       </a>

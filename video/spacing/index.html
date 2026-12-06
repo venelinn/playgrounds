@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=720">
+<title>Spacing for designers · video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400..900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<!--
+  The Spacing video, designer-first: 46 seconds, two formats from one page (portrait 720×1280 and landscape
+  1280×720 with ?format=landscape). No code panels; the one line shown is the text-box trim on the button.
+  The UI really uses what it shows: every gap in the booking card is a real `gap` from a custom property
+  (--g-*), which onTime moves from the odd guesses (5, 7, 11, 13…) to the nearest step of the scale, then to the
+  three named gaps (8 · 16 · 32). The labels are measured from the layout on every frame, like a design tool:
+  red off the scale, green on it, then each role's colour. The button really toggles text-box trim.
+  Open it in Chrome to watch it live (click to replay). video/render.mjs seeks it frame by frame into an MP4.
+-->
+<style>
+  :root {
+    /* The three roles, one colour each */
+    --tight: #22d3ee;
+    --default: #a78bfa;
+    --section: #fbbf24;
+    --bad: #ef4444;
+    --good: #22c55e;
+  }
+
+  /* ───── The stage: the UI centred under the caption ───── */
+  .area {
+    position: absolute;
+    inset: var(--area-inset, 290px 40px 170px);
+    display: grid;
+    place-items: center;
+  }
+
+  .area > * {
+    grid-area: 1 / 1;
+  }
+
+  .stack {
+    display: grid;
+    justify-items: center;
+    gap: var(--stack-gap, 24px);
+  }
+
+  /* A row above the UI; what's in it changes by scene (stacked in one cell) */
+  .tool {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    width: var(--card-w, 640px);
+    min-height: 40px;
+  }
+
+  .tool__slot {
+    display: grid;
+    align-items: center;
+  }
+
+  .tool__slot > * {
+    grid-area: 1 / 1;
+  }
+
+  .tool__wide {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+  }
+
+  .tool .status {
+    position: static;
+    font-size: 16px;
+    padding: 7px 12px;
+  }
+
+  .hint {
+    margin: 0;
+    font: 600 18px / 1.2 "Source Sans 3", sans-serif;
+    color: var(--muted);
+  }
+
+  /* The scale: six steps */
+  .scale {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .scale__name {
+    margin-right: 6px;
+    font: 650 16px / 1 "Source Sans 3", sans-serif;
+    color: var(--muted);
+  }
+
+  .step {
+    display: grid;
+    place-items: center;
+    min-width: 42px;
+    height: 34px;
+    padding-inline: 6px;
+    border: 1px solid #22c55e66;
+    border-radius: 8px;
+    background: #22c55e1a;
+    color: #bbf7d0;
+    font: 700 15px / 1 var(--mono);
+    animation: pop 0.35s cubic-bezier(.3, 1.4, .5, 1) calc(10.3s + var(--n) * 90ms) both;
+  }
+
+  /* The three named gaps */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px 7px 10px;
+    border: 1px solid color-mix(in srgb, var(--_role) 60%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--_role) 16%, transparent);
+    font: 650 17px / 1 "Source Sans 3", sans-serif;
+    color: var(--ink);
+  }
+
+  .chip::before {
+    content: "";
+    width: 12px;
+    aspect-ratio: 1;
+    border-radius: 3px;
+    background: var(--_role);
+  }
+
+  .chip b {
+    font: 700 15px / 1 var(--mono);
+    color: var(--_role);
+  }
+
+  .chip--tight { --_role: var(--tight); }
+  .chip--default { --_role: var(--default); }
+  .chip--section { --_role: var(--section); }
+
+  .legend--intro .chip {
+    animation: pop 0.35s cubic-bezier(.3, 1.4, .5, 1) calc(var(--in) + var(--n) * 150ms) both;
+  }
+
+  /* ───── The booking card: every gap is a real gap from a --g-* value (onTime sets them) ───── */
+  .t {
+    margin: 0;
+    /* measured to the letters: the text box is trimmed to the capitals and the baseline */
+    text-box: trim-both cap alphabetic;
+  }
+
+  .booking {
+    --g-head: 5px;
+    --g-sec: 22px;
+    --g-grp: 13px;
+    --g-field: 7px;
+    --g-groups: 19px;
+    --g-grp2: 11px;
+    --g-row: 15px;
+    --g-cta: 26px;
+
+    position: relative;
+    display: grid;
+    gap: var(--g-sec);
+    width: var(--card-w, 640px);
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--card);
+    box-shadow: 0 24px 60px -30px #000;
+  }
+
+  .b-head {
+    position: relative;
+    display: grid;
+    gap: var(--g-head);
+  }
+
+  .b-title {
+    font: 700 36px / 1.2 "Source Sans 3", sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  .b-sub {
+    font: 500 22px / 1.3 "Source Sans 3", sans-serif;
+    color: var(--muted);
+  }
+
+  .b-body {
+    display: grid;
+    gap: var(--g-cta);
+  }
+
+  .b-groups {
+    display: grid;
+    grid-template-columns: var(--groups-cols, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--g-groups);
+  }
+
+  .b-group {
+    position: relative;
+    display: grid;
+    gap: var(--g-grp);
+  }
+
+  .b-group--when {
+    gap: var(--g-grp2);
+  }
+
+  .b-legend {
+    font: 700 24px / 1.2 "Source Sans 3", sans-serif;
+  }
+
+  .b-field {
+    display: grid;
+    gap: var(--g-field);
+    min-width: 0;
+  }
+
+  .b-label {
+    font: 600 19px / 1.2 "Source Sans 3", sans-serif;
+    color: var(--muted);
+  }
+
+  .b-input {
+    display: flex;
+    align-items: center;
+    height: 52px;
+    padding-inline: 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #10131b;
+    font: 500 21px / 1 "Source Sans 3", sans-serif;
+    white-space: nowrap;
+  }
+
+  .b-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--g-row);
+  }
+
+  .b-cta {
+    display: grid;
+    place-items: center;
+    height: 64px;
+    border-radius: 12px;
+    background: #7c3aed;
+    font: 700 23px / 1 "Source Sans 3", sans-serif;
+  }
+
+  /* "Small inside, big between": each group gets a frame, like a design tool */
+  .b-head::after,
+  .b-group::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 1.5px dashed #93c5fd;
+    border-radius: 8px;
+    pointer-events: none;
+    animation:
+      fade-in 0.45s cubic-bezier(.2, .7, .2, 1) var(--_frame-at, 23.5s) both;
+  }
+
+  .b-group::after { --_frame-at: 23.75s; }
+  .b-group--when::after { --_frame-at: 24s; }
+
+  /* Under the card: how many gaps are on the scale (onTime counts the labels) */
+  .count {
+    min-width: 0;
+  }
+
+  /* ───── Measurements: a line across each gap and its size; built and placed by onTime ───── */
+  .measures {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .m,
+  .m-band {
+    --_c: var(--bad);
+
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+  }
+
+  .m[data-state="ok"],
+  .m-band[data-state="ok"] { --_c: var(--good); }
+  .m[data-state="tight"],
+  .m-band[data-state="tight"] { --_c: var(--tight); }
+  .m[data-state="default"],
+  .m-band[data-state="default"] { --_c: var(--default); }
+  .m[data-state="section"],
+  .m-band[data-state="section"] { --_c: var(--section); }
+
+  .m[hidden],
+  .m-band[hidden] { display: none; }
+
+  /* The gap itself, tinted in its role's colour (--band: 0 → 1 when the roles come in) */
+  .m-band {
+    width: var(--band-w);
+    height: var(--band-h);
+    background: color-mix(in srgb, var(--_c) 28%, transparent);
+    opacity: calc(var(--band, 0) * var(--_dim, 1));
+  }
+
+  /* The line: y spans a gap top to bottom, x left to right */
+  .m {
+    --_lw: 2px;
+    --_lh: var(--size);
+    --_tw: 9px;
+    --_th: 2px;
+    --_tx: -3.5px;
+    --_ty: 0px;
+    --_label-shift: 0 -50%;
+
+    width: var(--_lw);
+    height: var(--_lh);
+    margin-left: -1px;
+    background: var(--_c);
+    opacity: var(--_dim, 1);
+  }
+
+  .m[data-axis="x"] {
+    --_lw: var(--size);
+    --_lh: 2px;
+    --_tw: 2px;
+    --_th: 9px;
+    --_tx: 0px;
+    --_ty: -3.5px;
+    --_label-shift: -50% -50%;
+
+    margin: -1px 0 0;
+  }
+
+  .m[data-side="start"] {
+    --_label-shift: -100% -50%;
+  }
+
+  .m::before,
+  .m::after {
+    content: "";
+    position: absolute;
+    width: var(--_tw);
+    height: var(--_th);
+    background: var(--_c);
+  }
+
+  .m::before { left: var(--_tx); top: var(--_ty); }
+  .m::after { right: var(--_tx); bottom: var(--_ty); }
+
+  .m__label {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    translate: var(--_label-shift);
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--_c);
+    color: #0b0d12;
+    font: 700 16px / 1.15 var(--mono);
+    white-space: nowrap;
+  }
+
+  .m[data-state="off"] .m__label { color: #fff; }
+
+  /* label beside the line (end side: right of it; start side: left of it) */
+  .m .m__label { left: calc(100% + 5px); }
+  .m[data-side="start"] .m__label { left: -5px; }
+  .m[data-axis="x"][data-side="above"] .m__label { top: -5px; translate: -50% -100%; }
+  .m[data-axis="x"] .m__label { left: 50%; }
+
+  /* "Nobody can say why": the labels pulse, one after another */
+  .pulse .m__label {
+    animation:
+      pulse 0.5s ease-in-out calc(5.4s + var(--k) * 110ms),
+      pulse 0.5s ease-in-out calc(7.3s + var(--k) * 110ms);
+  }
+
+  @keyframes pulse { 45% { scale: 1.3; } }
+
+  /* ───── Scene: the button and its text box ───── */
+  .pad-block {
+    display: grid;
+    justify-items: center;
+    gap: 34px;
+  }
+
+  .btn {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 24px 72px;
+    border-radius: 22px;
+    background: #7c3aed;
+    box-shadow: 0 24px 60px -24px #7c3aed99;
+  }
+
+  .btn__text {
+    position: relative;
+    display: block;
+    font: 700 68px / 1.5 "Source Sans 3", sans-serif;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    outline: 1.5px dashed #ffffffb0;
+  }
+
+  .btn.is-trimmed .btn__text {
+    text-box: trim-both cap alphabetic;
+  }
+
+  /* The point where each letter starts (cap height, on the baseline): measured to the letters */
+  .ink {
+    display: inline-block;
+    width: 0;
+    height: 1cap;
+    vertical-align: baseline;
+  }
+
+  .btn__tag {
+    position: absolute;
+    right: -1px;
+    bottom: calc(100% + 4px);
+    font: 600 14px / 1 var(--mono);
+    color: #ffffffc0;
+    white-space: nowrap;
+  }
+
+  .pad-status {
+    display: grid;
+    justify-items: center;
+  }
+
+  .pad-status > * { grid-area: 1 / 1; }
+  .pad-status .status { position: static; font-size: 17px; padding: 7px 13px; }
+
+  .code--one {
+    --code-size: 22px;
+    padding: 16px 26px;
+  }
+
+  .code--one .code__line {
+    margin-inline: -26px;
+    padding-inline: 23px 26px;
+    animation: line-on 0.4s ease-out 31.8s both;
+  }
+
+  @keyframes line-on {
+    from { --_bar: transparent; background: transparent; }
+    to { --_bar: #a78bfa; background: #8b5cf626; border-left-color: #a78bfa; }
+  }
+
+  /* ───── Scene: the same three gaps on other screens (each with its own gaps, measured) ───── */
+  .minis {
+    display: grid;
+    grid-template-columns: var(--minis-cols, 560px);
+    align-items: start;
+    gap: var(--minis-gap, 22px);
+  }
+
+  .mini {
+    --tight-gap: 8px;
+    --default-gap: 16px;
+    --section-gap: 32px;
+
+    position: relative;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+    font: 500 19px / 1.3 "Source Sans 3", sans-serif;
+  }
+
+  .mini--chat { padding-block: 16px; }
+
+  /* Chat */
+  .chat {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chat__row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--default-gap);
+    padding-block: var(--default-gap);
+  }
+
+  .chat__row + .chat__row { border-top: 1px solid var(--line); }
+
+  .chat__avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #312e81;
+    color: #c7d2fe;
+    font: 700 17px / 1 "Source Sans 3", sans-serif;
+  }
+
+  .chat__body {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    gap: var(--tight-gap);
+  }
+
+  .chat__name { font-weight: 700; }
+
+  .chat__text {
+    color: var(--muted);
+    font-size: 17px;
+    white-space: nowrap;
+  }
+
+  .chat__badge {
+    flex: none;
+    min-width: 26px;
+    padding: var(--tight-gap);
+    border-radius: 99px;
+    background: #818cf8;
+    color: #1e1b4b;
+    font: 700 15px / 1 "Source Sans 3", sans-serif;
+    text-align: center;
+    text-box: trim-both cap alphabetic;
+  }
+
+  /* Settings */
+  .prefs {
+    display: grid;
+    gap: var(--section-gap);
+  }
+
+  .prefs__section {
+    display: grid;
+    gap: var(--default-gap);
+  }
+
+  .prefs__heading {
+    color: var(--muted);
+    font: 700 15px / 1.2 "Source Sans 3", sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .prefs__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--default-gap);
+  }
+
+  .prefs__text {
+    display: grid;
+    flex: 1;
+    gap: var(--tight-gap);
+  }
+
+  .prefs__name { font-weight: 700; }
+
+  .prefs__note {
+    color: var(--muted);
+    font-size: 17px;
+  }
+
+  .toggle {
+    flex: none;
+    width: 42px;
+    height: 24px;
+    padding: 4px;
+    border-radius: 99px;
+    background: var(--_track, #475569);
+  }
+
+  .toggle::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    translate: var(--_knob, 0);
+  }
+
+  .toggle--on {
+    --_track: #818cf8;
+    --_knob: 18px;
+  }
+
+  /* Stats */
+  .stats {
+    display: grid;
+    gap: var(--section-gap);
+  }
+
+  .stats__head {
+    display: grid;
+    gap: var(--tight-gap);
+  }
+
+  .stats__title { font: 700 26px / 1.2 "Source Sans 3", sans-serif; }
+
+  .stats__sub {
+    color: var(--muted);
+    font-size: 17px;
+  }
+
+  .stats__tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--default-gap);
+  }
+
+  .stats__tile {
+    display: grid;
+    gap: var(--tight-gap);
+    padding: var(--default-gap);
+    border-radius: 12px;
+    background: #10131b;
+  }
+
+  .stats__label {
+    color: var(--muted);
+    font: 600 16px / 1.2 "Source Sans 3", sans-serif;
+  }
+
+  .stats__number { font: 750 36px / 1.1 "Source Sans 3", sans-serif; }
+
+  .minis .mini {
+    animation: fade-in 0.5s cubic-bezier(.2, .7, .2, 1) calc(35.6s + var(--n) * 300ms) both;
+  }
+
+  /* ───── End ───── */
+  .end__dev {
+    font: 500 16px / 1.3 var(--mono);
+    color: #6b7280;
+  }
+
+  /* ───── Landscape (the kit moves the shared parts) ───── */
+  @container frame (orientation: landscape) {
+    .area { --area-inset: 192px 64px 22px; }
+    .stack { --stack-gap: 18px; }
+    .tool,
+    .booking { --card-w: 900px; }
+    .b-groups { --groups-cols: minmax(0, 1fr) minmax(0, 1fr); }
+    .minis { --minis-cols: repeat(3, 360px); --minis-gap: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+
+  <!-- Chapters -->
+  <div class="chapters out" style="--out: 40.8s">
+    <div class="chapter" style="--at: 0s; --len: 9.7s"><span class="chapter__bar"></span><span class="chapter__label">The problem</span></div>
+    <div class="chapter" style="--at: 9.7s; --len: 25s"><span class="chapter__bar"></span><span class="chapter__label">The system</span></div>
+    <div class="chapter" style="--at: 34.7s; --len: 6.1s"><span class="chapter__bar"></span><span class="chapter__label">Everywhere</span></div>
+  </div>
+
+  <!-- Captions: words come in one by one (--in), the line leaves at --out -->
+  <p class="caption out" style="--in: 0.4s; --out: 4.6s" data-words>Your spacing looks <span class="mark mark--red">a bit off.</span></p>
+  <p class="caption out" style="--in: 4.9s; --out: 9.5s" data-words>Nobody can say <span class="mark mark--red">why.</span></p>
+  <p class="caption out" style="--in: 9.8s; --out: 15.6s" data-words>Pick <span class="mark mark--green">one scale.</span></p>
+  <p class="caption out" style="--in: 15.9s; --out: 22.5s" data-words>Then just <span class="mark mark--violet">three gaps.</span></p>
+  <p class="caption out" style="--in: 22.8s; --out: 28.4s" data-words>Small inside, <span class="mark mark--blue">big between.</span></p>
+  <p class="caption out" style="--in: 28.8s; --out: 34.6s" data-words>Padding that <span class="mark mark--green">looks even.</span></p>
+  <p class="caption out" style="--in: 34.9s; --out: 40.6s" data-words>Same three gaps, <span class="mark mark--violet">every screen.</span></p>
+
+  <!-- Scenes 1–4: the booking card -->
+  <div class="area out" style="--out: 28.5s">
+    <div class="stack in" style="--in: 0.5s">
+      <div class="tool">
+        <div class="tool__slot">
+          <div class="out" style="--out: 9.6s"><p class="hint in" style="--in: 5.3s">Nothing is broken. It just looks unplanned.</p></div>
+          <div class="out" style="--out: 15.6s"><div class="in" style="--in: 10.1s">
+            <div class="scale"><span class="scale__name">Scale</span><span class="step" style="--n: 0">4</span><span class="step" style="--n: 1">8</span><span class="step" style="--n: 2">16</span><span class="step" style="--n: 3">24</span><span class="step" style="--n: 4">32</span><span class="step" style="--n: 5">48</span></div>
+          </div></div>
+        </div>
+        <div class="out" style="--out: 15.6s"><div class="in" style="--in: 1.4s"><span class="status status--bad count" id="count"></span></div></div>
+        <div class="tool__wide in" style="--in: 16s">
+          <div class="legend legend--intro" style="--in: 16s">
+            <span class="chip chip--tight" style="--n: 0">Tight <b>8</b></span>
+            <span class="chip chip--default" style="--n: 1">Default <b>16</b></span>
+            <span class="chip chip--section" style="--n: 2">Section <b>32</b></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking pulse" id="booking">
+        <div class="b-head">
+          <h3 class="t b-title">Lisbon · 5 nights</h3>
+          <p class="t b-sub">Flight and hotel from Toronto</p>
+        </div>
+        <div class="b-body">
+          <div class="b-groups">
+            <div class="b-group" id="b-who">
+              <h4 class="t b-legend" id="who">Who's travelling</h4>
+              <div class="b-field"><span class="t b-label" id="l-name">Full name</span><span class="b-input" id="i-name">Ana Costa</span></div>
+              <div class="b-field"><span class="t b-label" id="l-email">Email</span><span class="b-input">ana@example.com</span></div>
+            </div>
+            <div class="b-group b-group--when" id="b-when">
+              <h4 class="t b-legend" id="when">When</h4>
+              <div class="b-row" id="b-row">
+                <div class="b-field"><span class="t b-label">Leave</span><span class="b-input" id="i-out">Mar 12</span></div>
+                <div class="b-field"><span class="t b-label">Return</span><span class="b-input" id="i-back">Mar 17</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="b-cta" id="cta">Continue to payment</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scene 5: padding that looks even (the one line of code) -->
+  <div class="area out" style="--out: 34.6s">
+    <div class="pad-block in" style="--in: 29.1s">
+      <div class="pad-status">
+        <span class="status status--bad pop out" style="--in: 30s; --out: 31.7s">✗ Extra space above and below the letters</span>
+        <span class="status status--good pop" style="--in: 32.2s">✓ 24 above, 24 below: even</span>
+      </div>
+      <div class="btn" id="btn">
+        <span class="btn__text"><span class="ink"></span>Book now<span class="ink"></span><span class="btn__tag">text box</span></span>
+      </div>
+      <pre class="code code--one in" style="--in: 30.9s"><span class="code__line"><span class="t-prop">text-box</span>: <span class="t-val">trim-both cap alphabetic</span>;</span></pre>
+    </div>
+  </div>
+
+  <!-- Scene 6: the same three gaps on a chat, a settings screen and a stats card -->
+  <div class="area out" style="--out: 40.7s">
+    <div class="stack in" style="--in: 35.1s">
+      <div class="legend">
+        <span class="chip chip--tight">Tight <b>8</b></span>
+        <span class="chip chip--default">Default <b>16</b></span>
+        <span class="chip chip--section">Section <b>32</b></span>
+      </div>
+      <div class="minis">
+        <div class="mini mini--chat" id="chat" style="--n: 0">
+          <ul class="chat">
+            <li class="chat__row" id="c-row"><span class="chat__avatar" id="c-av">AC</span><span class="chat__body" id="c-body"><span class="t chat__name" id="c-name">Ana Costa</span><span class="t chat__text" id="c-text">Ferry at 9. See you!</span></span><span class="chat__badge">2</span></li>
+            <li class="chat__row"><span class="chat__avatar">JL</span><span class="chat__body"><span class="t chat__name">Jonas Lind</span><span class="t chat__text">Hotel is booked</span></span></li>
+          </ul>
+        </div>
+        <div class="mini" id="prefs" style="--n: 1">
+          <div class="prefs">
+            <section class="prefs__section" id="p-alerts">
+              <h4 class="t prefs__heading" id="p-head">Alerts</h4>
+              <div class="prefs__row" id="p-row"><span class="prefs__text"><span class="t prefs__name" id="p-name">Price drops</span><span class="t prefs__note" id="p-note">When a trip gets cheaper</span></span><span class="toggle toggle--on"></span></div>
+            </section>
+            <section class="prefs__section" id="p-privacy">
+              <h4 class="t prefs__heading">Privacy</h4>
+              <div class="prefs__row"><span class="prefs__text"><span class="t prefs__name">Share my trips</span><span class="t prefs__note">Friends see where I'm going</span></span><span class="toggle"></span></div>
+            </section>
+          </div>
+        </div>
+        <div class="mini" id="stats" style="--n: 2">
+          <div class="stats">
+            <div class="stats__head" id="s-head"><h4 class="t stats__title" id="s-title">This month</h4><p class="t stats__sub" id="s-sub">Bookings across all routes</p></div>
+            <div class="stats__tiles" id="s-tiles">
+              <div class="stats__tile" id="s-tile1"><span class="t stats__label" id="s-label">Trips</span><span class="t stats__number" id="s-num">312</span></div>
+              <div class="stats__tile" id="s-tile2"><span class="t stats__label">Rating</span><span class="t stats__number">4.8</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- The end -->
+  <div class="end">
+    <p class="end__line" style="--in: 41s" data-words>Three gaps. <span class="grad">Everything lines up.</span></p>
+    <div class="wordmark in" style="--in: 43.2s"><span class="wordmark__css">{ css }</span><span class="grad">playgrounds</span></div>
+    <div class="end__sub in" style="--in: 43.9s">Try it: Spacing playground</div>
+    <div class="end__dev in" style="--in: 44.4s">For developers: gap · round() · text-box</div>
+  </div>
+</div>
+
+<script src="../kit/kit.js"></script>
+<script>
+  // Everything here depends only on the time t: the gap values, then the labels, measured from the layout that
+  // those values produce (so every number on screen is a real gap, on every frame, forwards or backwards).
+
+  const SCALE = [4, 8, 16, 24, 32, 48];
+  const ROLE_PX = { tight: 8, default: 16, section: 32 };
+  const $ = (id) => document.getElementById(id);
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+  const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
+  const tween = (t, at, dur) => ease(clamp01((t - at) / dur));
+
+  /* ---------- Measuring, like a design tool ---------- */
+
+  // Text with .ink probes is measured to its letters (top of the capitals, the baseline); anything else by its box
+  function edges(el) {
+    const r = el.getBoundingClientRect();
+    const ink = el.querySelectorAll(":scope > .ink");
+    if (!ink.length) return r;
+    return { left: r.left, right: r.right, top: ink[0].getBoundingClientRect().top, bottom: ink[1].getBoundingClientRect().bottom };
+  }
+
+  // A box's inside edge (for padding)
+  function inner(el) {
+    const r = el.getBoundingClientRect();
+    const s = getComputedStyle(el);
+    return {
+      left: r.left + parseFloat(s.borderLeftWidth),
+      right: r.right - parseFloat(s.borderRightWidth),
+      top: r.top + parseFloat(s.borderTopWidth),
+      bottom: r.bottom - parseFloat(s.borderBottomWidth),
+    };
+  }
+
+  // [from, to, kind, role, where, side]. kind: "below", "right", "auto" (below or right, whichever it is),
+  // "top" / "bottom" (padding: from a box to the first / last thing in it). where: how far along the gap the line
+  // sits (0 = start, 1 = end); side: which side of the line its label goes.
+  function measures(root, list) {
+    const layer = Object.assign(document.createElement("div"), { className: "measures" });
+    root.append(layer);
+    const items = list.map(([from, to, kind, role, where = 0.97, side = where > 0.9 ? "start" : "end"], k) => {
+      const band = Object.assign(document.createElement("span"), { className: "m-band" });
+      const el = Object.assign(document.createElement("span"), { className: "m" });
+      const label = Object.assign(document.createElement("span"), { className: "m__label" });
+      el.append(label);
+      el.dataset.side = side;
+      el.style.setProperty("--k", k);
+      layer.append(band, el);
+      const q = (s) => (s.startsWith("#") ? $(s.slice(1)) : root.querySelector(s));
+      return { from: q(from), to: q(to), kind, role, where, el, band, label };
+    });
+    return { root, layer, items };
+  }
+
+  // Places every label; mode "check" (red / green) or "roles" (each role's colour once it's at its value).
+  // Returns how many gaps are on the scale.
+  function measure(set, mode) {
+    const r = set.root.getBoundingClientRect();
+    const k = r.width / set.root.offsetWidth || 1; // in case something scales the UI
+    const ox = r.left + set.root.clientLeft * k;
+    const oy = r.top + set.root.clientTop * k;
+    let onScale = 0;
+    for (const m of set.items) {
+      const padding = m.kind === "top" || m.kind === "bottom";
+      const from = padding ? inner(m.from) : edges(m.from);
+      const to = edges(m.to);
+      let kind = m.kind;
+      if (kind === "auto") kind = to.top >= from.bottom - 0.5 ? "below" : "right";
+      let x, y, size, band;
+      if (kind === "right") {
+        size = to.left - from.right;
+        const top = Math.max(from.top, to.top);
+        const bottom = Math.min(from.bottom, to.bottom);
+        x = from.right;
+        y = top + (bottom - top) * (m.where > 0.9 ? 0.5 : m.where);
+        band = [from.right, top, size, bottom - top];
+      } else {
+        const left = Math.max(from.left, to.left);
+        const right = Math.min(from.right, to.right);
+        x = left + (right - left) * m.where;
+        if (kind === "below") {
+          y = from.bottom;
+          size = to.top - from.bottom;
+        } else if (kind === "top") {
+          y = from.top;
+          size = to.top - from.top;
+        } else {
+          y = to.bottom;
+          size = from.bottom - to.bottom;
+        }
+        band = [left, y, right - left, size];
+      }
+      size /= k;
+      // the colour follows the number on the label
+      const px = Math.round(size);
+      const ok = SCALE.includes(px);
+      if (ok) onScale++;
+      let state = ok ? "ok" : "off";
+      if (mode === "roles" && px === ROLE_PX[m.role]) state = m.role;
+      m.el.hidden = m.band.hidden = size < 0.5;
+      m.el.dataset.axis = kind === "right" ? "x" : "y";
+      m.el.dataset.state = m.band.dataset.state = state;
+      m.el.dataset.role = m.role;
+      m.el.style.setProperty("--x", `${(x - ox) / k}px`);
+      m.el.style.setProperty("--y", `${(y - oy) / k}px`);
+      m.el.style.setProperty("--size", `${size}px`);
+      m.band.style.setProperty("--x", `${(band[0] - ox) / k}px`);
+      m.band.style.setProperty("--y", `${(band[1] - oy) / k}px`);
+      m.band.style.setProperty("--band-w", `${band[2] / k}px`);
+      m.band.style.setProperty("--band-h", `${band[3] / k}px`);
+      m.label.textContent = px;
+    }
+    return onScale;
+  }
+
+  /* ---------- Scenes 1–4: the booking card ---------- */
+
+  const booking = $("booking");
+  const count = $("count");
+
+  // [custom property, the guess, nearest step of the scale, its role's value]
+  const GAPS = [
+    ["--g-head", 5, 4, 8],
+    ["--g-sec", 22, 24, 32],
+    ["--g-grp", 13, 16, 16],
+    ["--g-field", 7, 8, 8],
+    ["--g-groups", 19, 16, 32],
+    ["--g-grp2", 11, 8, 16],
+    ["--g-row", 15, 16, 16],
+    ["--g-cta", 26, 24, 32],
+  ];
+  const SNAP_AT = 11.3;
+  const ROLES_AT = 17.3;
+  const STAGGER = 0.3;
+  const MOVE = 0.7;
+
+  const card = measures(booking, [
+    [".b-title", ".b-sub", "below", "tight"],
+    [".b-head", ".b-groups", "below", "section"],
+    ["#who", "#l-name", "below", "default"],
+    ["#l-name", "#i-name", "below", "tight"],
+    ["#i-name", "#l-email", "below", "default"],
+    // portrait: one under the other; landscape: side by side (its label low, clear of the ones in the groups)
+    ["#b-who", "#b-when", "auto", "section", $("frame").classList.contains("frame--landscape") ? 0.85 : 0.97],
+    ["#when", "#b-row", "below", "default"],
+    ["#i-out", "#i-back", "right", "default"],
+    [".b-groups", "#cta", "below", "section"],
+  ]);
+
+  window.onTime((t) => {
+    GAPS.forEach(([name, guess, step, role], i) => {
+      const snapped = tween(t, SNAP_AT + i * STAGGER, MOVE);
+      const named = tween(t, ROLES_AT + i * STAGGER, MOVE);
+      booking.style.setProperty(name, `${guess + (step - guess) * snapped + (role - step) * named}px`);
+    });
+    // The gaps light up in their role's colour; then only the "between" ones stay bright
+    card.layer.style.setProperty("--band", tween(t, ROLES_AT, 0.5));
+    const dim = tween(t, 24.3, 0.5);
+    for (const m of card.items) m.el.style.setProperty("--_dim", m.role === "section" ? 1 : 1 - 0.6 * dim), m.band.style.setProperty("--_dim", m.role === "section" ? 1 : 1 - 0.75 * dim);
+    const onScale = measure(card, t >= ROLES_AT - 0.1 ? "roles" : "check");
+    const all = onScale === card.items.length;
+    count.textContent = `${all ? "✓" : "✗"} ${onScale} of ${card.items.length} gaps on the scale`;
+    count.classList.toggle("status--good", all);
+    count.classList.toggle("status--bad", !all);
+  });
+
+  /* ---------- Scene 5: the button's padding, measured to the letters ---------- */
+
+  const btn = $("btn");
+  const pad = measures(btn, [
+    ["#btn", ".btn__text", "top", "default", 0, "start"],
+    ["#btn", ".btn__text", "bottom", "default", 0, "start"],
+  ]);
+  window.onTime((t) => {
+    btn.classList.toggle("is-trimmed", t >= 31.8);
+    measure(pad, "check");
+  });
+
+  /* ---------- Scene 6: the same three gaps everywhere ---------- */
+
+  const minis = [
+    measures($("chat"), [
+      ["#c-row", "#c-av", "bottom", "default", 0.5, "end"],
+      ["#c-av", "#c-body", "right", "default", 0, "above"],
+      ["#c-name", "#c-text", "below", "tight", 0.97],
+    ]),
+    measures($("prefs"), [
+      ["#p-head", "#p-row", "below", "default", 0.5, "end"],
+      ["#p-name", "#p-note", "below", "tight", 0.97],
+      ["#p-alerts", "#p-privacy", "below", "section", 0.5, "end"],
+    ]),
+    measures($("stats"), [
+      ["#s-title", "#s-sub", "below", "tight", 0.75, "end"],
+      ["#s-head", "#s-tiles", "below", "section", 0.75, "end"],
+      ["#s-label", "#s-num", "below", "tight", 0.97],
+      ["#s-tile1", "#s-tile2", "right", "default", 0.85],
+    ]),
+  ];
+  for (const set of minis) set.layer.style.setProperty("--band", 1);
+  window.onTime(() => {
+    for (const set of minis) measure(set, "roles");
+  });
+</script>
+</body>
+</html>

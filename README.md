@@ -24,6 +24,7 @@ Plain HTML, CSS and JavaScript. The pages are [Astro](https://astro.build/) comp
 | [Colour](src/pages/colour.astro)                       | One colour variable drives a component: `contrast-color()` for readable text, `alpha()` for tints; contrast ratio, status colours, user labels | [README](src/playgrounds/colour/README.md) · [specs](src/playgrounds/colour/docs/specs/README.md)                       |
 | [Underlines](src/pages/underlines.astro)               | `text-decoration-inset` + thickness, offset, skip-ink: underlines shorter or longer than the text, grow from the middle                        | [README](src/playgrounds/underlines/README.md) · [specs](src/playgrounds/underlines/docs/specs/README.md)               |
 | [Accordion](src/pages/accordion.astro)                 | Our `AccordionNative` on plain `<details>`: one open at a time with `name`, opening animation, `--accordion-*` variables, HTML / React code    | [README](src/playgrounds/accordion/README.md) · [specs](src/playgrounds/accordion/docs/specs/README.md)                 |
+| [Spacing](src/pages/spacing.astro)                     | Three named gaps on an 8px scale, measured like a design tool: `gap` over margins, `round()` onto the grid, `text-box` trim around text    | [README](src/playgrounds/spacing/README.md) · [specs](src/playgrounds/spacing/docs/specs/README.md)                     |
 
 **Brands** (their own section on the index page): one page per design system, its type scale as `clamp()`.
 

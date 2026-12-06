@@ -1,0 +1,91 @@
+/* the same three gaps as the form */
+.prefs {
+  --space-tight: 8px;
+  --space-default: 16px;
+  --space-section: 32px;
+
+  display: grid;
+  gap: var(--space-section);
+  color: light-dark(#0f172a, #f1f5f9);
+  font:
+    15px / 1.4 system-ui,
+    sans-serif;
+}
+
+.prefs__section {
+  display: grid;
+  gap: var(--space-default);
+}
+
+.prefs__heading {
+  margin: 0;
+  color: light-dark(#475569, #94a3b8);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.prefs__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-default);
+  cursor: pointer;
+}
+
+.prefs__text {
+  display: grid;
+  gap: var(--space-tight);
+}
+
+.prefs__name {
+  font-weight: 600;
+}
+
+.prefs__note {
+  color: light-dark(#64748b, #94a3b8);
+  font-size: 13px;
+}
+
+/* a switch from a checkbox */
+.prefs__toggle {
+  appearance: none;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  border-radius: 99px;
+  background: var(--track, light-dark(#cbd5e1, #475569));
+  cursor: pointer;
+}
+
+.prefs__toggle::before {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 4px;
+  border-radius: 50%;
+  background: #ffffff;
+  translate: var(--knob, 0);
+}
+
+.prefs__toggle:checked {
+  --track: light-dark(#4f46e5, #818cf8);
+  --knob: 16px;
+}
+
+.prefs__toggle:focus-visible {
+  outline: 2px solid light-dark(#4f46e5, #818cf8);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .prefs__toggle,
+  .prefs__toggle::before {
+    transition:
+      background-color 0.2s,
+      translate 0.2s;
+  }
+}

@@ -355,6 +355,44 @@
         safari_ios: { version: "16.4" },
       },
     },
+    // Saved 2026-12-05 (Spacing)
+    "text-box": {
+      name: "text-box",
+      baseline: { status: "limited" },
+      browser_implementations: {
+        chrome: { version: "133" },
+        edge: { version: "133" },
+        safari: { version: "18.2" },
+        chrome_android: { version: "133" },
+        safari_ios: { version: "18.2" },
+      },
+    },
+    "round-mod-rem": {
+      name: "round(), mod(), and rem()",
+      baseline: { status: "widely", low_date: "2024-05-17", high_date: "2026-11-17" },
+      browser_implementations: {
+        chrome: { version: "125" },
+        edge: { version: "125" },
+        firefox: { version: "118" },
+        safari: { version: "17.2" },
+        chrome_android: { version: "125" },
+        firefox_android: { version: "118" },
+        safari_ios: { version: "17.2" },
+      },
+    },
+    "flexbox-gap": {
+      name: "Flexbox gap",
+      baseline: { status: "widely", low_date: "2021-04-26", high_date: "2023-10-26" },
+      browser_implementations: {
+        chrome: { version: "84" },
+        edge: { version: "84" },
+        firefox: { version: "63" },
+        safari: { version: "14.1" },
+        chrome_android: { version: "84" },
+        firefox_android: { version: "63" },
+        safari_ios: { version: "14.5" },
+      },
+    },
   };
 
   const BROWSERS = [
@@ -450,6 +488,16 @@
       const ok = getComputedStyle(parent.firstChild).getPropertyValue("--compat-hit").trim() === "yes";
       parent.remove();
       document.adoptedStyleSheets = document.adoptedStyleSheets.filter((s) => s !== sheet);
+      return ok;
+    },
+    // CSS.supports("gap") is true for grid alone: lay out two boxes in a flex row and measure the gap.
+    "flexbox-gap": () => {
+      const flex = document.createElement("div");
+      flex.style.cssText = "display: flex; flex-direction: column; row-gap: 1px; position: absolute";
+      flex.append(document.createElement("div"), document.createElement("div"));
+      document.body.append(flex);
+      const ok = flex.scrollHeight === 1;
+      flex.remove();
       return ok;
     },
     "popover-hint": () => {

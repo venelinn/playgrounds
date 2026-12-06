@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!**/.fallow", "!**/pnpm-lock.yaml", "!**/skill"]
+    "includes": ["**", "!**/.fallow", "!**/pnpm-lock.yaml", "!**/skill", "!**/guide.md"]
   },
   "formatter": {
     "enabled": true,

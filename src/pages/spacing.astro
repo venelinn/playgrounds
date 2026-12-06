@@ -1,0 +1,345 @@
+---
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
+import WildExample from "../components/WildExample.astro";
+import WildSection from "../components/WildSection.astro";
+import Playground from "../layouts/Playground.astro";
+import chat from "../playgrounds/spacing/examples/chat.css?raw";
+import formLook from "../playgrounds/spacing/examples/form-look.css?raw";
+import formSpacing from "../playgrounds/spacing/examples/form-spacing.css?raw";
+import kpi from "../playgrounds/spacing/examples/kpi.css?raw";
+import prefs from "../playgrounds/spacing/examples/prefs.css?raw";
+import portrait from "../shared/videos/spacing.mp4?url";
+import poster from "../shared/videos/spacing-landscape.jpg?url";
+import landscape from "../shared/videos/spacing-landscape.mp4?url";
+import "../shared/controls.css";
+import "../shared/compat.css";
+import "../shared/tour.css";
+import "../shared/info.css";
+import "../shared/groups.css";
+import "../shared/grid.css";
+import "../shared/wild.css";
+import "../shared/video.css";
+import "../playgrounds/spacing/style.css";
+
+// The three roles: name, what it's for, its start value. The choices are every step of the 4px scale;
+// the script hides the ones that aren't on the 8px scale while the base unit is 8.
+const roles = [
+  ["tight", "Tight", "inside a group: label and field, title and subtitle", 8],
+  ["default", "Default", "between fields and cards", 16],
+  ["section", "Section", "between groups", 32],
+];
+const steps = [4, 8, 12, 16, 20, 24, 32, 40, 48];
+
+// "In the wild" data
+const kpis = [
+  ["Bookings", "1,284", "+12% on last month", "up"],
+  ["Cancelled", "37", "−3% on last month", "down"],
+];
+const chats = [
+  ["AC", "Ana Costa", "The ferry leaves at 9, see you at the pier?", "9:41", 2],
+  ["JL", "Jonas Lind", "Sent you the hotel confirmation", "8:02", 0],
+  ["MK", "Mia Kato", "Photos from Sintra! You have to see the castle", "Tue", 5],
+];
+---
+
+<Playground
+  title="Spacing"
+  views
+  video={{ src: landscape, portrait, poster, title: "Spacing in 47 seconds", length: "47 seconds" }}
+  description="A spacing system in CSS: three named gaps from one 8px scale, gap instead of margins, round() to snap any value to the grid, and text-box trim so padding around text looks as even as it is."
+  appClass="spacing-playground"
+  tour
+  nav={[
+    { id: "settings", label: "Settings" },
+    { id: "demo", label: "Measured" },
+    { id: "code", label: "CSS and tips" },
+    { id: "in-the-wild", label: "In the wild" },
+    { id: "browser-support", label: "Browser support" },
+    { id: "reference", label: "Reference" },
+  ]}
+  features={[
+    {
+      feature: "flexbox-gap",
+      label: "gap in flexbox",
+      test: "dom:flexbox-gap",
+      caniuse: "flexbox-gap",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/gap",
+    },
+    {
+      feature: "round-mod-rem",
+      label: "round()",
+      test: "width: round(nearest, 13px, 8px)",
+      note: "Older browsers: write the snapped value first (padding: 24px), then the round() line",
+      caniuse: "css round",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/round",
+    },
+    {
+      feature: "text-box",
+      label: "text-box (trim)",
+      test: "text-box: trim-both cap alphabetic",
+      caniuse: "text-box-trim",
+      note: "An extra: without it the text keeps its usual space above and below, nothing breaks",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-box",
+    },
+  ]}
+  references={[
+    {
+      title: "The 8-Point Grid",
+      url: "https://spec.fm/specifics/8-pt-grid",
+      source: "Bryn Jackson · Spec",
+    },
+    {
+      title: "round()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/round",
+      source: "MDN",
+    },
+    {
+      title: "text-box",
+      url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-box",
+      source: "MDN",
+    },
+    {
+      title: "Trim the space above and below text with text-box",
+      url: "https://developer.chrome.com/blog/css-text-box-trim",
+      source: "Chrome for Developers",
+    },
+  ]}
+>
+  <p class="app__intro" slot="intro">
+    Space is what makes a screen look calm or cluttered. Odd gaps like 13 or 19 pixels look accidental; steps of
+    <strong>8</strong> look planned. A spacing system picks a few named gaps, <strong>tight, default and section</strong>,
+    and uses only those: small gaps inside a group, big gaps between groups. Turn the system off and on below and watch
+    the measurements turn from red to green.
+  </p>
+
+  <ForDesigners slug="spacing" />
+
+  <div class="groups" id="settings">
+    <fieldset class="group group--scale">
+      <legend class="group__title" id="scale-title">Scale <span class="group__hint">every gap is a step of it</span></legend>
+      <div class="choices choices--two">
+        <label class="choice">
+          <input class="choice__input" type="radio" name="base" value="8" checked>
+          <span class="choice__name">8px</span>
+          <span class="choice__text">4, 8, 16, 24, 32, 48</span>
+        </label>
+        <label class="choice">
+          <input class="choice__input" type="radio" name="base" value="4">
+          <span class="choice__name">4px</span>
+          <span class="choice__text">finer: adds 12, 20, 40</span>
+        </label>
+      </div>
+      <label class="switch group__switch">
+        <input class="switch__input" type="checkbox" id="snap" checked>
+        <span class="switch__label">Snap to the scale <span class="switch__hint">off: the odd gaps people guess</span></span>
+      </label>
+    </fieldset>
+
+    <fieldset class="group group--check">
+      <legend class="group__title" id="check-title">Check it <span class="group__hint">what a design tool shows</span></legend>
+      <div class="checks">
+        <label class="switch group__switch">
+          <input class="switch__input" type="checkbox" id="trim" checked>
+          <span class="switch__label">Trim the text box <span class="switch__hint">no extra space above and below letters</span></span>
+        </label>
+        <label class="switch group__switch">
+          <input class="switch__input" type="checkbox" id="grid">
+          <span class="switch__label">Show the <span id="grid-size">8px</span> grid <span class="switch__hint">and the text boxes</span></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="group group--roles" id="roles">
+      <legend class="group__title" id="roles-title">Three gaps <span class="group__hint" id="roles-hint">pick each from the scale</span></legend>
+      <div class="roles">
+        {roles.map(([id, name, text, value]) => (
+          <div class="role" role="radiogroup" aria-labelledby={`role-${id}-name`}>
+            <span class="role__head">
+              <span class="role__name" id={`role-${id}-name`}>{name}</span>
+              <span class="role__text">{text}</span>
+            </span>
+            <span class="role__steps">
+              {steps.map((step) => (
+                <label class="role__step" data-step={step}>
+                  <input class="role__input" type="radio" name={`role-${id}`} value={step} checked={step === value} aria-label={`${step}px`}>
+                  <span class="role__value" aria-hidden="true">{step}</span>
+                </label>
+              ))}
+            </span>
+          </div>
+        ))}
+      </div>
+    </fieldset>
+  </div>
+
+  <section class="stage" aria-labelledby="stage-title" id="demo">
+    <div class="stage__bar">
+      <h2 class="stage__heading" id="stage-title">Measured like a design tool</h2>
+      <span class="stage__summary" id="summary" aria-live="polite"></span>
+    </div>
+    <p class="demo-note">Each label is a real gap on the page: <span class="key key--ok">green</span> on the scale,
+      <span class="key key--off">red</span> off it. Gaps next to text are measured to the letters, the way your eye sees them.</p>
+
+    <div class="space-demo" id="space-demo" data-snap="true" data-trim="true" data-grid="false">
+      <div class="demo-card booking" id="booking">
+        <div class="booking__head">
+          <h3 class="booking__title demo-text" data-ink>Lisbon · 5 nights</h3>
+          <p class="booking__sub demo-text" data-ink>Flight and hotel from Toronto</p>
+        </div>
+        <div class="booking__group" role="group" aria-labelledby="who-title">
+          <h4 class="booking__legend demo-text" id="who-title" data-ink>Who's travelling</h4>
+          <div class="demo-field">
+            <label class="demo-field__label demo-text" for="demo-name" data-ink>Full name</label>
+            <input class="demo-field__input" id="demo-name" type="text" value="Ana Costa">
+          </div>
+          <div class="demo-field">
+            <label class="demo-field__label demo-text" for="demo-email" data-ink>Email</label>
+            <input class="demo-field__input" id="demo-email" type="email" value="ana@example.com">
+          </div>
+        </div>
+        <div class="booking__group" role="group" aria-labelledby="when-title">
+          <h4 class="booking__legend demo-text" id="when-title" data-ink>When</h4>
+          <div class="booking__row">
+            <div class="demo-field">
+              <label class="demo-field__label demo-text" for="demo-out" data-ink>Leave</label>
+              <input class="demo-field__input" id="demo-out" type="text" value="Mar 12">
+            </div>
+            <div class="demo-field">
+              <label class="demo-field__label demo-text" for="demo-back" data-ink>Return</label>
+              <input class="demo-field__input" id="demo-back" type="text" value="Mar 17">
+            </div>
+          </div>
+        </div>
+        <button class="booking__cta" type="button"><span class="booking__cta-text demo-text" data-ink>Continue to payment</span></button>
+      </div>
+
+      <div class="demo-card insights" id="insights">
+        <div class="insights__head">
+          <h3 class="insights__title demo-text" data-ink>This month</h3>
+          <p class="insights__sub demo-text" data-ink>Bookings across all routes</p>
+        </div>
+        <div class="insights__tiles">
+          <div class="insights__tile">
+            <span class="insights__label demo-text" data-ink>Trips</span>
+            <span class="insights__number demo-text" data-ink>1,284</span>
+          </div>
+          <div class="insights__tile">
+            <span class="insights__label demo-text" data-ink>Rating</span>
+            <span class="insights__number demo-text" data-ink>4.8</span>
+          </div>
+        </div>
+        <span class="insights__chip demo-text">+12% on last month</span>
+      </div>
+
+      <div class="measures" id="measures" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <ForDevelopers>
+  <div class="compare" id="code">
+    <div class="card">
+      <div class="card__head">
+        <span class="card__title">CSS</span>
+        <button class="card__button card__button--icon tip" type="button" id="copy" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+      </div>
+      <pre class="card__code"><code id="css-code"></code></pre>
+    </div>
+    <div class="card">
+      <div class="card__head"><span class="card__title">Good to know</span></div>
+      <ul class="tips">
+        <li><strong><code>gap</code> on the parent, not margins on the children.</strong> The parent owns the space, so a child can move, hide or be reused somewhere else without dragging a stray margin with it. Works in grid and flexbox.</li>
+        <li><strong>Three roles, not ten sizes.</strong> Tight inside a group, default between fields and cards, section between groups. People can remember three names; nobody remembers whether it was 18 or 20.</li>
+        <li><strong><code>round(nearest, value, 8px)</code></strong> snaps anything worked out (a padding that follows the text size, a third of a width) back onto the grid. Above, the card padding is 1.5 × default, rounded up to the next step.</li>
+        <li><strong><code>text-box: trim-both cap alphabetic</code></strong> cuts the space a font adds above the capitals and below the baseline, so 16px of padding looks like 16px. Chrome, Edge and Safari have it; Firefox ignores the line and keeps the extra space.</li>
+        <li><strong>Why 8:</strong> it halves cleanly (8, 4, 2), most screen sizes divide by it, and a 1.5× or 3× screen still lands on whole pixels. Use 4 for dense screens, never a random number.</li>
+      </ul>
+    </div>
+  </div>
+  </ForDevelopers>
+
+  <WildSection>
+    <WildExample id="kpi" title="Stats that keep their spacing at any size" css={kpi}
+      control={{ label: "Text size", var: "--kpi-size", min: 13, max: 22, step: 1, value: 16, unit: "px" }}
+    >
+      <Fragment slot="text">The padding follows the text size (1.25em), and <code>round()</code> puts it back on the 8px grid. Move the size: the padding jumps 16, 24, 32, never 17 or 22.</Fragment>
+      <div class="kpi">
+        {kpis.map(([label, value, change, trend]) => (
+          <div class="kpi__tile">
+            <span class="kpi__label">{label}</span>
+            <span class="kpi__value">{value}</span>
+            <span class={`kpi__change kpi__change--${trend}`}>{change}</span>
+          </div>
+        ))}
+      </div>
+    </WildExample>
+
+    <WildExample id="trip-form" title="A form in groups"
+      parts={[
+        {
+          title: "The spacing",
+          text: "Three tokens and gap, nothing else. Label and field are tight, fields are default, groups are section.",
+          css: formSpacing,
+        },
+        {
+          title: "The look",
+          text: "Colours, borders, type. Change these freely.",
+          css: formLook,
+        },
+      ]}
+    >
+      <Fragment slot="text">You see two groups without any lines or boxes: the space between them is four times the space inside them.</Fragment>
+      <div class="trip-form">
+        <div class="trip-form__group" role="group" aria-labelledby="trip-who">
+          <h4 class="trip-form__title" id="trip-who">Passenger</h4>
+          <label class="trip-form__field"><span class="trip-form__label">First name</span><input class="trip-form__input" type="text" value="Ana"></label>
+          <label class="trip-form__field"><span class="trip-form__label">Last name</span><input class="trip-form__input" type="text" value="Costa"></label>
+        </div>
+        <div class="trip-form__group" role="group" aria-labelledby="trip-contact">
+          <h4 class="trip-form__title" id="trip-contact">Contact</h4>
+          <label class="trip-form__field"><span class="trip-form__label">Email</span><input class="trip-form__input" type="email" value="ana@example.com"></label>
+          <label class="trip-form__field"><span class="trip-form__label">Phone</span><input class="trip-form__input" type="tel" value="+351 912 345 678"></label>
+        </div>
+      </div>
+    </WildExample>
+
+    <WildExample id="chat" title="Chat list with trimmed badges" css={chat}>
+      <Fragment slot="text">The unread counts use <code>text-box</code> trim, so the number sits in the middle of its pill. Browsers without it skip that line and the pill is a little taller.</Fragment>
+      <ul class="chat">
+        {chats.map(([initials, name, text, time, unread]) => (
+          <li class="chat__row">
+            <span class="chat__avatar" aria-hidden="true">{initials}</span>
+            <span class="chat__body">
+              <span class="chat__top"><span class="chat__name">{name}</span><span class="chat__time">{time}</span></span>
+              <span class="chat__bottom"><span class="chat__text">{text}</span>{unread > 0 && <span class="chat__badge">{unread}<span class="chat__sr"> unread</span></span>}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </WildExample>
+
+    <WildExample id="prefs" title="Settings screen" css={prefs}>
+      <Fragment slot="text">Sections, rows and the text inside a row: the same three gaps as the form, so the two screens feel like one product.</Fragment>
+      <div class="prefs">
+        <section class="prefs__section" aria-labelledby="prefs-alerts">
+          <h4 class="prefs__heading" id="prefs-alerts">Alerts</h4>
+          <label class="prefs__row"><span class="prefs__text"><span class="prefs__name">Price drops</span><span class="prefs__note">When a saved trip gets cheaper</span></span><input class="prefs__toggle" type="checkbox" checked></label>
+          <label class="prefs__row"><span class="prefs__text"><span class="prefs__name">Gate changes</span><span class="prefs__note">Text me on the day I fly</span></span><input class="prefs__toggle" type="checkbox" checked></label>
+        </section>
+        <section class="prefs__section" aria-labelledby="prefs-privacy">
+          <h4 class="prefs__heading" id="prefs-privacy">Privacy</h4>
+          <label class="prefs__row"><span class="prefs__text"><span class="prefs__name">Share my trips</span><span class="prefs__note">Friends see where I'm going</span></span><input class="prefs__toggle" type="checkbox"></label>
+        </section>
+      </div>
+    </WildExample>
+  </WildSection>
+
+  <script>
+    import "../shared/video.js";
+    import "../shared/compat.js";
+    import "../shared/tour.js";
+    import "../shared/info.js";
+    import "../shared/wild.js";
+    import "../playgrounds/spacing/script.js";
+  </script>
+</Playground>

@@ -1,0 +1,23 @@
+/* the three roles: tight inside a group, default between fields, section between groups */
+.trip-form {
+  --space-tight: 8px;
+  --space-default: 16px;
+  --space-section: 32px;
+
+  display: grid;
+  gap: var(--space-section);
+}
+
+.trip-form__group {
+  display: grid;
+  gap: var(--space-default);
+}
+
+.trip-form__field {
+  display: grid;
+  gap: var(--space-tight);
+}
+
+.trip-form__input {
+  padding: var(--space-tight) 12px;
+}
