@@ -136,10 +136,13 @@ body:has(.home) {
     --_filter-line: var(--text-muted);
   }
 
+  /* Selected: the chip fills with its category colour (the accent for All and With video), and contrast-color()
+     picks black or white text for it, like the Colour playground's "Labels in any colour" */
   &:has(:checked) {
-    --_filter-bg: var(--accent);
-    --_filter-color: var(--on-accent);
-    --_filter-line: var(--accent);
+    --_filter-bg: var(--_cat, var(--accent));
+    --_filter-color: contrast-color(var(--_cat, var(--accent)));
+    --_filter-line: var(--_filter-bg);
+    --_dot: currentColor;
   }
 
   &:has(:focus-visible) {
@@ -189,6 +192,48 @@ body:has(.home) {
 
 .home:has(.filter__input:not([value="all"]):checked) .home__item {
   --_reveal-stagger: 0ms;
+}
+
+/* ---------- Category colours ----------
+   One hue per category, like the Siblings cards: same lightness and strength for all, only the hue changes, so the
+   tiles read as groups without one shouting louder. A tile takes the colour of its first category; the filter chips
+   carry a dot in the same colour, so the key is right above the tiles. Tiles without a category (brands) keep the
+   accent. */
+.home__item[data-cat^="layout"],
+.filter:has(> [value="layout"]) {
+  --_cat-hue: 245;
+}
+
+.home__item[data-cat^="text"],
+.filter:has(> [value="text"]) {
+  --_cat-hue: 305;
+}
+
+.home__item[data-cat^="colour"],
+.filter:has(> [value="colour"]) {
+  --_cat-hue: 15;
+}
+
+.home__item[data-cat^="components"],
+.filter:has(> [value="components"]) {
+  --_cat-hue: 165;
+}
+
+.home__item[data-cat^="values"],
+.filter:has(> [value="values"]) {
+  --_cat-hue: 75;
+}
+
+.home__item[data-cat],
+.filter:has(> [value]) {
+  --_cat: light-dark(oklch(50% 0.17 var(--_cat-hue)), oklch(76% 0.13 var(--_cat-hue)));
+}
+
+.filter__dot {
+  inline-size: var(--spacing-2);
+  block-size: var(--spacing-2);
+  border-radius: 50%;
+  background: var(--_dot, var(--_cat));
 }
 
 /* ---------- Sort ----------
@@ -300,14 +345,23 @@ body:has(.home) {
 /* ---------- Tile (one per playground) ---------- */
 
 .tile {
+  --_tile-line: light-dark(
+    color-mix(in oklab, var(--_cat, var(--line)) 40%, var(--line)),
+    color-mix(in oklab, var(--_cat, var(--line)) 75%, var(--line))
+  );
+
   position: relative;
   display: grid;
   grid-row: span 4;
   grid-template-rows: subgrid;
   row-gap: 0;
-  border: 1px solid var(--_tile-border, var(--line));
+  border: 1px solid var(--_tile-border, var(--_tile-line, var(--line)));
   border-radius: 16px;
-  background: var(--card);
+  /* stronger in dark: the same tint reads much weaker on a dark card */
+  background: light-dark(
+    color-mix(in oklab, var(--_cat, var(--card)) 3%, var(--card)),
+    color-mix(in oklab, var(--_cat, var(--card)) 12%, var(--card))
+  );
   color: var(--text);
   text-decoration: none;
   overflow: hidden;
@@ -315,7 +369,7 @@ body:has(.home) {
 
   &:hover,
   &:focus-visible {
-    --_tile-border: var(--accent);
+    --_tile-border: var(--_cat, var(--accent));
     --_tile-lift: -3px;
     --_arrow-shift: 4px;
   }
@@ -347,7 +401,11 @@ body:has(.home) {
   border-block-end: 1px solid var(--line);
   background:
     radial-gradient(circle, --transparent(var(--text), 9%) 1px, transparent 1.5px) 0 0 / 16px 16px,
-    radial-gradient(ellipse 70% 80% at 50% 0%, --transparent(var(--accent), 16%), transparent 70%);
+    radial-gradient(
+      ellipse 70% 80% at 50% 0%,
+      light-dark(--transparent(var(--_cat, var(--accent)), 22%), --transparent(var(--_cat, var(--accent)), 45%)),
+      transparent 70%
+    );
 }
 
 .tile__preview--bottom {
@@ -392,7 +450,7 @@ body:has(.home) {
     padding: var(--spacing-0-5) var(--spacing-2);
     border: 1px solid var(--line);
     border-radius: 999px;
-    color: var(--accent);
+    color: var(--_cat, var(--accent));
     font-size: var(--text-2xs);
   }
 }
@@ -400,7 +458,7 @@ body:has(.home) {
 .tile__arrow {
   flex: 0 0 auto;
   align-self: end;
-  color: var(--accent);
+  color: var(--_cat, var(--accent));
   font-size: var(--text-lg);
   line-height: 1.2;
   translate: var(--_arrow-shift, 0) 0;
@@ -1138,4 +1196,71 @@ body:has(.home) {
     border-block: 1px solid var(--min);
     background: linear-gradient(var(--min), var(--min)) center / 1px 100% no-repeat;
   }
+}
+
+/* Folder Tabs tile: two tabs, the selected one flowing into the panel with a curve at each foot */
+.tabs-mini {
+  --_r: 8px;
+  --_edge: color-mix(in oklab, var(--text) 25%, var(--field));
+
+  display: grid;
+  inline-size: min(100%, 200px);
+  font: var(--type-label);
+}
+
+.tabs-mini__row {
+  display: flex;
+}
+
+.tabs-mini__tab {
+  position: relative;
+  margin-block-end: var(--_pull, 0);
+  padding: var(--spacing-1) var(--spacing-3) var(--_pad-end, var(--spacing-1));
+  border: 1px solid var(--_border, transparent);
+  border-block-end: 0;
+  border-radius: var(--_r) var(--_r) 0 0;
+  background: var(--_bg, none);
+  color: var(--_color, var(--text-muted));
+}
+
+.tabs-mini__tab--on {
+  --_pull: -1px;
+  --_pad-end: calc(var(--spacing-1) + 1px);
+  --_border: var(--_edge);
+  --_bg: var(--field);
+  --_color: var(--text);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 0;
+    inline-size: var(--_r);
+    block-size: var(--_r);
+    background: radial-gradient(
+      circle at var(--_x) 0,
+      transparent calc(var(--_r) - 1.2px),
+      var(--_edge) calc(var(--_r) - 0.8px) calc(var(--_r) - 0.2px),
+      var(--field) calc(var(--_r) + 0.2px)
+    );
+  }
+
+  &::before {
+    --_x: 0%;
+
+    right: 100%;
+  }
+
+  &::after {
+    --_x: 100%;
+
+    left: 100%;
+  }
+}
+
+.tabs-mini__panel {
+  block-size: 2.5rem;
+  border: 1px solid var(--_edge);
+  border-radius: var(--_r);
+  background: var(--field);
 }

@@ -1,0 +1,113 @@
+/* Plan switcher on a coloured card. Monthly is the first tab, so the panel's top-left corner is square
+   and there's no curve on its left (the :has() rule at the end). Pick Yearly to see both curves. */
+.plans {
+  --r: 14px;
+  --surface: light-dark(#0f766e, #14776f);
+
+  width: min(100%, 320px);
+  margin-inline: auto;
+  font: 15px / 1.5 system-ui, sans-serif;
+}
+
+.plans__tabs {
+  display: flex;
+}
+
+.plans__tab {
+  position: relative;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--r) var(--r) 0 0;
+  background: none;
+  color: light-dark(#4b5563, #a1a7b3);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.plans__tab:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+.plans__tab[aria-selected="true"] {
+  background: var(--surface);
+  color: #ffffff;
+}
+
+.plans__tab[aria-selected="true"]::before,
+.plans__tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: var(--r);
+  height: var(--r);
+  background: radial-gradient(
+    circle at var(--x) 0,
+    transparent calc(var(--r) - 0.2px),
+    var(--surface) calc(var(--r) + 0.2px)
+  );
+}
+
+.plans__tab[aria-selected="true"]::before {
+  --x: 0%;
+  right: 100%;
+}
+
+.plans__tab[aria-selected="true"]::after {
+  --x: 100%;
+  left: 100%;
+}
+
+.plans__save {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #fde68a;
+  color: #713f12;
+  font-size: 12px;
+}
+
+.plans__panel {
+  padding: 18px 20px 20px;
+  border-radius: var(--r);
+  background: var(--surface);
+  color: #ffffff;
+}
+
+.plans:has(.plans__tab:first-child[aria-selected="true"]) .plans__panel {
+  border-top-left-radius: 0;
+}
+
+.plans:has(.plans__tab:first-child[aria-selected="true"]) .plans__tab::before {
+  content: none;
+}
+
+.plans__price {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.plans__price small {
+  font-size: 15px;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.plans__list {
+  margin: 8px 0 16px;
+  padding-left: 18px;
+  opacity: 0.9;
+}
+
+.plans__button {
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #0f766e;
+  font: inherit;
+  font-weight: 700;
+}

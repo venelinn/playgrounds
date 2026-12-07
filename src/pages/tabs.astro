@@ -1,0 +1,258 @@
+---
+import Control from "../components/Control.astro";
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
+import WildExample from "../components/WildExample.astro";
+import WildSection from "../components/WildSection.astro";
+import Playground from "../layouts/Playground.astro";
+import browser from "../playgrounds/tabs/examples/browser.css?raw";
+import comments from "../playgrounds/tabs/examples/comments.css?raw";
+import plans from "../playgrounds/tabs/examples/plans.css?raw";
+import tabsJs from "../playgrounds/tabs/tabs.js?raw";
+import "../shared/controls.css";
+import "../shared/compat.css";
+import "../shared/tour.css";
+import "../shared/info.css";
+import "../shared/groups.css";
+import "../shared/grid.css";
+import "../shared/wild.css";
+import "../playgrounds/tabs/style.css";
+
+// The tab switching every example runs on (tabs.js, imported in the script below), shown as each dialog's second part
+const switching = {
+  title: "Switching tabs",
+  text: "The WAI-ARIA tabs pattern: a click, the arrow keys, Home and End. The same few lines for every tab list on the page.",
+  js: tabsJs,
+};
+---
+
+<Playground
+  title="Folder Tabs"
+  views
+  description="Tabs that flow into their panel with an outward curve at each foot: one radial gradient per side, a one-pixel ring for the border, stops softened by a fifth of a pixel, and :has() for the first tab."
+  appClass="tabs-playground"
+  tour
+  nav={[
+    { id: "settings", label: "Settings" },
+    { id: "demo", label: "Preview" },
+    { id: "code", label: "CSS and tips" },
+    { id: "in-the-wild", label: "In the wild" },
+    { id: "browser-support", label: "Browser support" },
+    { id: "reference", label: "Reference" },
+  ]}
+  features={[
+    {
+      feature: "gradients",
+      label: "radial-gradient()",
+      test: "background-image: radial-gradient(circle at 0 0, red 1px, blue 2px)",
+      caniuse: "css-gradients",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/radial-gradient",
+    },
+    {
+      feature: "has",
+      label: ":has()",
+      test: "dom:has",
+      caniuse: "css-has",
+      note: "Only the first-tab fix uses it: without it the panel keeps its round corner",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:has",
+    },
+  ]}
+  references={[
+    {
+      title: "Ariakit: folder tabs, the curve CSS can't draw (video)",
+      url: "https://ariakit.org",
+      source: "Ariakit",
+    },
+    {
+      title: "Folder tabs in plain CSS (CodePen)",
+      url: "https://codepen.io/diegohaz/pen/vEmPKzv",
+      source: "Diego Haz",
+    },
+    {
+      title: "radial-gradient()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/radial-gradient",
+      source: "MDN",
+    },
+  ]}
+>
+  <p class="app__intro" slot="intro">
+    The selected tab flows into its panel, with a small <strong>outward</strong> curve at each foot.
+    <code>border-radius</code> only curves a box inwards, so each curve is painted: a little box beside the tab, and
+    one <code>radial-gradient</code> that's see-through inside a circle and the tab's colour outside. Turn the steps
+    off one by one to see what each one does.
+  </p>
+
+  <ForDesigners slug="tabs" />
+
+  <div class="groups" id="settings">
+    <fieldset class="group group--shape">
+      <legend class="group__title" id="shape-title">Shape</legend>
+      <div class="controls">
+        <Control id="radius" label="Curve radius" min={4} max={32} step={1} value={12} unit="px" />
+        <Control id="size" label="Text size" min={14} max={28} step={1} value={18} unit="px" />
+      </div>
+    </fieldset>
+
+    <fieldset class="group group--steps">
+      <legend class="group__title" id="steps-title">Steps <span class="group__hint">switch one off to see why it's there</span></legend>
+      <div class="steps">
+        <label class="switch">
+          <input class="switch__input" type="checkbox" id="step-curve" checked>
+          <span class="switch__label">1. Curve on each side</span>
+        </label>
+        <label class="switch">
+          <input class="switch__input" type="checkbox" id="step-ring" checked>
+          <span class="switch__label">2. Border ring on the curve</span>
+        </label>
+        <label class="switch">
+          <input class="switch__input" type="checkbox" id="step-smooth" checked>
+          <span class="switch__label">3. Smooth pixels (±0.2px)</span>
+        </label>
+        <label class="switch">
+          <input class="switch__input" type="checkbox" id="step-first" checked>
+          <span class="switch__label">4. First-tab fix (<code>:has()</code>)</span>
+        </label>
+        <label class="switch">
+          <input class="switch__input" type="checkbox" id="boxes">
+          <span class="switch__label">Show the boxes and the circle</span>
+        </label>
+      </div>
+    </fieldset>
+  </div>
+
+  <section class="stage" aria-labelledby="stage-title" id="demo">
+    <div class="stage__bar">
+      <h2 class="stage__heading" id="stage-title">Preview</h2>
+      <span class="stage__hint">Click a tab, or use the arrow keys · select Post to see the first-tab fix</span>
+    </div>
+
+    <div class="folder-demo">
+      <div class="folder" id="folder">
+        <div class="folder__list" role="tablist" aria-label="Folder tabs">
+          <button class="folder__tab" type="button" role="tab" id="demo-tab-post" aria-controls="demo-panel-post" aria-selected="false" tabindex="-1">Post</button>
+          <button class="folder__tab" type="button" role="tab" id="demo-tab-comments" aria-controls="demo-panel-comments" aria-selected="true">Comments</button>
+          <button class="folder__tab" type="button" role="tab" id="demo-tab-share" aria-controls="demo-panel-share" aria-selected="false" tabindex="-1">Share</button>
+        </div>
+        <div class="folder__panel" role="tabpanel" id="demo-panel-post" aria-labelledby="demo-tab-post" tabindex="0" hidden>
+          <p>The first tab: the panel's corner squares off, and the curve on its left drops. Switch off step 4 to see the bump it fixes.</p>
+        </div>
+        <div class="folder__panel" role="tabpanel" id="demo-panel-comments" aria-labelledby="demo-tab-comments" tabindex="0">
+          <p>The selected tab flows into the panel with a curve on each side. Select the first tab to see the fix.</p>
+        </div>
+        <div class="folder__panel" role="tabpanel" id="demo-panel-share" aria-labelledby="demo-tab-share" tabindex="0" hidden>
+          <p>Each curve is one radial gradient on a box the size of the radius.</p>
+        </div>
+      </div>
+
+      <div class="pixels" aria-labelledby="pixels-title">
+        <p class="pixels__note" id="pixels-title"><strong>The right-hand curve, one square per pixel.</strong> Sharp screens hide the steps, so here they are at 1×. The thin line is the true circle.</p>
+        <figure class="pixels__figure">
+          <canvas class="pixels__canvas" id="pixels-hard" role="img" aria-label="The curve with hard stops: stepped edge"></canvas>
+          <figcaption class="pixels__caption"><strong>Hard stops.</strong> Each pixel is all one colour, so the curve is a staircase.</figcaption>
+        </figure>
+        <figure class="pixels__figure">
+          <canvas class="pixels__canvas" id="pixels-smooth" role="img" aria-label="The curve with softened stops: smooth edge"></canvas>
+          <figcaption class="pixels__caption"><strong>Softened by 0.2px.</strong> Pixels on the edge blend the two colours, so it reads as a curve.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <ForDevelopers>
+  <div class="compare" id="code">
+    <div class="card">
+      <div class="card__head">
+        <span class="card__title">CSS</span>
+        <button class="card__button card__button--icon tip" type="button" id="copy" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+      </div>
+      <pre class="card__code"><code id="css-code"></code></pre>
+    </div>
+    <div class="card">
+      <div class="card__head"><span class="card__title">Good to know</span></div>
+      <ul class="tips">
+        <li><strong>Why paint it:</strong> <code>border-radius</code> and <code>corner-shape</code> only shape a box's own corners. The curve here sits <em>outside</em> the tab, so a little box beside it paints the corner instead.</li>
+        <li><strong>One pixel of overlap:</strong> the selected tab has <code>margin-bottom: -1px</code> (and one more pixel of padding), so it covers the panel's top border and the two read as one shape.</li>
+        <li><strong>The ring:</strong> one more colour stop, one pixel wide, right on the circle. It joins the tab's side border to the panel's top border.</li>
+        <li><strong>Why ±0.2px:</strong> a gradient with two stops at the same spot doesn't blend, so its edge has jagged steps. Spreading each stop over 0.4px gives the edge pixels a mix of both colours.</li>
+        <li><strong>The inside of the circle is see-through,</strong> so the page can be any colour, a gradient or a photo. Only the tab itself needs a flat colour (<code>--surface</code>).</li>
+        <li><strong>Without <code>:has()</code></strong> (very old browsers) the first tab keeps the panel's round corner. Everything else works.</li>
+        <li><strong>Right-to-left:</strong> the first tab is on the right there. Swap <code>border-top-left-radius</code> for <code>border-start-start-radius</code>, and use <code>inset-inline</code> for the two boxes.</li>
+      </ul>
+    </div>
+  </div>
+  </ForDevelopers>
+
+  <WildSection>
+    <WildExample id="comments" title="Comments card" parts={[{ title: "The tabs", css: comments }, switching]}>
+      <Fragment slot="text">The example from the video: a card with a border, so the curves need the one-pixel ring. Pick <strong>Post</strong> to see the first-tab fix.</Fragment>
+      <div class="comments">
+        <div class="comments__tabs" role="tablist" aria-label="Post and comments">
+          <button class="comments__tab" type="button" role="tab" id="wild-tab-post" aria-controls="wild-panel-post" aria-selected="false" tabindex="-1">Post</button>
+          <button class="comments__tab" type="button" role="tab" id="wild-tab-comments" aria-controls="wild-panel-comments" aria-selected="true">Comments</button>
+        </div>
+        <div class="comments__panel" role="tabpanel" id="wild-panel-post" aria-labelledby="wild-tab-post" tabindex="0" hidden>
+          <p class="comments__post">Folder tabs in plain CSS: one radial gradient on each side of the selected tab, and a fifth of a pixel to make it smooth.</p>
+        </div>
+        <div class="comments__panel" role="tabpanel" id="wild-panel-comments" aria-labelledby="wild-tab-comments" tabindex="0">
+          <ul class="comments__list">
+            <li class="comments__item"><span class="comments__avatar" style="--avatar: #f472b6"></span><span><span class="comments__name">Maya</span>The ring on the curve is such a nice touch.</span></li>
+            <li class="comments__item"><span class="comments__avatar" style="--avatar: #60a5fa"></span><span><span class="comments__name">Tomás</span>Didn't know gradients needed help to look smooth!</span></li>
+          </ul>
+          <input class="comments__input" type="text" placeholder="Add a comment…" aria-label="Add a comment">
+        </div>
+      </div>
+    </WildExample>
+
+    <WildExample id="browser" title="Browser tabs" parts={[{ title: "The tabs", css: browser }, switching]}>
+      <Fragment slot="text">No border here, so each curve is just two stops: see-through, then the tab's colour. The selected tab and the toolbar under it are one shape.</Fragment>
+      <div class="browser">
+        <div class="browser__tabs" role="tablist" aria-label="Open pages">
+          <button class="browser__tab" type="button" role="tab" id="wild-tab-inbox" aria-controls="wild-panel-inbox" aria-selected="false" tabindex="-1"><span class="browser__icon" style="--icon: #ef4444"></span>Mail<span class="browser__close" aria-hidden="true">×</span></button>
+          <button class="browser__tab" type="button" role="tab" id="wild-tab-css" aria-controls="wild-panel-css" aria-selected="true"><span class="browser__icon" style="--icon: #8b5cf6"></span>Playgrounds<span class="browser__close" aria-hidden="true">×</span></button>
+          <button class="browser__tab" type="button" role="tab" id="wild-tab-docs" aria-controls="wild-panel-docs" aria-selected="false" tabindex="-1"><span class="browser__icon" style="--icon: #0ea5e9"></span>Docs<span class="browser__close" aria-hidden="true">×</span></button>
+        </div>
+        <div class="browser__panel" role="tabpanel" id="wild-panel-inbox" aria-labelledby="wild-tab-inbox" tabindex="0" hidden>
+          <p class="browser__address">mail.example.com/inbox</p>
+          <div class="browser__line"></div><div class="browser__line"></div><div class="browser__line browser__line--short"></div>
+        </div>
+        <div class="browser__panel" role="tabpanel" id="wild-panel-css" aria-labelledby="wild-tab-css" tabindex="0">
+          <p class="browser__address">css-playgrounds.example/tabs</p>
+          <div class="browser__line browser__line--short"></div><div class="browser__line"></div><div class="browser__line"></div>
+        </div>
+        <div class="browser__panel" role="tabpanel" id="wild-panel-docs" aria-labelledby="wild-tab-docs" tabindex="0" hidden>
+          <p class="browser__address">docs.example.com/start</p>
+          <div class="browser__line"></div><div class="browser__line browser__line--short"></div><div class="browser__line"></div>
+        </div>
+      </div>
+    </WildExample>
+
+    <WildExample id="plans" title="Plan switcher" parts={[{ title: "The tabs", css: plans }, switching]}>
+      <Fragment slot="text">A coloured card: the gradient works with any flat colour. <strong>Monthly</strong> is the first tab, so its corner is square; pick <strong>Yearly</strong> to get both curves.</Fragment>
+      <div class="plans">
+        <div class="plans__tabs" role="tablist" aria-label="Billing">
+          <button class="plans__tab" type="button" role="tab" id="wild-tab-monthly" aria-controls="wild-panel-monthly" aria-selected="true">Monthly</button>
+          <button class="plans__tab" type="button" role="tab" id="wild-tab-yearly" aria-controls="wild-panel-yearly" aria-selected="false" tabindex="-1">Yearly<span class="plans__save">−20%</span></button>
+        </div>
+        <div class="plans__panel" role="tabpanel" id="wild-panel-monthly" aria-labelledby="wild-tab-monthly" tabindex="0">
+          <p class="plans__price">$12 <small>a month</small></p>
+          <ul class="plans__list"><li>Every playground</li><li>New ones each month</li></ul>
+          <button class="plans__button" type="button">Start monthly</button>
+        </div>
+        <div class="plans__panel" role="tabpanel" id="wild-panel-yearly" aria-labelledby="wild-tab-yearly" tabindex="0" hidden>
+          <p class="plans__price">$115 <small>a year</small></p>
+          <ul class="plans__list"><li>Every playground</li><li>Two months free</li></ul>
+          <button class="plans__button" type="button">Start yearly</button>
+        </div>
+      </div>
+    </WildExample>
+  </WildSection>
+
+  <script>
+    import "../shared/compat.js";
+    import "../shared/tour.js";
+    import "../shared/info.js";
+    import "../shared/wild.js";
+    import "../playgrounds/tabs/tabs.js";
+    import "../playgrounds/tabs/script.js";
+  </script>
+</Playground>

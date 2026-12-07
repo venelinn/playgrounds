@@ -1,0 +1,211 @@
+/* Folder Tabs playground. Tokens, panel, controls, groups and stage come from ../shared/; "In the wild" from
+   shared/wild.css (each example brings its own CSS, in examples/). Tab switching: tabs.js (the same for every tab
+   list on the page).
+
+   The script sets on .folder: --r (px) and --size (px), and data-curve, data-ring, data-smooth, data-first and
+   data-boxes ("true" | "false"), one per switch. The four steps are private variables swapped by those
+   attributes; the tabs read them. The pixel view (.pixels) is two canvases the script draws. */
+
+.tabs-playground {
+  --app-width: 1200px;
+  --wild-min: 300px; /* three examples in a row (shared/wild.css) */
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--spacing-3) var(--spacing-5);
+}
+
+/* ---------- Stage ---------- */
+
+.folder-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-items: center;
+  gap: var(--space-section);
+  padding: var(--spacing-4) var(--spacing-2);
+}
+
+/* ---------- The tabs (the recipe from the CSS card, with each step behind a switch) ---------- */
+
+.folder {
+  --r: 12px;
+  --size: 18px;
+  --edge: color-mix(in oklab, var(--text) 25%, var(--field));
+  /* a step lighter than the stage in dark, so the panel stands off it */
+  --surface: light-dark(var(--field), color-mix(in oklab, var(--text) 7%, var(--field)));
+
+  /* 1. the curve, 2. the ring, 3. the softened stops; data-* below switch them off */
+  --_curve: "";
+  --_ring: var(--edge);
+  --_hole: transparent;
+  --_box: none;
+  --_stop-a: calc(var(--r) - 1.2px);
+  --_stop-b: calc(var(--r) - 0.8px);
+  --_stop-c: calc(var(--r) - 0.2px);
+  --_stop-d: calc(var(--r) + 0.2px);
+
+  justify-self: center;
+  inline-size: min(100%, 440px);
+  color: var(--text);
+  font: 400 var(--size) / 1.5 var(--font-ui);
+
+  &[data-curve="false"] {
+    --_curve: none;
+  }
+
+  /* no ring: see-through, then straight to the tab's colour */
+  &[data-ring="false"] {
+    --_ring: var(--surface);
+    --_stop-a: calc(var(--r) - 0.2px);
+    --_stop-b: calc(var(--r) + 0.2px);
+    --_stop-c: var(--_stop-b);
+    --_stop-d: var(--_stop-b);
+  }
+
+  /* hard stops: each pixel is all one colour */
+  &[data-smooth="false"] {
+    --_stop-a: calc(var(--r) - 1px);
+    --_stop-b: calc(var(--r) - 1px);
+    --_stop-c: var(--r);
+    --_stop-d: var(--r);
+  }
+
+  &[data-ring="false"][data-smooth="false"] {
+    --_stop-a: var(--r);
+    --_stop-b: var(--r);
+    --_stop-c: var(--r);
+    --_stop-d: var(--r);
+  }
+
+  /* the see-through circle tinted, the two boxes outlined */
+  &[data-boxes="true"] {
+    --_hole: alpha(from var(--accent) / 35%);
+    --_box: 1px dashed var(--accent);
+  }
+
+  /* 4. the first tab: square the panel's corner and drop that curve */
+  &[data-first="true"]:has(.folder__tab:first-child[aria-selected="true"]) {
+    --_corner: 0;
+    --_first-curve: none;
+  }
+}
+
+.folder__list {
+  display: flex;
+}
+
+.folder__tab {
+  position: relative;
+  margin-block-end: var(--_tab-pull, 0);
+  padding: var(--spacing-2) var(--spacing-4) var(--_tab-pad-end, var(--spacing-2));
+  border: 1px solid var(--_tab-border, transparent);
+  border-block-end: 0;
+  border-radius: var(--r) var(--r) 0 0;
+  background: var(--_tab-bg, none);
+  color: var(--_tab-color, var(--text-muted));
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    --_tab-color: var(--text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -4px;
+  }
+
+  /* reaches one pixel into the panel, over its border, so the two read as one shape */
+  &[aria-selected="true"] {
+    --_tab-pull: -1px;
+    --_tab-pad-end: calc(var(--spacing-2) + 1px);
+    --_tab-border: var(--edge);
+    --_tab-bg: var(--surface);
+    --_tab-color: var(--text);
+  }
+
+  &[aria-selected="true"]::before,
+  &[aria-selected="true"]::after {
+    position: absolute;
+    inset-block-end: 0;
+    inline-size: var(--r);
+    block-size: var(--r);
+    outline: var(--_box);
+    outline-offset: -1px;
+    background: radial-gradient(
+      circle at var(--_x) 0,
+      var(--_hole) var(--_stop-a),
+      var(--_ring) var(--_stop-b) var(--_stop-c),
+      var(--surface) var(--_stop-d)
+    );
+  }
+
+  &[aria-selected="true"]::before {
+    --_x: 0%;
+
+    content: var(--_first-curve, var(--_curve));
+    right: 100%;
+  }
+
+  &[aria-selected="true"]::after {
+    --_x: 100%;
+
+    content: var(--_curve);
+    left: 100%;
+  }
+}
+
+.folder__panel {
+  min-block-size: 9em;
+  padding: var(--spacing-2) var(--spacing-4);
+  border: 1px solid var(--edge);
+  border-radius: var(--_corner, var(--r)) var(--r) var(--r) var(--r);
+  background: var(--surface);
+
+  & p {
+    margin-block: var(--spacing-3);
+    color: var(--text-muted);
+    font: var(--type-body);
+  }
+}
+
+/* ---------- Pixel view ---------- */
+
+.pixels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-default);
+}
+
+.pixels__figure {
+  display: grid;
+  gap: var(--space-tight);
+  margin: 0;
+}
+
+.pixels__canvas {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  image-rendering: pixelated;
+}
+
+.pixels__caption {
+  color: var(--text-muted);
+  font: var(--type-note);
+
+  & strong {
+    color: var(--text);
+  }
+}
+
+.pixels__note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--text-muted);
+  font: var(--type-note);
+}

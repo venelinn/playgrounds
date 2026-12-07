@@ -475,6 +475,7 @@
     popover: () => "popover" in HTMLElement.prototype,
     "details-name": () => "name" in HTMLDetailsElement.prototype,
     "details-content": () => CSS.supports("selector(::details-content)"),
+    has: () => CSS.supports("selector(:has(a))"),
     scrollend: () => "onscrollend" in window,
     // CSS.supports can't test an @container condition: set a property on a parent and see if a child's query matches.
     "style-queries": () => {

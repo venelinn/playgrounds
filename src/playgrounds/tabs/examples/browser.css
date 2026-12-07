@@ -1,0 +1,110 @@
+/* Browser tabs: no border, so the curve needs only two stops (see-through, then the tab's colour) */
+.browser {
+  --r: 10px;
+  --strip: light-dark(#dde2ea, #16191f);
+  --surface: light-dark(#ffffff, #2a2e37);
+
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--strip);
+  color: light-dark(#1f2937, #f3f4f6);
+  font: 13px / 1.4 system-ui, sans-serif;
+}
+
+.browser__tabs {
+  display: flex;
+  gap: 2px;
+  /* room for the curve beside the first tab */
+  padding: 8px 12px 0;
+}
+
+.browser__tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--r) var(--r) 0 0;
+  background: none;
+  color: light-dark(#4b5563, #a1a7b3);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.browser__tab:hover {
+  background: light-dark(#ffffff80, #ffffff12);
+}
+
+.browser__tab:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: -4px;
+}
+
+.browser__tab[aria-selected="true"] {
+  background: var(--surface);
+  color: inherit;
+}
+
+.browser__tab[aria-selected="true"]::before,
+.browser__tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: var(--r);
+  height: var(--r);
+  background: radial-gradient(
+    circle at var(--x) 0,
+    transparent calc(var(--r) - 0.2px),
+    var(--surface) calc(var(--r) + 0.2px)
+  );
+}
+
+.browser__tab[aria-selected="true"]::before {
+  --x: 0%;
+  right: 100%;
+}
+
+.browser__tab[aria-selected="true"]::after {
+  --x: 100%;
+  left: 100%;
+}
+
+.browser__icon {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--icon);
+}
+
+.browser__close {
+  color: light-dark(#9ca3af, #6b7280);
+}
+
+/* The toolbar and page under the tabs */
+.browser__panel {
+  padding: 8px 12px 16px;
+  background: var(--surface);
+}
+
+.browser__address {
+  margin: 0 0 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: light-dark(#eef1f5, #1c1f26);
+  color: light-dark(#4b5563, #a1a7b3);
+}
+
+.browser__line {
+  height: 8px;
+  margin-top: 8px;
+  border-radius: 4px;
+  background: light-dark(#e5e8ee, #353a45);
+}
+
+.browser__line--short {
+  width: 60%;
+}

@@ -1,0 +1,133 @@
+/* Folder tabs: the selected tab flows into the card below, with a curve on each side */
+.comments {
+  --r: 12px;
+  --edge: light-dark(#d5d9e2, #363c48);
+  --surface: light-dark(#ffffff, #1f232c);
+
+  width: min(100%, 360px);
+  margin-inline: auto;
+  color: light-dark(#1f2937, #f3f4f6);
+  font: 15px / 1.5 system-ui, sans-serif;
+}
+
+.comments__tabs {
+  display: flex;
+}
+
+.comments__tab {
+  position: relative;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: var(--r) var(--r) 0 0;
+  background: none;
+  color: light-dark(#6b7280, #9ca3af);
+  font: inherit;
+  cursor: pointer;
+}
+
+.comments__tab:hover {
+  color: inherit;
+}
+
+.comments__tab:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: -4px;
+}
+
+/* One pixel into the panel, over its border, so the two read as one shape */
+.comments__tab[aria-selected="true"] {
+  padding-bottom: 9px;
+  margin-bottom: -1px;
+  border-color: var(--edge);
+  background: var(--surface);
+  color: inherit;
+}
+
+/* A box the size of the radius on each side. One gradient paints it: see-through inside a circle,
+   a one-pixel ring in the border colour, the tab's colour outside. Each stop is softened by 0.2px. */
+.comments__tab[aria-selected="true"]::before,
+.comments__tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: var(--r);
+  height: var(--r);
+  background: radial-gradient(
+    circle at var(--x) 0,
+    transparent calc(var(--r) - 1.2px),
+    var(--edge) calc(var(--r) - 0.8px) calc(var(--r) - 0.2px),
+    var(--surface) calc(var(--r) + 0.2px)
+  );
+}
+
+.comments__tab[aria-selected="true"]::before {
+  --x: 0%;
+  right: 100%;
+}
+
+.comments__tab[aria-selected="true"]::after {
+  --x: 100%;
+  left: 100%;
+}
+
+.comments__panel {
+  padding: 14px 16px;
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+/* The first tab: square the panel's corner, and drop that curve */
+.comments:has(.comments__tab:first-child[aria-selected="true"]) .comments__panel {
+  border-top-left-radius: 0;
+}
+
+.comments:has(.comments__tab:first-child[aria-selected="true"]) .comments__tab::before {
+  content: none;
+}
+
+/* The content */
+.comments__post {
+  margin: 0;
+  color: light-dark(#4b5563, #c4c8d0);
+}
+
+.comments__list {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.comments__item {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.comments__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--avatar);
+}
+
+.comments__name {
+  display: block;
+  font-weight: 600;
+}
+
+.comments__input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: light-dark(#f6f7f9, #171a21);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+}
