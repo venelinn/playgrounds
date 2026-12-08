@@ -1,0 +1,196 @@
+/* Too many tabs for the bar: the strip scrolls sideways. The script (overflow.js) only says which way there's
+   more to see (data-more="start end" on the bar); CSS fades that edge and shows that button. */
+/* 0 or 1: is there more to see at the start, at the end? Registered as numbers so they can fade in and out */
+@property --project-more-start {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --project-more-end {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.project {
+  --r: 10px;
+  --fade: 72px; /* the button, then the fade */
+  --button: 36px;
+  --bar: light-dark(#e4e7ec, #15171c);
+  --surface: light-dark(#ffffff, #262a31);
+
+  width: min(100%, calc(var(--width, 480) * 1px));
+  margin-inline: auto;
+  color: light-dark(#1f2937, #f3f4f6);
+  font: 14px / 1.4 system-ui, sans-serif;
+}
+
+/* ---------- The bar: fade and buttons ---------- */
+
+.project__bar {
+  position: relative;
+  border-radius: 12px 12px 0 0;
+  background: var(--bar);
+}
+
+/* There's more to see on that side: fade the edge */
+.project__bar[data-more~="start"] {
+  --project-more-start: 1;
+}
+
+.project__bar[data-more~="end"] {
+  --project-more-end: 1;
+}
+
+.project__tabs {
+  position: relative; /* the tabs measure their place from here (overflow.js) */
+  display: flex;
+  contain: inline-size; /* its width comes from the bar, never from the tabs, so it can't push the page wider */
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 8px 12px 0;
+  scroll-padding-inline: var(--fade); /* a tab scrolled into view clears the fade */
+  scrollbar-width: none;
+  /* clear under each button, then a soft fade */
+  mask-image: linear-gradient(
+    to right,
+    transparent calc(var(--project-more-start) * var(--button)),
+    #000 calc(var(--project-more-start) * var(--fade)),
+    #000 calc(100% - var(--project-more-end) * var(--fade)),
+    transparent calc(100% - var(--project-more-end) * var(--button))
+  );
+}
+
+.project__scroll {
+  position: absolute;
+  top: 8px;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: var(--button);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+  /* hidden until there's somewhere to go */
+  opacity: 0;
+  pointer-events: none;
+}
+
+.project__scroll--start {
+  left: 0;
+}
+
+.project__scroll--end {
+  right: 0;
+}
+
+.project__bar[data-more~="start"] .project__scroll--start,
+.project__bar[data-more~="end"] .project__scroll--end {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.project__scroll:hover {
+  color: light-dark(#4f46e5, #a5b4fc);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project__tabs {
+    transition:
+      --project-more-start 0.2s,
+      --project-more-end 0.2s;
+  }
+
+  .project__scroll {
+    transition: opacity 0.2s;
+  }
+}
+
+/* ---------- The tabs: the same folder curve as the browser tabs ---------- */
+
+.project__tab {
+  position: relative;
+  flex: none;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--r) var(--r) 0 0;
+  background: none;
+  color: light-dark(#4b5563, #a1a7b3);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.project__tab:hover {
+  color: inherit;
+}
+
+/* inside the tab: the strip would clip an outline outside it */
+.project__tab:focus-visible {
+  outline: 2px solid light-dark(#4f46e5, #a5b4fc);
+  outline-offset: -4px;
+}
+
+/* A thin line between two tabs that aren't open */
+.project__tab:not([aria-selected="true"]) + .project__tab:not([aria-selected="true"])::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  width: 1px;
+  background: light-dark(#0000001f, #ffffff24);
+}
+
+.project__tab[aria-selected="true"] {
+  background: var(--surface);
+  color: inherit;
+}
+
+.project__tab[aria-selected="true"]::before,
+.project__tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: var(--r);
+  height: var(--r);
+  background: radial-gradient(
+    circle at var(--x) 0,
+    transparent calc(var(--r) - 0.2px),
+    var(--surface) calc(var(--r) + 0.2px)
+  );
+}
+
+.project__tab[aria-selected="true"]::before {
+  --x: 0%;
+  right: 100%;
+}
+
+.project__tab[aria-selected="true"]::after {
+  --x: 100%;
+  left: 100%;
+}
+
+/* ---------- The panel ---------- */
+
+.project__panel {
+  min-height: 96px;
+  padding: 16px 20px;
+  border-radius: 0 0 12px 12px;
+  background: var(--surface);
+}
+
+.project__panel h4 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.project__panel p {
+  margin: 0;
+  color: light-dark(#4b5563, #a1a7b3);
+}

@@ -7,6 +7,8 @@ import WildSection from "../components/WildSection.astro";
 import Playground from "../layouts/Playground.astro";
 import browser from "../playgrounds/tabs/examples/browser.css?raw";
 import comments from "../playgrounds/tabs/examples/comments.css?raw";
+import overflow from "../playgrounds/tabs/examples/overflow.css?raw";
+import overflowJs from "../playgrounds/tabs/examples/overflow.js?raw";
 import plans from "../playgrounds/tabs/examples/plans.css?raw";
 import tabsJs from "../playgrounds/tabs/tabs.js?raw";
 import "../shared/controls.css";
@@ -24,6 +26,21 @@ const switching = {
   text: "The WAI-ARIA tabs pattern: a click, the arrow keys, Home and End. The same few lines for every tab list on the page.",
   js: tabsJs,
 };
+
+// Too many tabs: the open one is in the middle, so it starts scrolled into view
+const projectTabs = [
+  ["Overview", "Everything about the project on one page."],
+  ["Activity", "Who changed what, newest first."],
+  ["Settings", "Name, description and the project's home page."],
+  ["Billing", "The plan, invoices and what ships in June."],
+  ["Members", "Twelve people, three of them admins."],
+  ["Integrations", "Slack, GitHub and Linear are connected."],
+  ["Security", "Two-factor sign-in is on for everyone."],
+  ["Notifications", "Email for mentions, nothing else."],
+  ["Webhooks", "Two endpoints, both healthy."],
+  ["Usage", "68% of this month's builds used."],
+];
+const projectOpen = 5;
 ---
 
 <Playground
@@ -244,6 +261,37 @@ const switching = {
           <button class="plans__button" type="button">Start yearly</button>
         </div>
       </div>
+    </WildExample>
+    <WildExample
+      id="overflow"
+      title="Too many tabs"
+      wide
+      parts={[
+        { title: "The tabs", css: overflow },
+        switching,
+        { title: "Scrolling", text: "Says which way there's more to see, scrolls from the buttons and keeps the open tab in view. The fade and the buttons themselves are CSS.", js: overflowJs },
+      ]}
+      control={{ label: "Bar width", var: "--width", min: 260, max: 1000, step: 10, value: 480, unit: "px" }}
+    >
+      <Fragment slot="text">When the tabs don't fit, the strip scrolls sideways. An edge fades only while there's more that way, a button shows on each side you can scroll to, and the open tab always scrolls fully into view. Narrow the bar, scroll, or use the arrow keys.</Fragment>
+      <div class="project">
+        <div class="project__bar" data-overflow>
+          <div class="project__tabs" role="tablist" aria-label="Project">
+            {projectTabs.map(([name], i) => (
+              <button class="project__tab" type="button" role="tab" id={`wild-tab-p${i}`} aria-controls={`wild-panel-p${i}`} aria-selected={String(i === projectOpen)} tabindex={i === projectOpen ? undefined : "-1"}>{name}</button>
+            ))}
+          </div>
+          <button class="project__scroll project__scroll--start" type="button" data-scroll="-1" tabindex="-1" aria-hidden="true">‹</button>
+          <button class="project__scroll project__scroll--end" type="button" data-scroll="1" tabindex="-1" aria-hidden="true">›</button>
+        </div>
+        {projectTabs.map(([name, text], i) => (
+          <div class="project__panel" role="tabpanel" id={`wild-panel-p${i}`} aria-labelledby={`wild-tab-p${i}`} tabindex="0" hidden={i !== projectOpen}>
+            <h4>{name}</h4>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+      <script is:inline set:html={overflowJs} />
     </WildExample>
   </WildSection>
 

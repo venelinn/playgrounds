@@ -21,7 +21,11 @@ Show how the "folder tab" curve is built from plain CSS, one step at a time, and
 ## In the wild
 
 Comments card (border, ring, first-tab fix), browser tabs (no border, two stops, no fix needed), plan switcher on a
-coloured card (first tab selected by default). Each dialog shows the example's CSS and the shared `tabs.js`.
+coloured card (first tab selected by default), and too many tabs (wide card, with a Bar width slider): the strip scrolls;
+`examples/overflow.js` sets `data-more="start end"` on the bar, and CSS fades that edge (two registered 0–1 numbers in a
+`mask-image`, clear under the button) and shows that ‹ › button; the open tab scrolls fully into view, clear of the
+fade (`scroll-padding-inline`); `contain: inline-size` keeps the strip from widening the page. Each dialog shows the
+example's CSS and the shared `tabs.js` (and `overflow.js` for the last one).
 
 ## Checks
 

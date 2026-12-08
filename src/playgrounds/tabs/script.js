@@ -319,7 +319,8 @@ const TOUR_STEPS = [
     info: { target: "#wild-title" },
     popover: {
       title: "In the wild",
-      description: "A comments card, browser tabs and a plan switcher. Each one runs on the CSS under it.",
+      description:
+        "A comments card, browser tabs, a plan switcher, and a bar with too many tabs that scrolls. Each one runs on the code under it.",
     },
   },
   {
