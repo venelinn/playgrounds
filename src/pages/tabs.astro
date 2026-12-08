@@ -207,9 +207,9 @@ const switching = {
       <Fragment slot="text">No border here, so each curve is just two stops: see-through, then the tab's colour. The selected tab and the toolbar under it are one shape.</Fragment>
       <div class="browser">
         <div class="browser__tabs" role="tablist" aria-label="Open pages">
-          <button class="browser__tab" type="button" role="tab" id="wild-tab-inbox" aria-controls="wild-panel-inbox" aria-selected="false" tabindex="-1"><span class="browser__icon" style="--icon: #ef4444"></span>Mail<span class="browser__close" aria-hidden="true">×</span></button>
-          <button class="browser__tab" type="button" role="tab" id="wild-tab-css" aria-controls="wild-panel-css" aria-selected="true"><span class="browser__icon" style="--icon: #8b5cf6"></span>Playgrounds<span class="browser__close" aria-hidden="true">×</span></button>
-          <button class="browser__tab" type="button" role="tab" id="wild-tab-docs" aria-controls="wild-panel-docs" aria-selected="false" tabindex="-1"><span class="browser__icon" style="--icon: #0ea5e9"></span>Docs<span class="browser__close" aria-hidden="true">×</span></button>
+          <button class="browser__tab" type="button" role="tab" id="wild-tab-inbox" aria-controls="wild-panel-inbox" aria-selected="false" tabindex="-1"><span class="browser__icon" style="--icon: #ef4444"></span><span class="browser__label">Mail</span><span class="browser__close" aria-hidden="true">×</span></button>
+          <button class="browser__tab" type="button" role="tab" id="wild-tab-css" aria-controls="wild-panel-css" aria-selected="true"><span class="browser__icon" style="--icon: #8b5cf6"></span><span class="browser__label">Playgrounds</span><span class="browser__close" aria-hidden="true">×</span></button>
+          <button class="browser__tab" type="button" role="tab" id="wild-tab-docs" aria-controls="wild-panel-docs" aria-selected="false" tabindex="-1"><span class="browser__icon" style="--icon: #0ea5e9"></span><span class="browser__label">Docs</span><span class="browser__close" aria-hidden="true">×</span></button>
         </div>
         <div class="browser__panel" role="tabpanel" id="wild-panel-inbox" aria-labelledby="wild-tab-inbox" tabindex="0" hidden>
           <p class="browser__address">mail.example.com/inbox</p>

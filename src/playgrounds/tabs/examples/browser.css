@@ -4,6 +4,7 @@
   --strip: light-dark(#dde2ea, #16191f);
   --surface: light-dark(#ffffff, #2a2e37);
 
+  container-type: inline-size;
   overflow: hidden;
   border-radius: 12px;
   background: var(--strip);
@@ -44,6 +45,7 @@
 }
 
 .browser__tab[aria-selected="true"] {
+  flex-shrink: 0; /* the open tab keeps its whole name */
   background: var(--surface);
   color: inherit;
 }
@@ -80,8 +82,30 @@
   background: var(--icon);
 }
 
+/* Only the label gives way when the tabs run out of room, like a real browser: it ends in "…", and the icon and
+   the × stay inside the tab */
+.browser__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .browser__close {
+  flex: none;
   color: light-dark(#9ca3af, #6b7280);
+}
+
+/* A narrow strip: tighter tabs, and the other tabs drop their ×, like a real browser, so their names keep the
+   room */
+@container (width < 350px) {
+  .browser__tab {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
+  .browser__tab:not([aria-selected="true"]) .browser__close {
+    display: none;
+  }
 }
 
 /* The toolbar and page under the tabs */
