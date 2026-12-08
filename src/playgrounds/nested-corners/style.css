@@ -1,0 +1,232 @@
+/* Nested Corners playground. Tokens, panel, controls, groups and stage come from ../shared/; "In the wild" from
+   shared/wild.css (each example brings its own CSS, in examples/).
+
+   The script sets on .nests: --radius, --padding, --border, --own (px) and --zoom (a number). Each .nest-demo
+   picks its inner corner with data-mode ("same" | "matched"); the script also sets data-ok ("true" | "false" |
+   "note") on it, --t and --gap (px) on its .nest, for the tick across the corner gap, and data-rings on .nests. */
+
+.corners-playground {
+  --app-width: 1200px;
+  --wild-min: 300px; /* three examples in a row (shared/wild.css) */
+}
+
+.group--inner .switch {
+  margin-block-start: var(--spacing-3);
+}
+
+/* ---------- Stage: the two boxes side by side ---------- */
+
+.nests {
+  --radius: 24px;
+  --padding: 8px;
+  --border: 0px;
+  --own: 0px;
+  --zoom: 2;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: var(--space-default);
+}
+
+.nest-demo {
+  --_state: var(--max);
+
+  display: grid;
+  gap: var(--space-tight);
+  min-width: 0;
+  margin: 0;
+
+  &[data-ok="true"] {
+    --_state: var(--min);
+  }
+
+  &[data-ok="note"] {
+    --_state: var(--accent);
+  }
+
+  &[data-mode="same"] {
+    --_inner: var(--radius);
+  }
+
+  /* the formula; max() keeps the inner box's own radius once the formula runs out */
+  &[data-mode="matched"] {
+    --_inner: max(var(--own), calc(var(--radius) - var(--padding) - var(--border)));
+  }
+}
+
+.nest-demo__head {
+  display: grid;
+  gap: var(--spacing-0-5);
+  text-align: center;
+}
+
+.nest-demo__title {
+  color: var(--text);
+  font: var(--type-label);
+  font-weight: 600;
+}
+
+.nest-demo__text {
+  color: var(--text-muted);
+  font: var(--type-mono);
+}
+
+.nest-demo__checks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-2);
+  min-block-size: var(--spacing-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check {
+  --_check-color: var(--max);
+
+  padding: var(--spacing-0-5) var(--spacing-2);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--_check-color) 14%, transparent);
+  color: var(--_check-color);
+  font-size: var(--text-xs);
+  font-weight: 600;
+
+  &[data-ok="true"] {
+    --_check-color: var(--min);
+  }
+
+  &[data-ok="note"] {
+    --_check-color: var(--accent);
+  }
+}
+
+/* A window on the top-left corner: zoomed in, the rest of the box runs off the edge */
+.nest-demo__stage {
+  contain: inline-size; /* as wide as its column, however big the zoomed box inside */
+  overflow: clip;
+  block-size: 300px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--card);
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--text) 10%, transparent) 1px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+.nest-demo__sum {
+  margin: 0;
+  color: var(--text-muted);
+  font: var(--type-mono);
+  text-align: center;
+
+  & b {
+    color: var(--text);
+    font-weight: 600;
+  }
+}
+
+/* ---------- The boxes ---------- */
+
+.nest {
+  --_edge: color-mix(in oklab, var(--text) 45%, var(--card));
+  --_ring: calc(1.5px / var(--zoom));
+  --_label: calc(12px / var(--zoom));
+  --_side: 110px; /* where the side gap is measured: near the corner, so it shows in a narrow window */
+
+  position: relative;
+  zoom: var(--zoom);
+  inline-size: 260px;
+  margin: calc(36px / var(--zoom)) 0 0 calc(36px / var(--zoom));
+  padding: var(--padding);
+  border: var(--border) solid var(--_edge);
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--text) 14%, var(--card));
+}
+
+.nest__inner {
+  block-size: 140px;
+  border-radius: var(--_inner);
+  background: color-mix(in oklab, var(--accent) 30%, var(--card));
+}
+
+/* Each corner's circle, drawn whole, with a dot at its centre. Positions are from the outer box's padding edge. */
+.nest__ring {
+  position: absolute;
+  border: var(--_ring) dashed var(--_ring-color);
+  border-radius: 50%;
+  pointer-events: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    inline-size: calc(6px / var(--zoom));
+    block-size: calc(6px / var(--zoom));
+    border-radius: 50%;
+    background: var(--_ring-color);
+    translate: -50% -50%;
+  }
+}
+
+/* the outer box's inside edge: its radius minus the border */
+.nest__ring--outer {
+  --_size: calc(2 * max(0px, var(--radius) - var(--border)));
+  --_ring-color: var(--text-muted);
+
+  inset: 0 auto auto 0;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+}
+
+.nest__ring--inner {
+  --_size: calc(2 * max(0px, var(--_inner)));
+  --_ring-color: var(--_state);
+
+  inset: var(--padding) auto auto var(--padding);
+  inline-size: var(--_size);
+  block-size: var(--_size);
+}
+
+.nests[data-rings="false"] .nest__ring {
+  display: none;
+}
+
+/* The two gaps, measured: down the side, and across the corner on the diagonal */
+.nest::before,
+.nest::after {
+  content: "";
+  position: absolute;
+  background: var(--_state);
+}
+
+.nest::before {
+  inset: 0 auto auto var(--_side);
+  inline-size: var(--_ring);
+  block-size: var(--padding);
+}
+
+.nest::after {
+  inset: var(--t) auto auto var(--t);
+  inline-size: var(--gap);
+  block-size: var(--_ring);
+  transform-origin: 0 0;
+  rotate: 45deg;
+}
+
+.nest__label {
+  position: absolute;
+  color: var(--_state);
+  font: 600 var(--_label) / 1 var(--font-mono);
+  white-space: nowrap;
+}
+
+.nest__label--side {
+  bottom: calc(100% + var(--border) + 6px / var(--zoom));
+  left: var(--_side);
+  translate: -50% 0;
+}
+
+.nest__label--corner {
+  right: calc(100% + var(--border) - 6px / var(--zoom));
+  bottom: calc(100% + var(--border) - 6px / var(--zoom));
+}

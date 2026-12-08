@@ -1,0 +1,207 @@
+---
+import Control from "../components/Control.astro";
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
+import WildExample from "../components/WildExample.astro";
+import WildSection from "../components/WildSection.astro";
+import Playground from "../layouts/Playground.astro";
+import dialog from "../playgrounds/nested-corners/examples/dialog.css?raw";
+import menu from "../playgrounds/nested-corners/examples/menu.css?raw";
+import photo from "../playgrounds/nested-corners/examples/photo.css?raw";
+import "../shared/controls.css";
+import "../shared/compat.css";
+import "../shared/tour.css";
+import "../shared/info.css";
+import "../shared/groups.css";
+import "../shared/grid.css";
+import "../shared/wild.css";
+import "../playgrounds/nested-corners/style.css";
+
+// One box in a box. The script sets --radius, --padding, --border and --own on .nests; each demo picks its inner
+// corner (data-mode). The rings show each corner's circle and its centre.
+const nest = (mode, title, text) => `
+        <figure class="nest-demo" data-mode="${mode}">
+          <figcaption class="nest-demo__head">
+            <span class="nest-demo__title">${title}</span>
+            <span class="nest-demo__text">${text}</span>
+          </figcaption>
+          <ul class="nest-demo__checks" aria-live="polite"></ul>
+          <div class="nest-demo__stage">
+            <div class="nest">
+              <span class="nest__label nest__label--side"></span>
+              <span class="nest__label nest__label--corner"></span>
+              <div class="nest__inner"></div>
+              <span class="nest__ring nest__ring--outer" aria-hidden="true"></span>
+              <span class="nest__ring nest__ring--inner" aria-hidden="true"></span>
+            </div>
+          </div>
+          <p class="nest-demo__sum"></p>
+        </figure>`;
+
+const presets = [
+  { id: "card", name: "Card", text: "radius 24 · padding 8", values: "24 8 0 0" },
+  { id: "popover", name: "Popover", text: "12 · 4 · a 1px border", values: "12 4 1 0" },
+  { id: "dialog", name: "Dialog", text: "16 · 16 · own radius 6", values: "16 16 0 6" },
+];
+---
+
+<Playground
+  title="Nested Corners"
+  views
+  description="A rounded box inside a rounded box: give the inner one the outer radius minus the padding (and the border), so both corners share one centre and the gap stays even all the way round."
+  appClass="corners-playground"
+  tour
+  nav={[
+    { id: "settings", label: "Settings" },
+    { id: "demo", label: "Same vs matched" },
+    { id: "code", label: "CSS and tips" },
+    { id: "in-the-wild", label: "In the wild" },
+    { id: "browser-support", label: "Browser support" },
+    { id: "reference", label: "Reference" },
+  ]}
+  features={[
+    {
+      feature: "min-max-clamp",
+      label: "max() and calc()",
+      test: "border-radius: max(6px, calc(24px - 8px))",
+      caniuse: "css-math-functions",
+      note: "Only needed for the floor (Own radius): the plain formula is calc(), which every browser has",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/max",
+    },
+  ]}
+  references={[
+    {
+      title: "Ariakit: same radius inside and out? The gap swells at the corners (video)",
+      url: "https://ariakit.org",
+      source: "Ariakit",
+    },
+    {
+      title: "border-radius",
+      url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-radius",
+      source: "MDN",
+    },
+  ]}
+>
+  <p class="app__intro" slot="intro">
+    Put a rounded box inside another with the <strong>same</strong> radius and the gap between them swells at the
+    corners. The fix is one subtraction: <strong>inner radius = outer radius − padding − border</strong>. Then both
+    corners share one centre and the gap is even all the way round.
+  </p>
+
+  <ForDesigners slug="nested-corners" />
+
+  <div class="groups" id="settings">
+    <fieldset class="group group--outer">
+      <legend class="group__title" id="outer-title">Outer box</legend>
+      <div class="controls">
+        <Control id="radius" label="Radius" min={0} max={48} step={1} value={24} unit="px" />
+        <Control id="padding" label="Padding" min={0} max={32} step={1} value={8} unit="px" />
+        <Control id="border" label="Border" min={0} max={8} step={1} value={0} unit="px" />
+      </div>
+    </fieldset>
+
+    <fieldset class="group group--inner">
+      <legend class="group__title" id="inner-title">Inner box <span class="group__hint">on the matched side</span></legend>
+      <div class="controls">
+        <Control id="own" label="Own radius" min={0} max={16} step={1} value={0} unit="px" hint="The least the inner corner gets, for when the formula runs out" />
+        <Control id="zoom" label="Zoom" min={1} max={3} step={0.5} value={2} unit="×" inputmode="decimal" />
+      </div>
+      <label class="switch">
+        <input class="switch__input" type="checkbox" id="rings" checked>
+        <span class="switch__label">Show the circles and their centres</span>
+      </label>
+    </fieldset>
+
+    <fieldset class="group group--presets">
+      <legend class="group__title" id="presets-title">Try</legend>
+      <div class="choices choices--two">
+        {presets.map((p) => (
+          <label class="choice">
+            <input class="choice__input" type="radio" name="preset" value={p.id} data-values={p.values} checked={p.id === "card"}>
+            <span class="choice__name">{p.name}</span>
+            <span class="choice__text">{p.text}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  </div>
+
+  <section class="stage" aria-labelledby="stage-title" id="demo">
+    <div class="stage__bar">
+      <h2 class="stage__heading" id="stage-title">Same vs matched</h2>
+      <span class="stage__hint">Dashed circles: each corner's curve · dots: their centres · numbers: the gap on the side and at the corner</span>
+    </div>
+    <div class="nests" id="nests" set:html={`${nest("same", "Same radius", "inner = outer")}${nest("matched", "Matched", "inner = outer − padding − border")}
+    `} />
+  </section>
+
+  <ForDevelopers>
+  <div class="compare" id="code">
+    <div class="card">
+      <div class="card__head">
+        <span class="card__title">CSS</span>
+        <button class="card__button card__button--icon tip" type="button" id="copy" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+      </div>
+      <pre class="card__code"><code id="css-code"></code></pre>
+    </div>
+    <div class="card">
+      <div class="card__head"><span class="card__title">Good to know</span></div>
+      <ul class="tips">
+        <li><strong>Why it works:</strong> two curves stay the same distance apart only if they share a centre. The inner corner starts <em>padding + border</em> further in, so its radius must be that much smaller.</li>
+        <li><strong>Why the same radius swells:</strong> the corners' centres sit apart on a diagonal, so the gap there is the padding times √2: 11.3px for 8px of padding.</li>
+        <li><strong>No <code>max(0px, …)</code> needed:</strong> <code>border-radius</code> can't be negative, so a <code>calc()</code> below zero simply gives a square corner.</li>
+        <li><strong>When it runs out:</strong> from about 16px of padding the inner corner is nearly square, which looks wrong on buttons and inputs. Let them keep their own radius: <code>max(6px, calc(…))</code>. With that much space around them, nobody sees the corners as a pair.</li>
+        <li><strong>Set it once:</strong> custom properties inherit, so the children can read <code>--radius</code>, <code>--padding</code> and <code>--border</code> from the box. Change the box and every inner corner follows.</li>
+        <li><strong>Pills stay pills:</strong> <code>999px − 4px</code> is still a pill, so a segmented control needs no special case.</li>
+        <li><strong>Outlines do it for you:</strong> with <code>outline-offset</code>, browsers grow the outline's radius by the offset, so a focus ring outside a rounded box is already concentric.</li>
+      </ul>
+    </div>
+  </div>
+  </ForDevelopers>
+
+  <WildSection>
+    <WildExample id="menu" title="Popover menu" css={menu}>
+      <Fragment slot="text">A tight one: 12px corners, 4px of padding and a 1px border, so each item gets <strong>7px</strong>. Hover the items: the highlight hugs the corner.</Fragment>
+      <div class="menu">
+        <p class="menu__field">Design</p>
+        <div class="menu__list" role="menu" aria-label="Suggestions">
+          <button class="menu__item" type="button" role="menuitem">Design system</button>
+          <button class="menu__item" type="button" role="menuitem">Design tokens</button>
+          <button class="menu__item" type="button" role="menuitem">Design review</button>
+        </div>
+      </div>
+    </WildExample>
+
+    <WildExample id="photo" title="Photo card" css={photo} control={{ label: "Card radius", var: "--card-radius", min: 8, max: 40, step: 2, value: 24, unit: "px" }}>
+      <Fragment slot="text">The photo's corners come from the card's: move the slider and they follow, always 8px in.</Fragment>
+      <article class="photo">
+        <div class="photo__image" role="img" aria-label="Mountains at dusk"></div>
+        <div class="photo__body">
+          <h4 class="photo__title">Lake Louise</h4>
+          <p class="photo__text">3 nights · from $640</p>
+        </div>
+      </article>
+    </WildExample>
+
+    <WildExample id="dialog" title="Dialog" css={dialog}>
+      <Fragment slot="text">Lots of room: 16 − 16 − 1 is <strong>below 0</strong>, and square buttons would look wrong. So the field and the buttons keep their own 6px with <code>max()</code>.</Fragment>
+      <div class="rename">
+        <h4 class="rename__title">Rename project</h4>
+        <p class="rename__text">Pick a name your team will recognise.</p>
+        <input class="rename__input" type="text" value="Ariakit UI" aria-label="Project name">
+        <div class="rename__actions">
+          <button class="rename__button" type="button">Cancel</button>
+          <button class="rename__button rename__button--primary" type="button">Save</button>
+        </div>
+      </div>
+    </WildExample>
+  </WildSection>
+
+  <script>
+    import "../shared/compat.js";
+    import "../shared/tour.js";
+    import "../shared/info.js";
+    import "../shared/wild.js";
+    import "../playgrounds/nested-corners/script.js";
+  </script>
+</Playground>

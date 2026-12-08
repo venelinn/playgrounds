@@ -193,6 +193,7 @@ const demo = (balanced, title, text) => `
         <li><strong>One <code>--edge</code>, two children:</strong> the icon and the label each say how far they want to move; <code>:first-child</code> and <code>:last-child</code> apply it. Move the icon to the end and nothing else changes. With only the icon, it is first <em>and</em> last, so it moves on both sides and the button becomes a circle.</li>
         <li><strong>Roundness is a number</strong> (<code>--round</code>, 0 to 1), not a length: the original multiplies <code>r × r</code>, and multiplying two lengths in <code>calc()</code> doesn't work in every browser yet.</li>
         <li><strong>Everything is in <code>em</code> and <code>lh</code></strong>, so the button keeps its balance at any text size.</li>
+        <li><strong>A pill inside a box?</strong> Its corners need matching too: see the <a href="../nested-corners/index.html">Nested Corners</a> playground.</li>
         <li><strong>Older browsers:</strong> without the <code>cap</code> unit (Chrome before 118) the gap stays <code>--py</code>, thanks to <code>@supports</code>. Without <code>pi</code> the margins are dropped and the pill is plain, never broken.</li>
       </ul>
     </div>

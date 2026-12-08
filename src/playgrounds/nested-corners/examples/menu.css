@@ -1,0 +1,55 @@
+/* A suggestions popover under a search field. Tight: 12px corners, 4px padding and a 1px border, so each item's
+   highlight gets 12 − 4 − 1 = 7px and hugs the corner. */
+.menu {
+  width: min(100%, 260px);
+  margin-inline: auto;
+  color: light-dark(#1f2937, #f3f4f6);
+  font: 14px / 1.4 system-ui, sans-serif;
+}
+
+.menu__field {
+  margin: 0 0 6px;
+  padding: 8px 12px;
+  border: 1px solid light-dark(#cbd2dc, #3a3f48);
+  border-radius: 8px;
+}
+
+.menu__list {
+  --radius: 12px;
+  --padding: 4px;
+  --border: 1px;
+
+  display: grid;
+  padding: var(--padding);
+  border: var(--border) solid light-dark(#dde2ea, #30343c);
+  border-radius: var(--radius);
+  background: light-dark(#ffffff, #1d2026);
+  box-shadow: 0 8px 24px light-dark(#0f172a1f, #00000066);
+}
+
+.menu__item {
+  padding: 8px 10px;
+  border: 0;
+  /* the same centre as the popover's corner */
+  border-radius: calc(var(--radius) - var(--padding) - var(--border));
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu__item:focus-visible {
+  outline: 2px solid light-dark(#4f46e5, #a5b4fc);
+  outline-offset: -2px;
+}
+
+/* The first item starts highlighted, as if the arrow keys were on it */
+.menu__item:first-child,
+.menu__item:hover {
+  background: light-dark(#eef1f5, #2a2e36);
+}
+
+.menu__list:hover .menu__item:first-child:not(:hover) {
+  background: none;
+}

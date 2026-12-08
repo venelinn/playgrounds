@@ -36,6 +36,7 @@ const tiles = {
   accordion: { cats: "components", added: "2026-12-02", isNew: true },
   spacing: { cats: "layout", added: "2026-12-05", isNew: true, video: true },
   tabs: { cats: "components", added: "2026-12-07", isNew: true },
+  "nested-corners": { cats: "colour values", added: "2026-12-08", isNew: true },
 };
 const count = (id) => Object.values(tiles).filter((t) => t.cats.split(" ").includes(id)).length;
 // The <li> attributes and the badge for one tile
@@ -350,6 +351,20 @@ const badge = (slug) => {
         <span class="tile__text">Tabs that flow into their panel with a curve at each foot: one radial gradient per side, a one-pixel ring, a fifth of a pixel to smooth it, and :has() for the first tab.</span>
         <span class="tile__footer">
           <span class="tile__tags"><code>radial-gradient()</code><code>:has()</code></span>
+          <span class="tile__arrow" aria-hidden="true">→</span>
+        </span>
+      </a>
+    </li>
+    <li class="home__item" {...item("nested-corners")}>
+      <a class="tile" href="./nested-corners/index.html">
+        <Fragment set:html={badge("nested-corners")} />
+        <span class="tile__preview" aria-hidden="true">
+          <span class="corners-mini"><span class="corners-mini__box"><span class="corners-mini__inner"></span></span><span class="corners-mini__box corners-mini__box--matched"><span class="corners-mini__inner"></span></span></span>
+        </span>
+        <span class="tile__name">Nested Corners</span>
+        <span class="tile__text">A rounded box inside a rounded box: the inner radius is the outer one minus the padding and the border, so the gap stays even round the corner.</span>
+        <span class="tile__footer">
+          <span class="tile__tags"><code>calc()</code><code>max()</code></span>
           <span class="tile__arrow" aria-hidden="true">→</span>
         </span>
       </a>

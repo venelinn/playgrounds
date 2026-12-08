@@ -1264,3 +1264,31 @@ body:has(.home) {
   border-radius: var(--_r);
   background: var(--field);
 }
+
+/* Nested Corners tile: the same box twice, the inner corner the same radius (left) and matched (right) */
+.corners-mini {
+  display: flex;
+  gap: var(--spacing-3);
+}
+
+.corners-mini__box {
+  --_radius: 20px;
+  --_padding: 9px;
+  --_inner: var(--_radius);
+
+  inline-size: 72px;
+  padding: var(--_padding);
+  border-radius: var(--_radius);
+  background: color-mix(in oklab, var(--text) 14%, var(--field));
+}
+
+.corners-mini__box--matched {
+  --_inner: calc(var(--_radius) - var(--_padding));
+}
+
+.corners-mini__inner {
+  display: block;
+  block-size: 40px;
+  border-radius: var(--_inner);
+  background: color-mix(in oklab, var(--accent) 45%, var(--field));
+}
