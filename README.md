@@ -27,6 +27,7 @@ Plain HTML, CSS and JavaScript. The pages are [Astro](https://astro.build/) comp
 | [Spacing](src/pages/spacing.astro)                     | Three named gaps on an 8px scale, measured like a design tool: `gap` over margins, `round()` onto the grid, `text-box` trim around text                      | [README](src/playgrounds/spacing/README.md) · [specs](src/playgrounds/spacing/docs/specs/README.md)                     |
 | [Folder Tabs](src/pages/tabs.astro)                    | Tabs that flow into their panel with an outward curve: one `radial-gradient` per side, a one-pixel ring, stops softened by 0.2px, `:has()` for the first tab | [README](src/playgrounds/tabs/README.md) · [specs](src/playgrounds/tabs/docs/specs/README.md)                           |
 | [Nested Corners](src/pages/nested-corners.astro)       | A rounded box in a rounded box: inner radius = outer − padding − border, so the gap stays even; `max()` keeps buttons' own radius when it runs out           | [README](src/playgrounds/nested-corners/README.md) · [specs](src/playgrounds/nested-corners/docs/specs/README.md)       |
+| [Focusgroup](src/pages/focusgroup.astro)               | One HTML attribute makes a toolbar, tabs or a menu one Tab stop with arrow keys inside; a fallback script for Firefox and Safari                             | [README](src/playgrounds/focusgroup/README.md) · [specs](src/playgrounds/focusgroup/docs/specs/README.md)               |
 
 **Brands** (their own section on the index page): one page per design system, its type scale as `clamp()`.
 

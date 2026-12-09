@@ -96,6 +96,15 @@
         chrome_android: { version: "139" },
       },
     },
+    focusgroup: {
+      name: "focusgroup",
+      baseline: { status: "limited" },
+      browser_implementations: {
+        chrome: { version: "150" },
+        edge: { version: "150" },
+        chrome_android: { version: "150" },
+      },
+    },
     "gap-decorations": {
       name: "Gap decorations",
       baseline: { status: "limited" },
@@ -473,6 +482,7 @@
   // or "dom:name" for one of the DOM checks below.
   const DOM_TESTS = {
     popover: () => "popover" in HTMLElement.prototype,
+    focusgroup: () => "focusGroup" in HTMLElement.prototype,
     "details-name": () => "name" in HTMLDetailsElement.prototype,
     "details-content": () => CSS.supports("selector(::details-content)"),
     has: () => CSS.supports("selector(:has(a))"),

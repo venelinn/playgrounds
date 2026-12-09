@@ -11,6 +11,7 @@ interface Part {
   text?: string;
   css?: string;
   js?: string;
+  html?: string; // shown as written (the demo injects the same string with set:html)
 }
 
 interface Control {
@@ -32,14 +33,16 @@ interface Props {
   parts?: Part[];
   wide?: boolean; // the card spans the whole row
   control?: Control; // a slider under the example, standing in for the app
+  codeLabel?: string; // "Show CSS" by default; e.g. "code" when the parts are markup and scripts too
 }
 
-const { id, title, css, parts: partsProp, wide = false, control } = Astro.props;
+const { id, title, css, parts: partsProp, wide = false, control, codeLabel = "CSS" } = Astro.props;
 // Files end with a newline; the code boxes shouldn't
 const parts: Part[] = (partsProp ?? [{ css }]).map((part) => ({
   ...part,
   css: part.css?.trimEnd(),
   js: part.js?.trimEnd(),
+  html: part.html?.trimEnd(),
 }));
 const allCss = parts.flatMap((part) => (part.css ? [part.css] : [])).join("\n\n");
 const dialog = `wild-${id}-dialog`;
@@ -66,13 +69,13 @@ const shown = (c: Control) => (c.unit ? (c.prefix ? `${c.unit}${c.value}` : `${c
   <div class="wild-card__foot">
     <button class="wild-card__show" type="button" commandfor={dialog} command="show-modal">
       <span class="wild-card__show-icon" aria-hidden="true"></span>
-      Show CSS
+      Show {codeLabel}
     </button>
   </div>
   <dialog class="wild-dialog" id={dialog} closedby="any" aria-labelledby={`${dialog}-title`}>
     <div class="wild-dialog__head">
       <div class="wild-dialog__heading">
-        <p class="wild-dialog__eyebrow">CSS · In the wild</p>
+        <p class="wild-dialog__eyebrow">{codeLabel === "CSS" ? "CSS" : "Code"} · In the wild</p>
         <h4 class="wild-dialog__title" id={`${dialog}-title`}>{title}</h4>
       </div>
       <div class="wild-dialog__actions">
@@ -93,7 +96,7 @@ const shown = (c: Control) => (c.unit ? (c.prefix ? `${c.unit}${c.value}` : `${c
             <div class="wild-dialog__code-box">
               <button class="wild-dialog__copy card__button--icon tip tip--end" type="button" data-copy={codeId} aria-label={part.title ? `Copy ${part.title}` : "Copy"}><span class="card__icon" aria-hidden="true"></span></button>
               <div class="wild-dialog__body">
-                <pre class="card__code wild-dialog__code"><code id={codeId}>{part.css ?? part.js}</code></pre>
+                <pre class="card__code wild-dialog__code"><code id={codeId}>{part.css ?? part.js ?? part.html}</code></pre>
               </div>
             </div>
           </>

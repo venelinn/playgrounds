@@ -1,0 +1,102 @@
+/* A file row with a "more" menu. The menu sits under its button where anchor positioning works, and in the
+   middle of the screen (the popover's default) where it doesn't. */
+.file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 280px);
+  margin-inline: auto;
+  padding: 8px 8px 8px 10px;
+  border: 1px solid light-dark(#dde2ea, #30343c);
+  border-radius: 10px;
+  background: light-dark(#ffffff, #1d2026);
+  color: light-dark(#1f2937, #f3f4f6);
+  font: 14px / 1.4 system-ui, sans-serif;
+}
+
+.file__icon {
+  padding: 4px 5px;
+  border-radius: 5px;
+  background: light-dark(#fee2e2, #4c1d1d);
+  color: light-dark(#b91c1c, #fca5a5);
+  font: 700 10px / 1 system-ui, sans-serif;
+}
+
+.file__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file__more {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  anchor-name: --file-more;
+
+  & svg {
+    width: 18px;
+    fill: currentColor;
+  }
+
+  &:hover,
+  &:has(+ :popover-open) {
+    background: light-dark(#eef1f5, #2a2e36);
+  }
+}
+
+.file__menu {
+  min-width: 160px;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid light-dark(#dde2ea, #30343c);
+  border-radius: 10px;
+  background: light-dark(#ffffff, #23262d);
+  box-shadow: 0 8px 24px light-dark(#0f172a24, #00000080);
+  color: light-dark(#1f2937, #f3f4f6);
+  font: 14px / 1.4 system-ui, sans-serif;
+
+  &:popover-open {
+    display: grid;
+  }
+
+  @supports (position-area: bottom) {
+    position-anchor: --file-more;
+    position-area: bottom span-left;
+    position-try-fallbacks: flip-block;
+    margin-block: 4px;
+  }
+}
+
+.file__item {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: light-dark(#eef1f5, #2f333c);
+  }
+
+  &:focus-visible {
+    outline: 2px solid light-dark(#4f46e5, #a5b4fc);
+    outline-offset: -2px;
+  }
+}
+
+.file__item--danger {
+  color: light-dark(#b91c1c, #fca5a5);
+}

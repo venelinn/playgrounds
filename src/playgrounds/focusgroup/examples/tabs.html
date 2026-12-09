@@ -1,0 +1,12 @@
+<div class="plan">
+  <!-- nomemory + focusgroupstart on the selected tab: Tab always lands on it, as the ARIA tabs pattern asks -->
+  <div class="plan__tabs" role="tablist" focusgroup="tablist nomemory" aria-label="Billing">
+    <button class="plan__tab" type="button" role="tab" id="plan-monthly" aria-selected="true" aria-controls="plan-panel" focusgroupstart>Monthly</button>
+    <button class="plan__tab" type="button" role="tab" id="plan-yearly" aria-selected="false" aria-controls="plan-panel">Yearly</button>
+    <button class="plan__tab" type="button" role="tab" id="plan-team" aria-selected="false" aria-controls="plan-panel">Team</button>
+  </div>
+  <div class="plan__panel" id="plan-panel" role="tabpanel" aria-labelledby="plan-monthly">
+    <p class="plan__price"><strong>$12</strong> a month</p>
+    <p class="plan__text">Cancel any time.</p>
+  </div>
+</div>

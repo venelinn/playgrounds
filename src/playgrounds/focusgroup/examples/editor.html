@@ -1,0 +1,38 @@
+<div class="editor">
+  <!-- Three groups, three Tab stops. The arrow keys move inside each one. The roles are written out: Chrome adds
+       them for you, but other browsers and checkers can't see that. -->
+  <div class="editor__bar">
+    <div class="editor__group" role="toolbar" focusgroup="toolbar" aria-label="Text style">
+      <button class="editor__tool" type="button" aria-pressed="true" aria-label="Bold"><b>B</b></button>
+      <button class="editor__tool" type="button" aria-pressed="false" aria-label="Italic"><i>I</i></button>
+      <button class="editor__tool" type="button" aria-pressed="false" aria-label="Underline"><u>U</u></button>
+      <button class="editor__tool" type="button" aria-pressed="false" aria-label="Strikethrough"><s>S</s></button>
+    </div>
+
+    <!-- Pick one. nomemory + focusgroupstart: Tab always lands on the alignment that's picked -->
+    <div class="editor__group" role="toolbar" focusgroup="toolbar nomemory" aria-label="Alignment">
+      <button class="editor__tool" type="button" aria-pressed="true" focusgroupstart data-align="start" aria-label="Align left">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4h12M3 7.5h8M3 11h12M3 14.5h8" /></svg>
+      </button>
+      <button class="editor__tool" type="button" aria-pressed="false" data-align="center" aria-label="Centre">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4h12M5 7.5h8M3 11h12M5 14.5h8" /></svg>
+      </button>
+      <button class="editor__tool" type="button" aria-pressed="false" data-align="end" aria-label="Align right">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4h12M7 7.5h8M3 11h12M7 14.5h8" /></svg>
+      </button>
+    </div>
+
+    <div class="editor__group" role="toolbar" focusgroup="toolbar" aria-label="Insert">
+      <button class="editor__tool" type="button" aria-label="Link">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7.5 10.5l3-3M8 5.5l1-1a3 3 0 014.2 4.2l-1 1M10 12.5l-1 1a3 3 0 01-4.2-4.2l1-1" /></svg>
+      </button>
+      <button class="editor__tool" type="button" aria-label="Quote">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4v10M7.5 6h6.5M7.5 9h6.5M7.5 12h4" /></svg>
+      </button>
+      <button class="editor__tool" type="button" aria-label="Code">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 5L2.5 9l4 4M11.5 5l4 4-4 4" /></svg>
+      </button>
+    </div>
+  </div>
+  <p class="editor__text">Tab hops between the three groups. The arrow keys move inside a group, and Enter or Space presses the button.</p>
+</div>

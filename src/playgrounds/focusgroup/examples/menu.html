@@ -1,0 +1,16 @@
+<div class="file">
+  <span class="file__icon" aria-hidden="true">PDF</span>
+  <span class="file__name">Q3 report.pdf</span>
+  <button class="file__more" type="button" popovertarget="file-menu" aria-label="More actions">
+    <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.4" /><circle cx="9" cy="9" r="1.4" /><circle cx="14" cy="9" r="1.4" /></svg>
+  </button>
+  <!-- No script: the popover opens it, autofocus puts you on the first item, focusgroup does the arrows,
+       and each item closes the menu again -->
+  <div class="file__menu" id="file-menu" popover role="menu" focusgroup="menu" aria-label="File actions">
+    <button role="menuitem" class="file__item" type="button" popovertarget="file-menu" popovertargetaction="hide" autofocus>Open</button>
+    <button role="menuitem" class="file__item" type="button" popovertarget="file-menu" popovertargetaction="hide">Rename</button>
+    <button role="menuitem" class="file__item" type="button" popovertarget="file-menu" popovertargetaction="hide">Duplicate</button>
+    <button role="menuitem" class="file__item" type="button" popovertarget="file-menu" popovertargetaction="hide">Download</button>
+    <button role="menuitem" class="file__item file__item--danger" type="button" popovertarget="file-menu" popovertargetaction="hide">Delete</button>
+  </div>
+</div>

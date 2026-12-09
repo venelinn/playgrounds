@@ -1,0 +1,249 @@
+---
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
+import WildExample from "../components/WildExample.astro";
+import WildSection from "../components/WildSection.astro";
+import Playground from "../layouts/Playground.astro";
+import editorCss from "../playgrounds/focusgroup/examples/editor.css?raw";
+import editorHtml from "../playgrounds/focusgroup/examples/editor.html?raw";
+import editorJs from "../playgrounds/focusgroup/examples/editor.js?raw";
+import menuCss from "../playgrounds/focusgroup/examples/menu.css?raw";
+import menuHtml from "../playgrounds/focusgroup/examples/menu.html?raw";
+import tabsCss from "../playgrounds/focusgroup/examples/tabs.css?raw";
+import tabsHtml from "../playgrounds/focusgroup/examples/tabs.html?raw";
+import tabsJs from "../playgrounds/focusgroup/examples/tabs.js?raw";
+import fallbackJs from "../playgrounds/focusgroup/fallback.js?raw";
+import "../shared/controls.css";
+import "../shared/compat.css";
+import "../shared/tour.css";
+import "../shared/info.css";
+import "../shared/groups.css";
+import "../shared/grid.css";
+import "../shared/wild.css";
+import "../playgrounds/focusgroup/style.css";
+
+// The fallback every example runs on in Firefox and Safari (fallback.js, imported in the script below)
+const fallback = {
+  title: "For other browsers",
+  text: "Firefox and Safari don't have focusgroup yet. This reads the same attribute and does the same job; where the browser has focusgroup it does nothing.",
+  js: fallbackJs,
+};
+
+// One side of the stage. The script builds the widget inside .pair__stage from the settings.
+const pair = (mode, title) => `
+        <figure class="pair" data-mode="${mode}">
+          <figcaption class="pair__head">
+            <span class="pair__title">${title}</span>
+            <code class="pair__attr"></code>
+          </figcaption>
+          <ul class="pair__checks"></ul>
+          <div class="pair__stage"></div>
+          <ol class="pair__log" aria-label="Keys pressed, newest first"></ol>
+        </figure>`;
+
+const behaviors = [
+  { id: "toolbar", text: "← → · stops at the ends" },
+  { id: "tablist", text: "← → · wraps · tabs" },
+  { id: "radiogroup", text: "all four arrows · wraps" },
+  { id: "listbox", text: "↑ ↓ · stops at the ends" },
+  { id: "menu", text: "↑ ↓ · wraps · menu items" },
+  { id: "menubar", text: "← → · wraps · menu items" },
+];
+
+const axes = [
+  { id: "default", name: "Default", text: "" },
+  { id: "inline", name: "inline", text: "← → only" },
+  { id: "block", name: "block", text: "↑ ↓ only" },
+];
+---
+
+<Playground
+  title="Focusgroup"
+  views
+  description="One HTML attribute for toolbars, tabs, radio groups and menus: the whole group is one Tab stop, and the arrow keys move inside it. No roving-tabindex script."
+  appClass="focusgroup-playground"
+  tour
+  nav={[
+    { id: "settings", label: "Settings" },
+    { id: "demo", label: "Plain vs focusgroup" },
+    { id: "code", label: "HTML and tips" },
+    { id: "in-the-wild", label: "In the wild" },
+    { id: "browser-support", label: "Browser support" },
+    { id: "reference", label: "Reference" },
+  ]}
+  features={[
+    {
+      feature: "focusgroup",
+      label: "focusgroup",
+      test: "dom:focusgroup",
+      caniuse: "focusgroup",
+      note: "Chrome and Edge only: ship the fallback script (In the wild) for Firefox and Safari",
+      mdn: "",
+    },
+  ]}
+  references={[
+    {
+      title: "The best new CSS of 2026 (video, focusgroup at 8:05)",
+      url: "https://www.youtube.com/@KevinPowell",
+      source: "Kevin Powell",
+    },
+    {
+      title: "Request for developer feedback: focusgroup",
+      url: "https://developer.chrome.com/blog/focusgroup-rfc",
+      source: "Chrome for Developers",
+    },
+    {
+      title: "Scoped focusgroup (explainer)",
+      url: "https://open-ui.org/components/scoped-focusgroup.explainer/",
+      source: "Open UI",
+    },
+    {
+      title: "Focusgroup tests",
+      url: "https://adrianroselli.com/2026/07/focusgroup-tests.html",
+      source: "Adrian Roselli",
+    },
+  ]}
+>
+  <p class="app__intro" slot="intro">
+    A toolbar of six buttons is six Tab stops. Add <code>focusgroup="toolbar"</code> and it becomes
+    <strong>one</strong>: Tab goes in and out, the <strong>arrow keys</strong> move inside, and the browser remembers
+    where you were. The job a roving-tabindex script used to do, in one attribute.
+  </p>
+
+  <ForDesigners slug="focusgroup" />
+
+  <div class="groups" id="settings">
+    <fieldset class="group group--behavior">
+      <legend class="group__title" id="behavior-title">Behaviour <span class="group__hint">the first word</span></legend>
+      <div class="choices choices--two">
+        {behaviors.map((b) => (
+          <label class="choice">
+            <input class="choice__input" type="radio" name="behavior" value={b.id} checked={b.id === "tablist"}>
+            <span class="choice__name">{b.id}</span>
+            <span class="choice__text">{b.text}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="group group--options">
+      <legend class="group__title" id="options-title">Options <span class="group__hint">the words after it</span></legend>
+      <div class="choices">
+        {axes.map((a) => (
+          <label class="choice">
+            <input class="choice__input" type="radio" name="axis" value={a.id} checked={a.id === "default"}>
+            <span class="choice__name">{a.name}</span>
+            <span class="choice__text" id={a.id === "default" ? "axis-default" : undefined}>{a.text}</span>
+          </label>
+        ))}
+      </div>
+      <div class="switches">
+        <label class="switch">
+          <input class="switch__input" type="checkbox" id="wrap" checked>
+          <span class="switch__label">Wrap round at the ends <code>wrap</code></span>
+        </label>
+        <label class="switch">
+          <input class="switch__input" type="checkbox" id="nomemory">
+          <span class="switch__label">Forget the last button <code>nomemory</code></span>
+        </label>
+        <label class="switch">
+          <input class="switch__input" type="checkbox" id="start">
+          <span class="switch__label">Tab lands on the third <code>focusgroupstart</code></span>
+        </label>
+      </div>
+    </fieldset>
+  </div>
+
+  <section class="stage" aria-labelledby="stage-title" id="demo">
+    <div class="stage__bar">
+      <h2 class="stage__heading" id="stage-title">Plain vs focusgroup</h2>
+      <span class="stage__hint">Click a button or Tab in, then try the arrows, Home and End · ⇥ a Tab stop</span>
+    </div>
+    <p class="stage__check" id="support"></p>
+    <div class="pairs" id="pairs" set:html={`${pair("plain", "Plain buttons")}${pair("focusgroup", "With focusgroup")}
+    `} />
+  </section>
+
+  <ForDevelopers>
+  <div class="compare" id="code">
+    <div class="card">
+      <div class="card__head">
+        <span class="card__title">HTML</span>
+        <button class="card__button card__button--icon tip" type="button" id="copy" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+      </div>
+      <pre class="card__code"><code id="html-code"></code></pre>
+    </div>
+    <div class="card">
+      <div class="card__head"><span class="card__title">Good to know</span></div>
+      <ul class="tips">
+        <li><strong>It moves focus, nothing else:</strong> a <code>tablist</code> doesn't set <code>aria-selected</code> or show a panel, and a <code>radiogroup</code> doesn't set <code>aria-checked</code>. Keep your click handler for that.</li>
+        <li><strong>Roles for free, sometimes:</strong> on a plain <code>div</code>, Chrome adds the group's role and its buttons' (tab, radio, menuitem). A <code>ul</code> or <code>nav</code> keeps its own, and <code>listbox</code> leaves buttons as buttons, so add <code>role="option"</code>.</li>
+        <li><strong>Land on the picked one:</strong> for tabs and radios, use <code>nomemory</code> and move <code>focusgroupstart</code> to the selected item. Then Tab always lands there, as the ARIA patterns ask.</li>
+        <li><strong>A line, not a grid:</strong> in a <code>radiogroup</code>, ↓ goes to the <em>next</em> button, not the one below. Two-dimensional grids are a later version.</li>
+        <li><strong>Right to left:</strong> ← and → follow the text direction, so in Arabic or Hebrew → goes back.</li>
+        <li><strong>Careful with <code>focusgroup="none"</code>:</strong> the arrows skip that item, but in Chrome every button after it becomes its own Tab stop too (Adrian Roselli's tests). Use a separate group.</li>
+        <li><strong>Feature check:</strong> <code>'focusGroup' in HTMLElement.prototype</code>, with a capital G. The lowercase one in Chrome's first post is always false.</li>
+      </ul>
+    </div>
+  </div>
+  </ForDevelopers>
+
+  <WildSection>
+    <WildExample
+      id="editor"
+      title="Writing toolbar"
+      wide
+      codeLabel="code"
+      parts={[
+        { title: "The markup", text: "Three groups, so three Tab stops. Alignment lands on the pressed one: nomemory + focusgroupstart.", html: editorHtml },
+        { title: "The look", text: "The pressed and picked buttons style the text with :has().", css: editorCss },
+        { title: "Pressing and picking", text: "focusgroup only moves focus: aria-pressed and aria-checked are still yours.", js: editorJs },
+        fallback,
+      ]}
+    >
+      <Fragment slot="text">Tab hops between <strong>three groups</strong>; the arrows move inside each. Alignment always lands on the one that's picked.</Fragment>
+      <Fragment set:html={editorHtml} />
+    </WildExample>
+
+    <WildExample
+      id="tabs"
+      title="Plan tabs"
+      codeLabel="code"
+      parts={[
+        { title: "The markup", text: "nomemory + focusgroupstart on the selected tab, so Tab always lands on it.", html: tabsHtml },
+        { title: "The look", css: tabsCss },
+        { title: "Selecting", text: "focusgroup moves focus; selecting the tab and filling the panel is yours.", js: tabsJs },
+        fallback,
+      ]}
+    >
+      <Fragment slot="text">← → move and select, and wrap round. However you leave, Tab comes back to the <strong>selected tab</strong>.</Fragment>
+      <Fragment set:html={tabsHtml} />
+    </WildExample>
+
+    <WildExample
+      id="menu"
+      title="File menu"
+      codeLabel="code"
+      parts={[
+        { title: "The markup", text: "popover opens it, autofocus picks the first item, focusgroup does the arrows.", html: menuHtml },
+        { title: "The look", css: menuCss },
+        fallback,
+      ]}
+    >
+      <Fragment slot="text">Open it with the ⋯ button: ↑ ↓ move, Esc closes. <strong>No script</strong> of its own.</Fragment>
+      <Fragment set:html={menuHtml} />
+    </WildExample>
+  </WildSection>
+
+  <script is:inline set:html={editorJs} />
+  <script is:inline set:html={tabsJs} />
+
+  <script>
+    import "../playgrounds/focusgroup/fallback.js";
+    import "../shared/compat.js";
+    import "../shared/tour.js";
+    import "../shared/info.js";
+    import "../shared/wild.js";
+    import "../playgrounds/focusgroup/script.js";
+  </script>
+</Playground>

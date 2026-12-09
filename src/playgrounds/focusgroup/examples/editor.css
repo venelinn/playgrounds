@@ -1,0 +1,92 @@
+/* A writing toolbar in three groups: text style (toggles), alignment (pick one) and insert. */
+.editor {
+  width: 100%;
+  border: 1px solid light-dark(#dde2ea, #30343c);
+  border-radius: 12px;
+  background: light-dark(#ffffff, #1d2026);
+  color: light-dark(#1f2937, #f3f4f6);
+  font: 15px / 1.5 system-ui, sans-serif;
+}
+
+.editor__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 6px;
+  border-bottom: 1px solid light-dark(#e5e8ee, #2c3038);
+}
+
+.editor__group {
+  display: flex;
+  gap: 2px;
+
+  & + & {
+    padding-left: 12px;
+    border-left: 1px solid light-dark(#e5e8ee, #2c3038);
+  }
+}
+
+.editor__tool {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: inherit;
+  font: 600 15px / 1 Georgia, serif;
+  cursor: pointer;
+
+  & svg {
+    width: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 1.6;
+  }
+
+  &:hover {
+    background: light-dark(#eef1f5, #2a2e36);
+  }
+
+  &[aria-pressed="true"] {
+    background: light-dark(#e0e7ff, #312e81);
+    color: light-dark(#3730a3, #c7d2fe);
+  }
+
+  &:focus-visible {
+    outline: 2px solid light-dark(#4f46e5, #a5b4fc);
+    outline-offset: 1px;
+  }
+}
+
+.editor__text {
+  margin: 0;
+  padding: 14px 16px 18px;
+}
+
+/* The buttons style the text: no script needed for that part */
+.editor:has([aria-label="Bold"][aria-pressed="true"]) .editor__text {
+  font-weight: 700;
+}
+
+.editor:has([aria-label="Italic"][aria-pressed="true"]) .editor__text {
+  font-style: italic;
+}
+
+.editor:has([aria-label="Underline"][aria-pressed="true"]) .editor__text {
+  text-decoration: underline;
+}
+
+.editor:has([aria-label="Strikethrough"][aria-pressed="true"]) .editor__text {
+  text-decoration: line-through;
+}
+
+.editor:has([data-align="center"][aria-pressed="true"]) .editor__text {
+  text-align: center;
+}
+
+.editor:has([data-align="end"][aria-pressed="true"]) .editor__text {
+  text-align: end;
+}

@@ -1,0 +1,66 @@
+/* A plan picker: three tabs and one panel. The tabs sit in a pill track; the selected one lifts out of it. */
+.plan {
+  width: min(100%, 280px);
+  margin-inline: auto;
+  color: light-dark(#1f2937, #f3f4f6);
+  font: 14px / 1.4 system-ui, sans-serif;
+}
+
+.plan__tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: light-dark(#eef1f5, #2a2e36);
+}
+
+.plan__tab {
+  flex: 1;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: light-dark(#6b7280, #a1a7b3);
+  font: 600 13px / 1.4 system-ui, sans-serif;
+  cursor: pointer;
+
+  &[aria-selected="true"] {
+    background: light-dark(#ffffff, #1d2026);
+    box-shadow: 0 1px 3px light-dark(#0f172a26, #00000080);
+    color: light-dark(#1f2937, #f3f4f6);
+  }
+
+  &:focus-visible {
+    outline: 2px solid light-dark(#4f46e5, #a5b4fc);
+    outline-offset: 1px;
+  }
+}
+
+.plan__panel {
+  margin-top: 10px;
+  padding: 14px 16px;
+  border: 1px solid light-dark(#dde2ea, #30343c);
+  border-radius: 10px;
+  background: light-dark(#ffffff, #1d2026);
+  text-align: center;
+
+  &:focus-visible {
+    outline: 2px solid light-dark(#4f46e5, #a5b4fc);
+    outline-offset: 2px;
+  }
+}
+
+.plan__price {
+  margin: 0;
+  color: light-dark(#6b7280, #a1a7b3);
+
+  & strong {
+    color: light-dark(#1f2937, #f3f4f6);
+    font-size: 24px;
+  }
+}
+
+.plan__text {
+  margin: 2px 0 0;
+  color: light-dark(#6b7280, #a1a7b3);
+}
