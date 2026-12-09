@@ -21,6 +21,10 @@
   --shadow: #000000b3;
   /* the logo's gradient: page titles and the home wordmark */
   --title-gradient: linear-gradient(90deg, #22d3ee, #8b5cf6, #db2777);
+  /* an arrow up: "better where it's supported" (Progressive enhancement: home tiles and "Browser support") */
+  --enhance-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6l-5 5h3.25v7h3.5v-7H17z'/%3E%3C/svg%3E")
+    center / 100% no-repeat;
 
   /* Spacing scale: steps of 4px (the rules from the Spacing playground). Use these for gap, padding, margin, inset.
      2px is the one exception: hairline nudges (outline offsets, tiny chip padding), never a gap between things.

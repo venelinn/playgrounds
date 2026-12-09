@@ -1,0 +1,112 @@
+/* The green ↑ dot next to a progressive-enhancement playground's title (layouts/Playground.astro, text from
+   src/enhance.ts): the same dot as on the homepage tile, and its popover. shared/enhance.js shows it on hover.
+   Like the "Play walkthrough" pill (shared/video.css), it glows three times when the page loads. */
+
+.title-enhance {
+  --_enhance-ring: color-mix(in srgb, var(--min) 35%, transparent);
+
+  anchor-name: --title-enhance;
+  position: relative;
+  inline-size: var(--spacing-6);
+  block-size: var(--spacing-6);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--min);
+  box-shadow: 0 0 0 3px var(--_enhance-ring);
+  cursor: help;
+
+  /* the arrow */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--on-accent);
+    mask: var(--enhance-mask);
+  }
+
+  &:hover,
+  &:focus-visible,
+  &[data-open="true"] {
+    --_enhance-ring: color-mix(in srgb, var(--min) 60%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: box-shadow 0.15s;
+    animation: title-enhance-glow 2.2s ease-out 0.9s 3;
+
+    /* the arrow nudges up with each glow */
+    &::after {
+      animation: title-enhance-rise 2.2s ease-out 0.9s 3;
+    }
+  }
+}
+
+@keyframes title-enhance-glow {
+  from {
+    box-shadow:
+      0 0 0 3px var(--_enhance-ring),
+      0 0 0 0 color-mix(in srgb, var(--min) 50%, transparent),
+      0 0 18px 2px color-mix(in srgb, var(--min) 45%, transparent);
+  }
+
+  to {
+    box-shadow:
+      0 0 0 3px var(--_enhance-ring),
+      0 0 0 12px color-mix(in srgb, var(--min) 0%, transparent),
+      0 0 18px 2px color-mix(in srgb, var(--min) 0%, transparent);
+  }
+}
+
+@keyframes title-enhance-rise {
+  0%,
+  40%,
+  100% {
+    translate: 0 0;
+  }
+
+  20% {
+    translate: 0 -3px;
+  }
+}
+
+/* The popover: looks like the info tooltips. Under the button where anchor positioning works, centred otherwise. */
+.title-enhance__tip {
+  display: var(--_tip-display, none);
+  gap: var(--spacing-0-5);
+  max-inline-size: min(300px, calc(100vw - 32px));
+  margin: var(--_tip-margin, auto);
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--text);
+  box-shadow: 0 12px 32px var(--shadow);
+  font: var(--type-note);
+
+  &:popover-open {
+    --_tip-display: grid;
+  }
+
+  @supports (anchor-name: --a) {
+    --_tip-margin: var(--spacing-2) 0 0;
+
+    position-anchor: --title-enhance;
+    position-area: bottom span-right;
+    position-try-fallbacks: flip-inline, flip-block;
+    inset: auto;
+  }
+}
+
+.title-enhance__title {
+  font-size: var(--text-sm);
+}
+
+.title-enhance__text {
+  color: var(--text-muted);
+}

@@ -169,7 +169,8 @@ body:has(.home) {
 .home:has(.filter__input[value="colour"]:checked) .home__item:not([data-cat~="colour"]),
 .home:has(.filter__input[value="components"]:checked) .home__item:not([data-cat~="components"]),
 .home:has(.filter__input[value="values"]:checked) .home__item:not([data-cat~="values"]),
-.home:has(.filter__input[value="video"]:checked) .home__item:not([data-cat~="video"]) {
+.home:has(.filter__input[value="video"]:checked) .home__item:not([data-cat~="video"]),
+.home:has(.filter__input[value="enhance"]:checked) .home__item:not([data-cat~="enhance"]) {
   --_item-display: none;
 }
 
@@ -187,6 +188,24 @@ body:has(.home) {
     inset: 0;
     background: var(--on-accent);
     mask: var(--play-mask);
+  }
+}
+
+/* "Progressive enhancement": an arrow up in a green dot, the same green as the tile chip */
+.filter__enhance,
+.tile__enhance-icon {
+  position: relative;
+  inline-size: var(--spacing-4);
+  block-size: var(--spacing-4);
+  border-radius: 50%;
+  background: var(--min);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--on-accent);
+    mask: var(--enhance-mask);
   }
 }
 
@@ -578,6 +597,26 @@ body:has(.home) {
     background: var(--on-accent);
     mask: var(--play-mask);
   }
+}
+
+/* A green ↑ dot on playgrounds whose new feature is a progressive enhancement (enhance in src/pages/index.astro):
+   the page works without it, so it's safe to use today. Just the dot, so it fits next to "New", "Video" and the
+   support pill; the "Progressive enhancement" filter chip above the tiles is its key, like the category dots. */
+.tile__enhance {
+  display: inline-flex;
+  padding: var(--spacing-0-5);
+  border-radius: 999px;
+  background: var(--field);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 4px 12px -4px var(--shadow);
+  color: var(--text);
+  font: var(--type-label);
+}
+
+.tile__enhance-icon {
+  inline-size: var(--spacing-5);
+  block-size: var(--spacing-5);
 }
 
 /* Where the main feature works, on tiles whose feature isn't Baseline yet (limited in src/pages/index.astro) */

@@ -6,7 +6,7 @@ Show what the `focusgroup` attribute does to a group of buttons, compared with p
 
 ## Controls
 
-- **Behaviour** (radio cards): toolbar, tablist (default), radiogroup, listbox, menu, menubar. Picking one resets the options to its defaults.
+- **Behaviour** (radio cards): toolbar (default), tablist, radiogroup, listbox, menu, menubar. Picking one resets the options to its defaults.
 - **Options:** arrows (Default / inline / block), Wrap round at the ends, Forget the last button (`nomemory`), Tab lands on the third (`focusgroupstart`).
 
 The attribute lists only what differs from the behaviour's defaults:

@@ -14,14 +14,23 @@ const nomemory = $("nomemory");
 const start = $("start");
 const radios = (name) => [...document.querySelectorAll(`input[name="${name}"]`)];
 
-// What each behaviour does with nothing added (checked in Chrome 150+), its items and the roles it gives them
+// What each behaviour does with nothing added (checked in Chrome 150+), its items and the roles it gives them.
+// An item is its text, or { name, icon } for an icon button (aria-label = name, and a label above it on focus).
 const BEHAVIORS = {
   toolbar: {
     axis: "inline",
     wrap: false,
     roles: "role=toolbar; the buttons stay buttons",
     label: "Text style",
-    items: ["Bold", "Italic", "Underline", "Strike", "Link", "Clear"],
+    // icon buttons, like the editor toolbar in Kevin Powell's video: the name shows above the focused one
+    items: [
+      { name: "Bold", icon: "B" },
+      { name: "Italic", icon: "I" },
+      { name: "Underline", icon: "U" },
+      { name: "Strikethrough", icon: "S" },
+      { name: "Superscript", icon: "x²" },
+      { name: "Code", icon: "</>" },
+    ],
   },
   tablist: {
     axis: "inline",
@@ -106,11 +115,18 @@ function build(s) {
     if (grouped) widget.setAttribute("focusgroup", s.attr);
     else widget.setAttribute("role", "group");
     widget.append(
-      ...s.b.items.map((text, i) => {
+      ...s.b.items.map((item, i) => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "widget__item";
-        button.textContent = text;
+        if (item.icon) {
+          button.classList.add("widget__item--icon");
+          button.dataset.icon = item.name.toLowerCase();
+          button.setAttribute("aria-label", item.name);
+          button.innerHTML = '<span class="widget__icon"></span><span class="widget__tip" aria-hidden="true"></span>';
+          button.firstChild.textContent = item.icon;
+          button.lastChild.textContent = item.name;
+        } else button.textContent = item;
         if (grouped && s.start && i === START) button.setAttribute("focusgroupstart", "");
         return button;
       }),
@@ -176,7 +192,7 @@ function log(demo, key, text) {
   while (list.children.length > 4) list.lastElementChild.remove();
 }
 
-const name = (el) => el?.textContent.trim();
+const name = (el) => el?.getAttribute("aria-label") ?? el?.textContent.trim();
 
 for (const demo of pairs.querySelectorAll(".pair")) {
   const grouped = demo.dataset.mode === "focusgroup";
@@ -242,9 +258,13 @@ for (const demo of pairs.querySelectorAll(".pair")) {
 /* ---------- HTML card ---------- */
 
 function writeHtml(s) {
-  const lines = s.b.items.map(
-    (text, i) => `  <button type="button"${s.start && i === START ? " focusgroupstart" : ""}>${text}</button>`,
-  );
+  const esc = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const lines = s.b.items.map((item, i) => {
+    const startAttr = s.start && i === START ? " focusgroupstart" : "";
+    return item.icon
+      ? `  <button type="button" aria-label="${item.name}"${startAttr}>${esc(item.icon)}</button>`
+      : `  <button type="button"${startAttr}>${item}</button>`;
+  });
   htmlCode.textContent = `<!-- Chrome adds ${s.b.roles} -->
 <div focusgroup="${s.attr}" aria-label="${s.b.label}">
 ${lines.join("\n")}

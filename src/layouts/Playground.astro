@@ -9,9 +9,11 @@
 import "../shared/base.css";
 import "../shared/toc.css";
 import "../shared/view.css";
+import "../shared/enhance.css";
 import HeaderActions from "../components/HeaderActions.astro";
 import VideoDialog from "../components/VideoDialog.astro";
 import ViewSwitch from "../components/ViewSwitch.astro";
+import { ENHANCE } from "../enhance";
 import { SITE } from "../site";
 
 interface NavItem {
@@ -88,6 +90,8 @@ const ogSlug =
     .replace(/\/index\.html$/, "")
     .replaceAll("/", "-") || "home";
 const ogImage = new URL(`/og/${ogSlug}.png`, Astro.site ?? SITE.url).href;
+// Progressive enhancement (src/enhance.ts): the green ↑ dot next to the title; hovering it shows what you get without it
+const enhance = ENHANCE[ogSlug];
 const pageTitle = home ? title : `${title} · ${SITE.name}`;
 const { analytics } = SITE;
 ---
@@ -193,6 +197,15 @@ const { analytics } = SITE;
                     {/* <span class="title-play__length" aria-hidden="true">{v.length}</span> */}
                   </button>
                 ))}
+                {enhance && (
+                  <>
+                    <button class="title-enhance" type="button" aria-label="Progressive enhancement" aria-describedby="enhance-tip"></button>
+                    <div class="title-enhance__tip" id="enhance-tip" popover="manual">
+                      <strong class="title-enhance__title">Progressive enhancement: safe to use today.</strong>
+                      <span class="title-enhance__text">{enhance}. Browsers that have it get the better version, so you don't need to wait for all of them.</span>
+                    </div>
+                  </>
+                )}
               </div>
               <slot name="intro" />
             </div>
@@ -245,6 +258,7 @@ const { analytics } = SITE;
 
     <script>
       import "../shared/view.js";
+      import "../shared/enhance.js";
       import "../shared/reset.js";
     </script>
   </body>

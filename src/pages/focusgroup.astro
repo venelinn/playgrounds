@@ -118,7 +118,7 @@ const axes = [
       <div class="choices choices--two">
         {behaviors.map((b) => (
           <label class="choice">
-            <input class="choice__input" type="radio" name="behavior" value={b.id} checked={b.id === "tablist"}>
+            <input class="choice__input" type="radio" name="behavior" value={b.id} checked={b.id === "toolbar"}>
             <span class="choice__name">{b.id}</span>
             <span class="choice__text">{b.text}</span>
           </label>
@@ -139,7 +139,7 @@ const axes = [
       </div>
       <div class="switches">
         <label class="switch">
-          <input class="switch__input" type="checkbox" id="wrap" checked>
+          <input class="switch__input" type="checkbox" id="wrap">
           <span class="switch__label">Wrap round at the ends <code>wrap</code></span>
         </label>
         <label class="switch">

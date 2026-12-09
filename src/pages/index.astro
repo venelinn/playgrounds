@@ -1,4 +1,5 @@
 ---
+import { ENHANCE } from "../enhance";
 import Playground from "../layouts/Playground.astro";
 import "../playgrounds/home/home.css";
 
@@ -17,6 +18,7 @@ const categories = [
 //   isNew  shows a "New" badge on the tile; remove it once the playground isn't new any more
 //   limited  the main feature isn't Baseline yet: a short label of where it works (remove once it is)
 //   video  the playground has an explainer video: a "▶ Video" chip on the tile, and the "With video" filter
+// Progressive enhancement (the green ↑ dot and its filter) comes from src/enhance.ts, not from here.
 const tiles = {
   clamp: { cats: "text", added: "2026-11-26" },
   siblings: { cats: "values", added: "2026-11-26", video: true },
@@ -29,29 +31,62 @@ const tiles = {
   "scroll-carousel": { cats: "components", added: "2026-11-27" },
   "optical-pills": { cats: "components text", added: "2026-11-28" },
   progress: { cats: "values", added: "2026-12-02", isNew: true },
-  shapes: { cats: "colour", added: "2026-12-02", isNew: true, limited: "Corners: Chrome & Edge" },
-  "gap-lines": { cats: "layout", added: "2026-12-02", isNew: true, limited: "Chrome & Edge only" },
+  shapes: {
+    cats: "colour",
+    added: "2026-12-02",
+    isNew: true,
+    limited: "Corners: Chrome & Edge",
+  },
+  "gap-lines": {
+    cats: "layout",
+    added: "2026-12-02",
+    isNew: true,
+    limited: "Chrome & Edge only",
+  },
   colour: { cats: "colour", added: "2026-12-02", isNew: true, video: true },
-  underlines: { cats: "text", added: "2026-12-02", isNew: true, limited: "Not in Safari yet" },
-  accordion: { cats: "components", added: "2026-12-02", isNew: true },
-  spacing: { cats: "layout", added: "2026-12-05", isNew: true, video: true },
+  underlines: {
+    cats: "text",
+    added: "2026-12-02",
+    isNew: true,
+    limited: "Not in Safari yet",
+  },
+  accordion: {
+    cats: "components",
+    added: "2026-12-02",
+    isNew: true,
+  },
+  spacing: {
+    cats: "layout",
+    added: "2026-12-05",
+    isNew: true,
+    video: true,
+  },
   tabs: { cats: "components", added: "2026-12-07", isNew: true },
   "nested-corners": { cats: "colour values", added: "2026-12-08", isNew: true },
-  focusgroup: { cats: "components", added: "2026-12-09", isNew: true, limited: "Chrome & Edge only" },
+  focusgroup: {
+    cats: "components",
+    added: "2026-12-09",
+    isNew: true,
+    limited: "Chrome & Edge only",
+  },
 };
 const count = (id) => Object.values(tiles).filter((t) => t.cats.split(" ").includes(id)).length;
 // The <li> attributes and the badge for one tile
-// "video" joins the categories, so the "With video" filter works like the others
+// "video" and "enhance" join the categories, so their filters work like the others
 const item = (slug) => ({
-  "data-cat": tiles[slug].video ? `${tiles[slug].cats} video` : tiles[slug].cats,
+  "data-cat": [tiles[slug].cats, tiles[slug].video && "video", ENHANCE[slug] && "enhance"].filter(Boolean).join(" "),
   "data-added": tiles[slug].added,
 });
 const videos = Object.values(tiles).filter((t) => t.video).length;
+const enhanced = Object.keys(tiles).filter((slug) => ENHANCE[slug]).length;
 const badge = (slug) => {
   const t = tiles[slug];
   const corner =
     (t.isNew ? `<span class="tile__badge">New</span>` : "") +
-    (t.video ? `<span class="tile__video"><span class="tile__video-icon"></span>Video</span>` : "");
+    (t.video ? `<span class="tile__video"><span class="tile__video-icon"></span>Video</span>` : "") +
+    (ENHANCE[slug]
+      ? `<span class="tile__enhance" title="Progressive enhancement. ${ENHANCE[slug]}"><span class="tile__enhance-icon"></span><span class="sr-only">Progressive enhancement</span></span>`
+      : "");
   return (
     (corner ? `<span class="tile__corner">${corner}</span>` : "") +
     (t.limited ? `<span class="tile__support" title="Not Baseline yet">${t.limited}</span>` : "")
@@ -75,6 +110,7 @@ const badge = (slug) => {
         <label class="filter"><input class="filter__input" type="radio" name="category" value={c.id}> <span class="filter__dot" aria-hidden="true"></span>{c.label} <span class="filter__count">{count(c.id)}</span></label>
       ))}
       <label class="filter filter--video"><input class="filter__input" type="radio" name="category" value="video"> <span class="filter__play" aria-hidden="true"></span>With video <span class="filter__count">{videos}</span></label>
+      <label class="filter filter--enhance"><input class="filter__input" type="radio" name="category" value="enhance"> <span class="filter__enhance" aria-hidden="true"></span>Progressive enhancement <span class="filter__count">{enhanced}</span></label>
     </fieldset>
     <fieldset class="sort">
       <legend class="sr-only">Sort the playgrounds</legend>
