@@ -69,6 +69,12 @@ const tiles = {
     isNew: true,
     limited: "Chrome & Edge only",
   },
+  "display-transitions": {
+    cats: "components",
+    added: "2026-12-10",
+    isNew: true,
+    limited: "Way out: Chrome & Edge",
+  },
 };
 const count = (id) => Object.values(tiles).filter((t) => t.cats.split(" ").includes(id)).length;
 // The <li> attributes and the badge for one tile
@@ -416,6 +422,20 @@ const badge = (slug) => {
         <span class="tile__text">One attribute makes a toolbar, tabs or a menu one Tab stop, with the arrow keys inside. No roving-tabindex script.</span>
         <span class="tile__footer">
           <span class="tile__tags"><code>focusgroup</code></span>
+          <span class="tile__arrow" aria-hidden="true">→</span>
+        </span>
+      </a>
+    </li>
+    <li class="home__item" {...item("display-transitions")}>
+      <a class="tile" href="./display-transitions/index.html">
+        <Fragment set:html={badge("display-transitions")} />
+        <span class="tile__preview" aria-hidden="true">
+          <span class="dt-mini"><span class="dt-mini__card dt-mini__card--from"></span><span class="dt-mini__card dt-mini__card--mid"></span><span class="dt-mini__card"></span><span class="dt-mini__code">display: none ⇄ grid</span></span>
+        </span>
+        <span class="tile__name">Display Transitions</span>
+        <span class="tile__text">Fade a dialog, popover or hidden element in and out of display: none. Switch each piece off to see what it's for.</span>
+        <span class="tile__footer">
+          <span class="tile__tags"><code>@starting-style</code><code>allow-discrete</code></span>
           <span class="tile__arrow" aria-hidden="true">→</span>
         </span>
       </a>

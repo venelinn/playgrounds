@@ -1,0 +1,88 @@
+/* A banner that folds away. hidden is display: none; the transition keeps it until it has faded and folded. */
+.promo {
+  width: min(100%, 300px);
+  margin-inline: auto;
+  color: light-dark(#1f2937, #f3f4f6);
+  font: 14px / 1.5 system-ui, sans-serif;
+}
+
+.promo__banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-end: 12px;
+  padding: 8px 8px 8px 12px;
+  border-radius: 10px;
+  background: light-dark(#e0e7ff, #312e81);
+  overflow: clip;
+
+  /* your display: flex beats the browser's [hidden], so say it again */
+  &[hidden] {
+    display: none;
+  }
+}
+
+.promo__message {
+  flex: 1;
+  margin: 0;
+}
+
+.promo__close {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.promo__text {
+  margin: 0 0 12px;
+  color: light-dark(#6b7280, #9ca3af);
+}
+
+.promo__again {
+  padding: 6px 12px;
+  border: 1px solid light-dark(#dde2ea, #30343c);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: 600 13px / 1.4 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+/* Fades and folds its height to 0. interpolate-size lets height go to and from auto (Chrome and Safari; elsewhere
+   it fades, then the text jumps up). */
+@media (prefers-reduced-motion: no-preference) {
+  .promo {
+    interpolate-size: allow-keywords;
+  }
+
+  .promo__banner {
+    transition:
+      opacity 0.3s,
+      height 0.3s,
+      padding-block 0.3s,
+      margin-block-end 0.3s,
+      display 0.3s allow-discrete;
+  }
+
+  .promo__banner[hidden] {
+    height: 0;
+    margin-block-end: 0;
+    padding-block: 0;
+    opacity: 0;
+  }
+
+  @starting-style {
+    .promo__banner:not([hidden]) {
+      height: 0;
+      margin-block-end: 0;
+      padding-block: 0;
+      opacity: 0;
+    }
+  }
+}

@@ -351,6 +351,39 @@
         safari_ios: { version: "17.5" },
       },
     },
+    "transition-behavior": {
+      name: "transition-behavior",
+      baseline: { status: "newly", low_date: "2024-08-06" },
+      browser_implementations: {
+        chrome: { version: "117" },
+        edge: { version: "117" },
+        firefox: { version: "129" },
+        safari: { version: "17.4" },
+        chrome_android: { version: "117" },
+        firefox_android: { version: "129" },
+        safari_ios: { version: "17.4" },
+      },
+    },
+    "display-animation": {
+      name: "display animation",
+      baseline: { status: "limited" },
+      browser_implementations: {
+        chrome: { version: "117" },
+        edge: { version: "117" },
+        safari: { version: "18" },
+        chrome_android: { version: "117" },
+        safari_ios: { version: "18" },
+      },
+    },
+    overlay: {
+      name: "overlay",
+      baseline: { status: "limited" },
+      browser_implementations: {
+        chrome: { version: "117" },
+        edge: { version: "117" },
+        chrome_android: { version: "117" },
+      },
+    },
     "registered-custom-properties": {
       name: "Registered custom properties (@property)",
       baseline: { status: "newly", low_date: "2024-07-09" },
@@ -515,6 +548,19 @@
       const el = document.createElement("div");
       el.popover = "hint";
       return el.popover === "hint";
+    },
+    "starting-style": () => "CSSStartingStyleRule" in window,
+    // Firefox knows allow-discrete but can't transition display yet: hide a box with a long display transition
+    // and see if it's still showing straight after
+    "display-animation": () => {
+      const box = document.createElement("div");
+      box.style.cssText = "position: absolute; transition: display 10s allow-discrete";
+      document.body.append(box);
+      getComputedStyle(box).display;
+      box.style.display = "none";
+      const ok = getComputedStyle(box).display !== "none";
+      box.remove();
+      return ok;
     },
   };
 

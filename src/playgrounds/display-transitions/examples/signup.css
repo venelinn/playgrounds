@@ -1,0 +1,122 @@
+/* A sign-up dialog. The look first, then the motion: in from above, out below, the backdrop fading with it. */
+.signup {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  color: light-dark(#1f2937, #f3f4f6);
+  font: 14px / 1.5 system-ui, sans-serif;
+  text-align: center;
+}
+
+.signup__lead {
+  margin: 0;
+}
+
+.signup__open,
+.signup__button {
+  padding: 8px 16px;
+  border: 1px solid light-dark(#dde2ea, #30343c);
+  border-radius: 999px;
+  background: light-dark(#ffffff, #23262d);
+  color: inherit;
+  font: 600 14px / 1.4 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.signup__open,
+.signup__button--main {
+  border-color: transparent;
+  background: light-dark(#4f46e5, #a5b4fc);
+  color: light-dark(#ffffff, #1e1b4b);
+}
+
+.signup__dialog {
+  width: min(100% - 32px, 360px);
+  padding: 24px;
+  border: 1px solid light-dark(#dde2ea, #30343c);
+  border-radius: 16px;
+  background: light-dark(#ffffff, #1d2026);
+  box-shadow: 0 24px 48px light-dark(#0f172a2e, #00000099);
+  color: light-dark(#1f2937, #f3f4f6);
+  font: 14px / 1.5 system-ui, sans-serif;
+
+  &::backdrop {
+    background: light-dark(#0f172a40, #00000080);
+    backdrop-filter: blur(3px);
+  }
+}
+
+.signup__form {
+  display: grid;
+  gap: 12px;
+}
+
+.signup__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.signup__text {
+  margin: 0;
+  color: light-dark(#6b7280, #9ca3af);
+}
+
+.signup__label {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.signup__input {
+  padding: 8px 12px;
+  border: 1px solid light-dark(#dde2ea, #30343c);
+  border-radius: 8px;
+  background: light-dark(#f8fafc, #15171c);
+  color: inherit;
+  font: inherit;
+}
+
+.signup__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* The motion. Closed: where it goes out to. Open: where it rests. @starting-style: where it comes in from. */
+@media (prefers-reduced-motion: no-preference) {
+  .signup__dialog,
+  .signup__dialog::backdrop {
+    transition:
+      opacity 0.4s,
+      translate 0.4s,
+      display 0.4s allow-discrete,
+      overlay 0.4s allow-discrete;
+  }
+
+  .signup__dialog {
+    opacity: 0;
+    translate: 0 40px;
+  }
+
+  .signup__dialog::backdrop {
+    opacity: 0;
+  }
+
+  .signup__dialog[open],
+  .signup__dialog[open]::backdrop {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .signup__dialog[open] {
+      opacity: 0;
+      translate: 0 -40px;
+    }
+
+    .signup__dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}

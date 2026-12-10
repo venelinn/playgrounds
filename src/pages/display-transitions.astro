@@ -1,0 +1,298 @@
+---
+import Control from "../components/Control.astro";
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
+import WildExample from "../components/WildExample.astro";
+import WildSection from "../components/WildSection.astro";
+import Playground from "../layouts/Playground.astro";
+import bannerCss from "../playgrounds/display-transitions/examples/banner.css?raw";
+import bannerHtml from "../playgrounds/display-transitions/examples/banner.html?raw";
+import bannerJs from "../playgrounds/display-transitions/examples/banner.js?raw";
+import signupCss from "../playgrounds/display-transitions/examples/signup.css?raw";
+import signupHtml from "../playgrounds/display-transitions/examples/signup.html?raw";
+import toastCss from "../playgrounds/display-transitions/examples/toast.css?raw";
+import toastHtml from "../playgrounds/display-transitions/examples/toast.html?raw";
+import toastJs from "../playgrounds/display-transitions/examples/toast.js?raw";
+import "../shared/controls.css";
+import "../shared/compat.css";
+import "../shared/tour.css";
+import "../shared/info.css";
+import "../shared/groups.css";
+import "../shared/grid.css";
+import "../shared/wild.css";
+import "../playgrounds/display-transitions/style.css";
+
+// What opens on the stage: each is a real element of that kind (the script writes the CSS for it)
+const targets = [
+  { id: "dialog", name: "dialog", text: "A modal, in the top layer, with a backdrop" },
+  { id: "popover", name: "popover", text: "In the top layer, no backdrop" },
+  { id: "hidden", name: "hidden", text: "Any element: the attribute is display: none" },
+];
+
+const moves = [
+  { id: "fade", label: "Fade only" },
+  { id: "down", label: "Slide down" },
+  { id: "up", label: "Slide up" },
+  { id: "zoom", label: "Zoom" },
+];
+
+// The pieces, each one a line of the CSS. Switch one off to see what goes wrong without it.
+const pieces = [
+  { id: "discrete", label: "<code>display</code> + <code>allow-discrete</code>", hint: "the way out" },
+  { id: "starting", label: "<code>@starting-style</code>", hint: "the way in" },
+  { id: "overlay", label: "<code>overlay</code>", hint: "stays on top while it closes" },
+  { id: "backdrop", label: "<code>::backdrop</code> transition", hint: "the dim fades too" },
+];
+---
+
+<Playground
+  title="Display Transitions"
+  views
+  description="Fade and slide a dialog, popover or hidden element in and out of display: none, with @starting-style, allow-discrete and overlay. Switch each one off to see what it's for."
+  appClass="display-transitions-playground"
+  tour
+  nav={[
+    { id: "settings", label: "Settings" },
+    { id: "demo", label: "Preview" },
+    { id: "code", label: "CSS and tips" },
+    { id: "in-the-wild", label: "In the wild" },
+    { id: "browser-support", label: "Browser support" },
+    { id: "reference", label: "Reference" },
+  ]}
+  features={[
+    {
+      feature: "starting-style",
+      label: "@starting-style (the way in)",
+      test: "dom:starting-style",
+      caniuse: "starting-style",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style",
+    },
+    {
+      feature: "transition-behavior",
+      label: "transition-behavior",
+      test: "transition-behavior: allow-discrete",
+      caniuse: "transition-behavior",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition-behavior",
+    },
+    {
+      feature: "display-animation",
+      label: "display in a transition (the way out)",
+      test: "dom:display-animation",
+      caniuse: "display transition",
+      note: "Not in Firefox yet: it fades in but snaps out",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display#animating_display",
+    },
+    {
+      feature: "overlay",
+      label: "overlay",
+      test: "overlay: auto",
+      caniuse: "overlay",
+      note: "Chrome and Edge only. Without it Safari closes dialogs and popovers at once; a hidden element still fades out",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overlay",
+    },
+  ]}
+  references={[
+    {
+      title: "Transition to and from display: none (video)",
+      url: "https://www.youtube.com/@KevinPowell",
+      source: "Kevin Powell",
+    },
+    {
+      title: "Four new CSS features for smooth entry and exit animations",
+      url: "https://developer.chrome.com/blog/entry-exit-animations",
+      source: "Chrome for Developers",
+    },
+    {
+      title: "@starting-style",
+      url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style",
+      source: "MDN",
+    },
+    {
+      title: "transition-behavior",
+      url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition-behavior",
+      source: "MDN",
+    },
+  ]}
+>
+  <p class="app__intro" slot="intro">
+    <code>display: none</code> can't fade: the element is there, then it isn't. Three lines fix that.
+    <code>@starting-style</code> gives it somewhere to <strong>come in from</strong>, <code>allow-discrete</code> keeps
+    it showing while it <strong>goes out</strong>, and <code>overlay</code> keeps a dialog <strong>on top</strong>
+    until it's gone. Switch each one off to see what it's for.
+  </p>
+
+  <ForDesigners slug="display-transitions" />
+
+  <div class="groups" id="settings">
+    <fieldset class="group group--motion">
+      <legend class="group__title" id="motion-title">Element and motion</legend>
+      <div class="choices">
+        {targets.map((t) => (
+          <label class="choice">
+            <input class="choice__input" type="radio" name="target" value={t.id} checked={t.id === "dialog"}>
+            <span class="choice__name">{t.name}</span>
+            <span class="choice__text">{t.text}</span>
+          </label>
+        ))}
+      </div>
+      <div class="controls">
+        <div class="control">
+          <label class="control__label" for="enter">Way in</label>
+          <select class="control__field" id="enter">
+            {moves.map((m) => <option value={m.id} selected={m.id === "down"}>{m.label}</option>)}
+          </select>
+        </div>
+        <div class="control">
+          <label class="control__label" for="exit">Way out</label>
+          <select class="control__field" id="exit">
+            {moves.map((m) => <option value={m.id} selected={m.id === "down"}>{m.label}</option>)}
+          </select>
+        </div>
+        <Control id="duration" label="Duration" min={100} max={2000} step={50} value={500} unit="ms" />
+        <Control id="distance" label="Distance" min={0} max={80} step={4} value={40} unit="px" hint="How far it slides." />
+      </div>
+    </fieldset>
+
+    <fieldset class="group group--pieces">
+      <legend class="group__title" id="pieces-title">The pieces <span class="group__hint">switch one off to see why it's there</span></legend>
+      <div class="pieces">
+        {pieces.map((p) => (
+          <label class="switch piece" data-piece={p.id}>
+            <input class="switch__input" type="checkbox" id={`piece-${p.id}`} checked>
+            <span class="switch__label"><Fragment set:html={p.label} /> <span class="piece__hint">{p.hint}</span></span>
+          </label>
+        ))}
+      </div>
+      <p class="pieces__note" id="pieces-note"></p>
+    </fieldset>
+  </div>
+
+  <section class="stage" aria-labelledby="stage-title" id="demo">
+    <div class="stage__bar">
+      <h2 class="stage__heading" id="stage-title">Preview</h2>
+      <span class="stage__hint">Open it, then close it: watch the way in and the way out</span>
+    </div>
+    <ul class="dt-checks" id="checks" aria-label="What you'll see"></ul>
+
+    <div class="site" id="site">
+      <div class="site__text">
+        <p class="site__eyebrow">Northwind Weekly</p>
+        <p class="site__title">Short notes on building for the web.</p>
+        <p class="site__body">One email on Fridays. Three links, one tip, no tracking.</p>
+      </div>
+      <div class="site__actions">
+        <button class="site__button" type="button" id="open" aria-haspopup="dialog">Join the mailing list</button>
+      </div>
+
+      {/* hidden: an ordinary element; the attribute is display: none */}
+      <div class="notice" id="demo-notice" role="status" hidden>
+        <span class="notice__icon" aria-hidden="true">✓</span>
+        <span class="notice__text"><strong>You're on the list.</strong> The first email comes on Friday.</span>
+        <button class="notice__close" type="button" data-close aria-label="Dismiss">×</button>
+      </div>
+
+      <p class="site__more">
+        Every issue is written by hand. Past issues are on the archive page, and you can leave with one click from any of them.
+      </p>
+    </div>
+
+    <dialog class="modal" id="demo-dialog" aria-labelledby="demo-dialog-title">
+      <form class="modal__form" method="dialog">
+        <p class="modal__title" id="demo-dialog-title">Join the mailing list</p>
+        <p class="modal__text">One email on Fridays. Leave any time.</p>
+        <label class="modal__label">Email <input class="modal__input" type="email" placeholder="you@example.com" autocomplete="off"></label>
+        <div class="modal__actions">
+          <button class="modal__button" type="submit" value="cancel">Cancel</button>
+          <button class="modal__button modal__button--main" type="submit" value="join">Subscribe</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="share" id="demo-popover" popover aria-label="Share">
+      <p class="share__title">Join the mailing list</p>
+      <p class="share__text">One email on Fridays.</p>
+      <button class="modal__button modal__button--main" type="button" data-close>Subscribe</button>
+    </div>
+
+    <p class="dt-readout" id="readout" role="status" aria-live="off"></p>
+  </section>
+
+  <ForDevelopers>
+  <div class="compare" id="code">
+    <div class="card">
+      <div class="card__head">
+        <span class="card__title">CSS</span>
+        <button class="card__button card__button--icon tip" type="button" id="copy" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+      </div>
+      <pre class="card__code"><code id="css-code"></code></pre>
+    </div>
+    <div class="card">
+      <div class="card__head"><span class="card__title">Good to know</span></div>
+      <ul class="tips">
+        <li><strong>Three states:</strong> the open rule is where it rests, <code>@starting-style</code> is where it comes in from, and the closed rule is where it goes out to. They can differ: here it can come in from above and leave below.</li>
+        <li><strong><code>@starting-style</code> goes after the open rule.</strong> It has the same specificity, so if it comes first the open rule wins and there's no way in.</li>
+        <li><strong><code>display</code> in the list isn't enough.</strong> Without <code>allow-discrete</code> it still flips at once. With it, <code>display</code> waits for the fade on the way out, and flips first on the way in.</li>
+        <li><strong><code>overlay</code> needs <code>allow-discrete</code> too,</strong> and only matters for things in the top layer (dialogs, popovers). Without it, a closing dialog drops out of the top layer at once and its backdrop vanishes. You can't set <code>overlay</code> yourself; you can only transition it.</li>
+        <li><strong>The backdrop is separate:</strong> <code>::backdrop</code> needs its own transition and <code>@starting-style</code>, or it pops in and out.</li>
+        <li><strong>Where the way out snaps:</strong> Safari has no <code>overlay</code>, so dialogs and popovers close at once there (a <code>hidden</code> element still fades out). Firefox (159) can't transition <code>display</code> at all yet. Every browser fades in, and nothing breaks, so it's safe to ship.</li>
+        <li><strong>Reduced motion:</strong> the CSS sits in <code>prefers-reduced-motion: no-preference</code>, so people who ask for less motion get the plain open and close.</li>
+        <li><strong>Old way:</strong> wait for <code>transitionend</code> before setting <code>hidden</code>. Not needed any more.</li>
+      </ul>
+    </div>
+  </div>
+  </ForDevelopers>
+
+  <WildSection>
+    <WildExample
+      id="signup"
+      title="Sign-up dialog"
+      codeLabel="code"
+      parts={[
+        { title: "The markup", text: "commandfor opens and closes it, closedby=\"any\" lets a click outside close it. No script.", html: signupHtml },
+        { title: "The motion", text: "Drops in from above, leaves downwards, and the blurred backdrop fades with it.", css: signupCss },
+      ]}
+    >
+      <Fragment slot="text">Comes in from <strong>above</strong>, leaves <strong>below</strong>, and the blurred backdrop fades with it. <strong>No script.</strong></Fragment>
+      <Fragment set:html={signupHtml} />
+    </WildExample>
+
+    <WildExample
+      id="toast"
+      title="Toast"
+      codeLabel="code"
+      parts={[
+        { title: "The markup", text: "popover=\"manual\": in the top layer, and only your script closes it.", html: toastHtml },
+        { title: "The motion", text: "Rises in from the corner and slides back out sideways.", css: toastCss },
+        { title: "Showing it", text: "Show it, hide it after four seconds. The CSS does the rest.", js: toastJs },
+      ]}
+    >
+      <Fragment slot="text">Rises from the corner, leaves <strong>sideways</strong> after four seconds. The script only calls <code>showPopover()</code> and <code>hidePopover()</code>.</Fragment>
+      <Fragment set:html={toastHtml} />
+    </WildExample>
+
+    <WildExample
+      id="banner"
+      title="Dismissible banner"
+      codeLabel="code"
+      parts={[
+        { title: "The markup", text: "The hidden attribute does the hiding.", html: bannerHtml },
+        { title: "The motion", text: "Fades out and folds its height to 0, so the text below glides up (interpolate-size: Chrome and Safari; elsewhere it fades, then the text jumps).", css: bannerCss },
+        { title: "Dismissing it", text: "Toggle hidden. That's all.", js: bannerJs },
+      ]}
+    >
+      <Fragment slot="text">Fades <strong>and folds away</strong>, so the text under it glides up instead of jumping.</Fragment>
+      <Fragment set:html={bannerHtml} />
+    </WildExample>
+  </WildSection>
+
+  <script is:inline set:html={toastJs} />
+  <script is:inline set:html={bannerJs} />
+
+  <script>
+    import "../shared/compat.js";
+    import "../shared/tour.js";
+    import "../shared/info.js";
+    import "../shared/wild.js";
+    import "../playgrounds/display-transitions/script.js";
+  </script>
+</Playground>

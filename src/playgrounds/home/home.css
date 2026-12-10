@@ -1366,3 +1366,40 @@ body:has(.home) {
   color: var(--text-muted);
   font: var(--type-mono);
 }
+
+/* Display Transitions: the card at three moments of its way in (faint and high, then landing) */
+.dt-mini {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-2);
+}
+
+.dt-mini__card {
+  --_card-opacity: 1;
+  --_card-shift: 0;
+
+  grid-area: 1 / 1;
+  inline-size: 96px;
+  block-size: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 0 6px 16px var(--shadow);
+  opacity: var(--_card-opacity);
+  translate: 0 var(--_card-shift);
+}
+
+.dt-mini__card--from {
+  --_card-opacity: 0.2;
+  --_card-shift: -16px;
+}
+
+.dt-mini__card--mid {
+  --_card-opacity: 0.5;
+  --_card-shift: -8px;
+}
+
+.dt-mini__code {
+  color: var(--text-muted);
+  font: var(--type-mono);
+}

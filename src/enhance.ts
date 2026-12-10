@@ -13,4 +13,5 @@ export const ENHANCE: Record<string, string> = {
   accordion: "Without calc-size() the items open without animating",
   spacing: "Without text-box the text keeps its usual space above and below",
   focusgroup: "Without it every button is its own Tab stop",
+  "display-transitions": "Without it the element still opens and closes, just without the motion",
 };

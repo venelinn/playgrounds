@@ -14,15 +14,44 @@
   gap: 4px 12px;
   padding: 6px;
   border-bottom: 1px solid light-dark(#e5e8ee, #2c3038);
+  overflow: clip; /* hides the line between groups when a group wraps to the start of a row */
 }
 
+/* Each group is one Tab stop, so it gets a frame that lights up while focus is inside it */
 .editor__group {
+  --_group-line: transparent;
+  --_group-bg: transparent;
+  --_group-ring: transparent;
+
+  position: relative;
   display: flex;
   gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--_group-line);
+  border-radius: 10px;
+  background: var(--_group-bg);
+  box-shadow: 0 0 0 3px var(--_group-ring);
 
-  & + & {
-    padding-left: 12px;
-    border-left: 1px solid light-dark(#e5e8ee, #2c3038);
+  &:focus-within {
+    --_group-line: light-dark(#4f46e5, #a5b4fc);
+    --_group-bg: light-dark(#eef2ff, #23254a);
+    --_group-ring: light-dark(#4f46e52e, #a5b4fc2e);
+  }
+
+  /* the line between two groups */
+  & + &::before {
+    content: "";
+    position: absolute;
+    inset-block: 6px;
+    inset-inline-start: -8px; /* the middle of the 12px gap (from inside the 1px border) */
+    border-inline-start: 1px solid light-dark(#e5e8ee, #2c3038);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      border-color 0.2s,
+      background-color 0.2s,
+      box-shadow 0.2s;
   }
 }
 

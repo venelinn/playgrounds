@@ -1,0 +1,15 @@
+<div class="signup">
+  <p class="signup__lead">Short notes on building for the web, every Friday.</p>
+  <button class="signup__open" type="button" commandfor="signup-dialog" command="show-modal">Join the mailing list</button>
+  <dialog class="signup__dialog" id="signup-dialog" closedby="any" aria-labelledby="signup-title">
+    <form class="signup__form" method="dialog">
+      <p class="signup__title" id="signup-title">Join the mailing list</p>
+      <p class="signup__text">One email on Fridays. Leave any time.</p>
+      <label class="signup__label">Email <input class="signup__input" type="email" placeholder="you@example.com"></label>
+      <div class="signup__actions">
+        <button class="signup__button" type="button" commandfor="signup-dialog" command="close">Not now</button>
+        <button class="signup__button signup__button--main" type="submit">Subscribe</button>
+      </div>
+    </form>
+  </dialog>
+</div>
