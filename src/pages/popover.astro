@@ -179,20 +179,20 @@ import "../playgrounds/popover/style.css";
 
   <WildSection>
     <WildExample id="dropdowns" title="Dropdown menus in an app bar" css={dropdowns}>
-      <Fragment slot="text">Two buttons, two menus, no JavaScript. Each menu opens under its button and is <strong>at least as wide as it</strong>: <code>min-width: anchor-size(width)</code>. Near the right edge, the profile menu lines up with the button's right side instead.</Fragment>
+      <Fragment slot="text">Two buttons, two menus, no JavaScript. Each menu opens under its button and is <strong>at least as wide as it</strong>: <code>min-width: anchor-size(width)</code>. Near the right edge, the profile menu lines up with the button's right side instead. The keys work like a menu's too: focus goes to the first item, ↑ ↓ move (<code>focusgroup="menu"</code>), Esc closes.</Fragment>
       <div class="app-bar">
-        <button class="app-bar__button app-bar__button--options" type="button" popovertarget="wild-options-menu">Options ▾</button>
-        <button class="app-bar__button app-bar__button--profile" type="button" popovertarget="wild-profile-menu" aria-label="Profile">KC</button>
+        <button class="app-bar__button app-bar__button--options" type="button" popovertarget="wild-options-menu" aria-haspopup="menu">Options ▾</button>
+        <button class="app-bar__button app-bar__button--profile" type="button" popovertarget="wild-profile-menu" aria-haspopup="menu" aria-label="Profile">KC</button>
       </div>
-      <div class="dropdown dropdown--options" id="wild-options-menu" popover>
-        <a class="dropdown__item" href="#in-the-wild">✏️ Rename</a>
-        <a class="dropdown__item" href="#in-the-wild">📄 Duplicate</a>
-        <a class="dropdown__item" href="#in-the-wild">📦 Archive</a>
+      <div class="dropdown dropdown--options" id="wild-options-menu" popover role="menu" focusgroup="menu" aria-label="Options">
+        <a class="dropdown__item" href="#in-the-wild" role="menuitem" autofocus>✏️ Rename</a>
+        <a class="dropdown__item" href="#in-the-wild" role="menuitem">📄 Duplicate</a>
+        <a class="dropdown__item" href="#in-the-wild" role="menuitem">📦 Archive</a>
       </div>
-      <div class="dropdown dropdown--profile" id="wild-profile-menu" popover>
-        <a class="dropdown__item" href="#in-the-wild">👤 Your profile</a>
-        <a class="dropdown__item" href="#in-the-wild">⚙️ Settings</a>
-        <a class="dropdown__item" href="#in-the-wild">🚪 Sign out</a>
+      <div class="dropdown dropdown--profile" id="wild-profile-menu" popover role="menu" focusgroup="menu" aria-label="Profile">
+        <a class="dropdown__item" href="#in-the-wild" role="menuitem" autofocus>👤 Your profile</a>
+        <a class="dropdown__item" href="#in-the-wild" role="menuitem">⚙️ Settings</a>
+        <a class="dropdown__item" href="#in-the-wild" role="menuitem">🚪 Sign out</a>
       </div>
     </WildExample>
 
@@ -248,12 +248,12 @@ import "../playgrounds/popover/style.css";
         <p class="flyout-note flyout-note--delay">Waits 500 ms before closing. It forgives the shortcut, but the menu now lingers every time you leave it.</p>
         <p class="flyout-note flyout-note--triangle">A triangle from the pointer to the submenu's near edge keeps it open. But stop inside it and Integrations never responds.</p>
         <p class="flyout-note flyout-note--five">The pointer plus all four corners of the submenu. Rest for 50 ms and it lets go, so the item under the pointer responds.</p>
-        <ul class="flyout">
+        <ul class="flyout" focusgroup="menu">
           <li class="flyout__row"><a class="flyout__item" href="#wild-flyout">Analytics</a></li>
           <li class="flyout__row">
             <button class="flyout__item flyout__trigger" type="button" aria-haspopup="true">Automation <span aria-hidden="true">›</span></button>
             <div class="flyout__sub">
-              <ul class="flyout__panel">
+              <ul class="flyout__panel" focusgroup="menu">
                 <li><a class="flyout__item" href="#wild-flyout">Workflows</a></li>
                 <li><a class="flyout__item" href="#wild-flyout">Triggers</a></li>
                 <li><a class="flyout__item" href="#wild-flyout">Schedules</a></li>

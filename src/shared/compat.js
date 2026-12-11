@@ -602,7 +602,7 @@
         }).join("")}
       </ul>
       ${requirementRows(impl)}
-      <p class="compat__links">${links}</p>
+      <p class="compat__links" role="toolbar" focusgroup="toolbar" aria-label="${escapeHtml(el.dataset.label || data.name || el.dataset.feature)}: more about it">${links}</p>
       ${el.dataset.note ? `<p class="compat__extra">${escapeHtml(el.dataset.note)}</p>` : ""}`;
   }
 

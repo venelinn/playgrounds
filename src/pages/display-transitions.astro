@@ -155,7 +155,8 @@ const pieces = [
 
     <fieldset class="group group--pieces">
       <legend class="group__title" id="pieces-title">The pieces <span class="group__hint">switch one off to see why it's there</span></legend>
-      <div class="pieces">
+      <!-- one Tab stop: ↑ ↓ move between the switches, Space flips one -->
+      <div class="pieces" role="toolbar" aria-orientation="vertical" aria-labelledby="pieces-title" focusgroup="toolbar block">
         {pieces.map((p) => (
           <label class="switch piece" data-piece={p.id}>
             <input class="switch__input" type="checkbox" id={`piece-${p.id}`} checked>

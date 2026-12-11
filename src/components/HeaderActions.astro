@@ -1,7 +1,8 @@
 ---
 /*
   The round buttons at the top right: reset (playgrounds with controls; shared/reset.js shows it), the walkthrough
-  (pages with a tour) and the theme toggle (shared/theme.js).
+  (pages with a tour) and the theme toggle (shared/theme.js). One Tab stop with focusgroup: the arrow keys move
+  between the buttons (Chrome and Edge 150+; focusgroup/fallback.js, loaded by the layout, does it elsewhere).
 */
 interface Props {
   reset?: boolean;
@@ -11,7 +12,7 @@ interface Props {
 const { reset = false, tour = false } = Astro.props;
 ---
 
-<div class="app__actions">
+<div class="app__actions" role="toolbar" focusgroup="toolbar" aria-label="Page actions">
   {reset && (
     <button class="app__action tip" type="button" id="reset" aria-label="Reset all controls" hidden>
       <svg class="app__icon app__icon--reset" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg>

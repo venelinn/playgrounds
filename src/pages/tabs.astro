@@ -23,7 +23,7 @@ import "../playgrounds/tabs/style.css";
 // The tab switching every example runs on (tabs.js, imported in the script below), shown as each dialog's second part
 const switching = {
   title: "Switching tabs",
-  text: "The WAI-ARIA tabs pattern: a click, the arrow keys, Home and End. The same few lines for every tab list on the page.",
+  text: 'focusgroup="tablist" moves focus with the arrow keys, Home and End. The script only picks the tab that gets focus, and marks it focusgroupstart so Tab comes back to it.',
   js: tabsJs,
 };
 
@@ -145,10 +145,10 @@ const projectOpen = 5;
 
     <div class="folder-demo">
       <div class="folder" id="folder">
-        <div class="folder__list" role="tablist" aria-label="Folder tabs">
-          <button class="folder__tab" type="button" role="tab" id="demo-tab-post" aria-controls="demo-panel-post" aria-selected="false" tabindex="-1">Post</button>
-          <button class="folder__tab" type="button" role="tab" id="demo-tab-comments" aria-controls="demo-panel-comments" aria-selected="true">Comments</button>
-          <button class="folder__tab" type="button" role="tab" id="demo-tab-share" aria-controls="demo-panel-share" aria-selected="false" tabindex="-1">Share</button>
+        <div class="folder__list" role="tablist" focusgroup="tablist nomemory" aria-label="Folder tabs">
+          <button class="folder__tab" type="button" role="tab" id="demo-tab-post" aria-controls="demo-panel-post" aria-selected="false">Post</button>
+          <button class="folder__tab" type="button" role="tab" id="demo-tab-comments" aria-controls="demo-panel-comments" aria-selected="true" focusgroupstart>Comments</button>
+          <button class="folder__tab" type="button" role="tab" id="demo-tab-share" aria-controls="demo-panel-share" aria-selected="false">Share</button>
         </div>
         <div class="folder__panel" role="tabpanel" id="demo-panel-post" aria-labelledby="demo-tab-post" tabindex="0" hidden>
           <p>The first tab: the panel's corner squares off, and the curve on its left drops. Switch off step 4 to see the bump it fixes.</p>
@@ -203,9 +203,9 @@ const projectOpen = 5;
     <WildExample id="comments" title="Comments card" parts={[{ title: "The tabs", css: comments }, switching]}>
       <Fragment slot="text">The example from the video: a card with a border, so the curves need the one-pixel ring. Pick <strong>Post</strong> to see the first-tab fix.</Fragment>
       <div class="comments">
-        <div class="comments__tabs" role="tablist" aria-label="Post and comments">
-          <button class="comments__tab" type="button" role="tab" id="wild-tab-post" aria-controls="wild-panel-post" aria-selected="false" tabindex="-1">Post</button>
-          <button class="comments__tab" type="button" role="tab" id="wild-tab-comments" aria-controls="wild-panel-comments" aria-selected="true">Comments</button>
+        <div class="comments__tabs" role="tablist" focusgroup="tablist nomemory" aria-label="Post and comments">
+          <button class="comments__tab" type="button" role="tab" id="wild-tab-post" aria-controls="wild-panel-post" aria-selected="false">Post</button>
+          <button class="comments__tab" type="button" role="tab" id="wild-tab-comments" aria-controls="wild-panel-comments" aria-selected="true" focusgroupstart>Comments</button>
         </div>
         <div class="comments__panel" role="tabpanel" id="wild-panel-post" aria-labelledby="wild-tab-post" tabindex="0" hidden>
           <p class="comments__post">Folder tabs in plain CSS: one radial gradient on each side of the selected tab, and a fifth of a pixel to make it smooth.</p>
@@ -223,10 +223,10 @@ const projectOpen = 5;
     <WildExample id="browser" title="Browser tabs" parts={[{ title: "The tabs", css: browser }, switching]}>
       <Fragment slot="text">No border here, so each curve is just two stops: see-through, then the tab's colour. The selected tab and the toolbar under it are one shape.</Fragment>
       <div class="browser">
-        <div class="browser__tabs" role="tablist" aria-label="Open pages">
-          <button class="browser__tab" type="button" role="tab" id="wild-tab-inbox" aria-controls="wild-panel-inbox" aria-selected="false" tabindex="-1"><span class="browser__icon" style="--icon: #ef4444"></span><span class="browser__label">Mail</span><span class="browser__close" aria-hidden="true">×</span></button>
-          <button class="browser__tab" type="button" role="tab" id="wild-tab-css" aria-controls="wild-panel-css" aria-selected="true"><span class="browser__icon" style="--icon: #8b5cf6"></span><span class="browser__label">Playgrounds</span><span class="browser__close" aria-hidden="true">×</span></button>
-          <button class="browser__tab" type="button" role="tab" id="wild-tab-docs" aria-controls="wild-panel-docs" aria-selected="false" tabindex="-1"><span class="browser__icon" style="--icon: #0ea5e9"></span><span class="browser__label">Docs</span><span class="browser__close" aria-hidden="true">×</span></button>
+        <div class="browser__tabs" role="tablist" focusgroup="tablist nomemory" aria-label="Open pages">
+          <button class="browser__tab" type="button" role="tab" id="wild-tab-inbox" aria-controls="wild-panel-inbox" aria-selected="false"><span class="browser__icon" style="--icon: #ef4444"></span><span class="browser__label">Mail</span><span class="browser__close" aria-hidden="true">×</span></button>
+          <button class="browser__tab" type="button" role="tab" id="wild-tab-css" aria-controls="wild-panel-css" aria-selected="true" focusgroupstart><span class="browser__icon" style="--icon: #8b5cf6"></span><span class="browser__label">Playgrounds</span><span class="browser__close" aria-hidden="true">×</span></button>
+          <button class="browser__tab" type="button" role="tab" id="wild-tab-docs" aria-controls="wild-panel-docs" aria-selected="false"><span class="browser__icon" style="--icon: #0ea5e9"></span><span class="browser__label">Docs</span><span class="browser__close" aria-hidden="true">×</span></button>
         </div>
         <div class="browser__panel" role="tabpanel" id="wild-panel-inbox" aria-labelledby="wild-tab-inbox" tabindex="0" hidden>
           <p class="browser__address">mail.example.com/inbox</p>
@@ -246,9 +246,9 @@ const projectOpen = 5;
     <WildExample id="plans" title="Plan switcher" parts={[{ title: "The tabs", css: plans }, switching]}>
       <Fragment slot="text">A coloured card: the gradient works with any flat colour. <strong>Monthly</strong> is the first tab, so its corner is square; pick <strong>Yearly</strong> to get both curves.</Fragment>
       <div class="plans">
-        <div class="plans__tabs" role="tablist" aria-label="Billing">
-          <button class="plans__tab" type="button" role="tab" id="wild-tab-monthly" aria-controls="wild-panel-monthly" aria-selected="true">Monthly</button>
-          <button class="plans__tab" type="button" role="tab" id="wild-tab-yearly" aria-controls="wild-panel-yearly" aria-selected="false" tabindex="-1">Yearly<span class="plans__save">−20%</span></button>
+        <div class="plans__tabs" role="tablist" focusgroup="tablist nomemory" aria-label="Billing">
+          <button class="plans__tab" type="button" role="tab" id="wild-tab-monthly" aria-controls="wild-panel-monthly" aria-selected="true" focusgroupstart>Monthly</button>
+          <button class="plans__tab" type="button" role="tab" id="wild-tab-yearly" aria-controls="wild-panel-yearly" aria-selected="false">Yearly<span class="plans__save">−20%</span></button>
         </div>
         <div class="plans__panel" role="tabpanel" id="wild-panel-monthly" aria-labelledby="wild-tab-monthly" tabindex="0">
           <p class="plans__price">$12 <small>a month</small></p>
@@ -276,9 +276,9 @@ const projectOpen = 5;
       <Fragment slot="text">When the tabs don't fit, the strip scrolls sideways. An edge fades only while there's more that way, a button shows on each side you can scroll to, and the open tab always scrolls fully into view. Narrow the bar, scroll, or use the arrow keys.</Fragment>
       <div class="project">
         <div class="project__bar" data-overflow>
-          <div class="project__tabs" role="tablist" aria-label="Project">
+          <div class="project__tabs" role="tablist" focusgroup="tablist nomemory" aria-label="Project">
             {projectTabs.map(([name], i) => (
-              <button class="project__tab" type="button" role="tab" id={`wild-tab-p${i}`} aria-controls={`wild-panel-p${i}`} aria-selected={String(i === projectOpen)} tabindex={i === projectOpen ? undefined : "-1"}>{name}</button>
+              <button class="project__tab" type="button" role="tab" id={`wild-tab-p${i}`} aria-controls={`wild-panel-p${i}`} aria-selected={String(i === projectOpen)} focusgroupstart={i === projectOpen}>{name}</button>
             ))}
           </div>
           <button class="project__scroll project__scroll--start" type="button" data-scroll="-1" tabindex="-1" aria-hidden="true">‹</button>

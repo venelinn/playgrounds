@@ -112,7 +112,7 @@ const presets = [
       <legend class="group__title" id="brand-title">Brand colour <span class="group__formula" id="brand-hex"></span></legend>
       <div class="brand">
         <input class="brand__input" type="color" id="brand" value="#7c3aed" aria-label="Brand colour">
-        <div class="brand__presets" role="group" aria-label="Preset colours">
+        <div class="brand__presets" role="toolbar" focusgroup="toolbar" aria-label="Preset colours">
           {presets.map(([name, colour]) => (
             <button class="brand__preset tip" type="button" data-colour={colour} aria-label={name}></button>
           ))}

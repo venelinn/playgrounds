@@ -1,5 +1,7 @@
-// Selects a tab on a click, and with the arrow keys, Home and End, as the tabs pattern of the WAI-ARIA Authoring
-// Practices does. Works for every tab list on the page.
+// Tab switching for every tab list on the page. The markup does the keyboard part: focusgroup="tablist nomemory"
+// on the list moves focus with the arrow keys, Home and End, and makes the list one Tab stop that lands on the tab
+// marked focusgroupstart (Chrome and Edge 150+; focusgroup/fallback.js does the same elsewhere).
+// focusgroup only moves focus, so picking a tab is still ours: the one that gets focus (or a click) opens.
 for (const list of document.querySelectorAll('[role="tablist"]')) {
   const tabs = [...list.querySelectorAll('[role="tab"]')];
 
@@ -7,21 +9,13 @@ for (const list of document.querySelectorAll('[role="tablist"]')) {
     for (const other of tabs) {
       const selected = other === tab;
       other.setAttribute("aria-selected", String(selected));
-      other.tabIndex = selected ? 0 : -1;
+      other.toggleAttribute("focusgroupstart", selected); // Tab comes back to the open tab
       document.getElementById(other.getAttribute("aria-controls")).hidden = !selected;
     }
   };
 
   for (const tab of tabs) {
-    tab.addEventListener("click", () => select(tab));
-    tab.addEventListener("keydown", (event) => {
-      const index = tabs.indexOf(tab);
-      const keys = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 };
-      if (!(event.key in keys)) return;
-      event.preventDefault();
-      const next = tabs[(keys[event.key] + tabs.length) % tabs.length];
-      next.focus();
-      select(next);
-    });
+    tab.addEventListener("focus", () => select(tab));
+    tab.addEventListener("click", () => select(tab)); // Safari doesn't focus a button on click
   }
 }
