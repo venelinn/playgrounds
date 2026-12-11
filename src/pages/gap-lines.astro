@@ -9,6 +9,8 @@ import calendar1 from "../playgrounds/gap-lines/examples/calendar-1.css?raw";
 import calendar2 from "../playgrounds/gap-lines/examples/calendar-2.css?raw";
 import plans from "../playgrounds/gap-lines/examples/plans.css?raw";
 import stats from "../playgrounds/gap-lines/examples/stats.css?raw";
+import toolbar from "../playgrounds/gap-lines/examples/toolbar.css?raw";
+import toolbarBefore from "../playgrounds/gap-lines/examples/toolbar-before.js?raw";
 import "../shared/controls.css";
 import "../shared/compat.css";
 import "../shared/tour.css";
@@ -183,6 +185,45 @@ const today = 2;
         <span>Custom domain</span><span class="plans__mark">—</span><span class="plans__mark">✓</span>
         <span>Team members</span><span class="plans__mark">1</span><span class="plans__mark">10</span>
         <span>Priority support</span><span class="plans__mark">—</span><span class="plans__mark">✓</span>
+      </div>
+    </WildExample>
+
+    <WildExample id="toolbar" title="Wrapping toolbar" wide codeLabel="code"
+      control={{ label: "Toolbar width", var: "--toolbar-width", min: 160, max: 560, step: 10, value: 560, unit: "px" }}
+      parts={[
+        {
+          title: "The lines",
+          text: "column-rule between the groups, column-rule-inset to keep each line a little shorter than the row, row-rule once it wraps.",
+          css: toolbar,
+        },
+        {
+          title: "Before: the script it replaces",
+          text: "Not used here. A divider element in the markup, and a ResizeObserver that hides it at the end of a row.",
+          js: toolbarBefore,
+        },
+      ]}
+    >
+      <Fragment slot="text">Lines between the button groups with <code>column-rule</code>. Make it narrower: a group wraps, and the line that was next to it goes too, so none hangs at the end of a row. That used to take a <code>ResizeObserver</code>.</Fragment>
+      <div class="toolbar" role="toolbar" aria-label="Formatting">
+        <div class="toolbar__group" role="group" aria-label="Text style">
+          <button class="toolbar__button" type="button" aria-label="Bold"><b>B</b></button>
+          <button class="toolbar__button" type="button" aria-label="Italic"><i>I</i></button>
+          <button class="toolbar__button" type="button" aria-label="Underline"><u>U</u></button>
+          <button class="toolbar__button" type="button" aria-label="Strikethrough"><s>S</s></button>
+        </div>
+        <div class="toolbar__group" role="group" aria-label="Alignment">
+          <button class="toolbar__button" type="button" aria-label="Align left"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4h12M3 7.5h8M3 11h12M3 14.5h8" /></svg></button>
+          <button class="toolbar__button" type="button" aria-label="Centre"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4h12M5 7.5h8M3 11h12M5 14.5h8" /></svg></button>
+          <button class="toolbar__button" type="button" aria-label="Align right"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4h12M7 7.5h8M3 11h12M7 14.5h8" /></svg></button>
+        </div>
+        <div class="toolbar__group" role="group" aria-label="Insert">
+          <button class="toolbar__button" type="button" aria-label="Link"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7.5 10.5l3-3M8 5.5l1-1a3 3 0 014.2 4.2l-1 1M10 12.5l-1 1a3 3 0 01-4.2-4.2l1-1" /></svg></button>
+          <button class="toolbar__button" type="button" aria-label="Image"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="3.5" width="12" height="11" rx="2" /><circle cx="7" cy="7.5" r="1.2" /><path d="M15 12l-3.5-3.5L5 14.5" /></svg></button>
+        </div>
+        <div class="toolbar__group" role="group" aria-label="History">
+          <button class="toolbar__button" type="button" aria-label="Undo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 4L3 7l3 3M3 7h8a4 4 0 010 8H8" /></svg></button>
+          <button class="toolbar__button" type="button" aria-label="Redo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12 4l3 3-3 3M15 7H7a4 4 0 000 8h3" /></svg></button>
+        </div>
       </div>
     </WildExample>
 

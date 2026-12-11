@@ -1,0 +1,56 @@
+/* A toolbar of four groups. The groups are the flex items, so the lines go between groups, and only between
+   groups on the same row: when one wraps, no line is left hanging at the end of a row. */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  box-sizing: border-box;
+  width: min(100%, calc(var(--toolbar-width, 560) * 1px));
+  padding: 8px;
+  border: 1px solid light-dark(#e5e7eb, #30343c);
+  border-radius: 12px;
+  background: light-dark(#ffffff, #1b1f2a);
+  color: light-dark(#111827, #f3f4f6);
+
+  /* a line between groups, a little shorter than the row */
+  column-rule: 1px solid light-dark(#d1d5db, #4b5563);
+  column-rule-inset: 6px;
+  /* a dashed line between rows, once it wraps */
+  row-rule: 1px dashed light-dark(#e5e7eb, #374151);
+}
+
+.toolbar__group {
+  display: flex;
+  gap: 2px;
+}
+
+.toolbar__button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: 600 15px / 1 Georgia, serif;
+  cursor: pointer;
+
+  & svg {
+    width: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+  }
+
+  &:hover {
+    background: light-dark(#f3f4f6, #2a2e36);
+  }
+
+  &:focus-visible {
+    outline: 2px solid light-dark(#4f46e5, #a5b4fc);
+    outline-offset: 1px;
+  }
+}

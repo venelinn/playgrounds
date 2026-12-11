@@ -12,7 +12,7 @@ Part of [CSS Playgrounds](../../../README.md).
 - **Crossings and ends:** `rule-break` (normal / intersection / none), `rule-inset` (−16 to 24px), join at crossings (`overlap-join`), `rule-visibility-items` (all / around / between), `rule-overlap`.
 - **The grid:** 4 columns, cells 1 and 8 span two, two empty cells at the end, so every setting changes something.
 - **CSS** with only the lines that differ from the defaults; **Good to know**.
-- **In the wild:** stat dividers on a flex row (`column-rule`), a plan comparison (`row-rule` only), a calendar month (`rule` + `overlap-join` + `rule-visibility-items: around`).
+- **In the wild:** stat dividers on a flex row (`column-rule`), a plan comparison (`row-rule` only), a wrapping toolbar (`column-rule` + `column-rule-inset` + `row-rule`, with a width slider and the `ResizeObserver` script it replaces), a calendar month (`rule` + `overlap-join` + `rule-visibility-items: around`).
 - Browser support, walkthrough, info icons, on-page nav, reset.
 
 ## Files

@@ -39,7 +39,8 @@
               "rule-style",
               "rule-visibility-items",
               "row-rule",
-              "row-rule-width"
+              "row-rule-width",
+              "column-rule-inset"
             ]
           }
         }
