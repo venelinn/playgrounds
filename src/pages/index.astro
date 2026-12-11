@@ -113,7 +113,7 @@ const badge = (slug) => {
       <legend class="sr-only">Show playgrounds about</legend>
       <label class="filter"><input class="filter__input" type="radio" name="category" value="all" checked> All <span class="filter__count">{Object.keys(tiles).length}</span></label>
       {categories.map((c) => (
-        <label class="filter"><input class="filter__input" type="radio" name="category" value={c.id}> <span class="filter__dot" aria-hidden="true"></span>{c.label} <span class="filter__count">{count(c.id)}</span></label>
+        <label class="filter"><input class="filter__input" type="radio" name="category" value={c.id}> {c.label} <span class="filter__count">{count(c.id)}</span></label>
       ))}
       <label class="filter filter--video"><input class="filter__input" type="radio" name="category" value="video"> <span class="filter__play" aria-hidden="true"></span>With video <span class="filter__count">{videos}</span></label>
       <label class="filter filter--enhance"><input class="filter__input" type="radio" name="category" value="enhance"> <span class="filter__enhance" aria-hidden="true"></span>Progressive enhancement <span class="filter__count">{enhanced}</span></label>

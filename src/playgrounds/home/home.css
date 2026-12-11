@@ -84,20 +84,20 @@ body:has(.home) {
    Radio chips above the tiles. CSS only: the checked chip hides the tiles whose data-cat doesn't
    list it (a tile can be in several). Filtered tiles come in together, not one after another. */
 
-/* Filters on the left, sort on the right; on narrow screens the sort drops under the filters */
+/* Filters on the left, sort on the right, always on the same line: only the filters wrap, and the sort stays
+   level with their first row */
 .home__toolbar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-3) var(--spacing-6);
+  align-items: flex-start;
+  gap: var(--spacing-4);
 }
 
 .filters {
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
   justify-content: flex-start;
-  gap: var(--spacing-2);
+  gap: calc(var(--spacing-1) * 1.5);
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -105,16 +105,19 @@ body:has(.home) {
 }
 
 .filter {
-  --_filter-bg: transparent;
-  --_filter-color: var(--text-muted);
-  --_filter-line: var(--line);
+  /* a category chip sets one --_tone (below) and takes its text, tint and border from it, like the Colour
+     playground's "Status colours from one variable each"; All, With video and Progressive enhancement have none */
+  --_filter-bg: color-mix(in srgb, var(--_tone, transparent) 12%, transparent);
+  --_filter-color: var(--_tone, var(--text-muted));
+  --_filter-line: var(--_tone-line, var(--line));
   --_filter-outline: transparent;
 
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-2);
-  padding: var(--spacing-2) var(--spacing-4);
+  gap: calc(var(--spacing-1) * 1.5);
+  min-block-size: var(--spacing-8); /* the sort's height, so the first row lines up with it */
+  padding: calc(var(--spacing-1) * 1.5) var(--spacing-3);
   border-radius: 999px;
   outline: 2px solid var(--_filter-outline);
   outline-offset: 2px;
@@ -132,8 +135,9 @@ body:has(.home) {
   }
 
   &:hover {
-    --_filter-color: var(--text);
-    --_filter-line: var(--text-muted);
+    --_filter-bg: color-mix(in srgb, var(--_tone, transparent) 22%, transparent);
+    --_filter-color: var(--_tone, var(--text));
+    --_filter-line: var(--_tone, var(--text-muted));
   }
 
   /* Selected: the chip fills with its category colour (the accent for All and With video), and contrast-color()
@@ -142,7 +146,6 @@ body:has(.home) {
     --_filter-bg: var(--_cat, var(--accent));
     --_filter-color: contrast-color(var(--_cat, var(--accent)));
     --_filter-line: var(--_filter-bg);
-    --_dot: currentColor;
   }
 
   &:has(:focus-visible) {
@@ -216,7 +219,7 @@ body:has(.home) {
 /* ---------- Category colours ----------
    One hue per category, like the Siblings cards: same lightness and strength for all, only the hue changes, so the
    tiles read as groups without one shouting louder. A tile takes the colour of its first category; the filter chips
-   carry a dot in the same colour, so the key is right above the tiles. Tiles without a category (brands) keep the
+   are tinted in the same colour, so the key is right above the tiles. Tiles without a category (brands) keep the
    accent. */
 .home__item[data-cat^="layout"],
 .filter:has(> [value="layout"]) {
@@ -248,11 +251,9 @@ body:has(.home) {
   --_cat: light-dark(oklch(50% 0.17 var(--_cat-hue)), oklch(76% 0.13 var(--_cat-hue)));
 }
 
-.filter__dot {
-  inline-size: var(--spacing-2);
-  block-size: var(--spacing-2);
-  border-radius: 50%;
-  background: var(--_dot, var(--_cat));
+.filter:has(> [value="layout"], > [value="text"], > [value="colour"], > [value="components"], > [value="values"]) {
+  --_tone: var(--_cat);
+  --_tone-line: color-mix(in srgb, var(--_cat) 40%, transparent);
 }
 
 /* ---------- Sort ----------
@@ -262,7 +263,8 @@ body:has(.home) {
   display: flex;
   gap: var(--spacing-0-5);
   min-width: 0;
-  margin: 0 0 0 auto; /* stays on the right, also when it wraps under the filters */
+  flex: none;
+  margin: 0;
   padding: var(--spacing-0-5);
   border: 0;
   border-radius: 999px;
@@ -276,8 +278,8 @@ body:has(.home) {
 
   display: grid;
   place-items: center;
-  inline-size: var(--spacing-8);
-  block-size: var(--spacing-8);
+  inline-size: var(--spacing-7);
+  block-size: var(--spacing-7);
   border-radius: 50%;
   outline: 2px solid var(--_sort-outline);
   outline-offset: 2px;
