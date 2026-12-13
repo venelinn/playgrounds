@@ -1,6 +1,6 @@
 ---
 name: css-playgrounds
-description: Modern CSS patterns from our CSS Playgrounds, with browser support checked against WestJet's targets. Use when building or reviewing UI with HTML/CSS (accordions, popovers, carousels, cards that adapt to their space, fluid type, colours and tints, shapes, staggered motion), or when someone asks which modern CSS feature to use or whether it's supported.
+description: Modern CSS patterns from our CSS Playgrounds, with browser support checked against WestJet's targets. Use when building or reviewing UI with HTML/CSS (accordions, popovers, carousels, cards that adapt to their space, fluid type, colours and tints, shapes, staggered motion, keyboard arrows in toolbars, tabs and menus), or when someone asks which modern CSS feature to use or whether it's supported.
 ---
 
 # CSS Playgrounds
@@ -20,4 +20,6 @@ supported. Generated from the playgrounds' guides (`node scripts/build-skill.mjs
 ## Features
 
 - [Accordion](features/accordion.md): FAQs, filters, booking steps, settings. Anything people scan and open one part at a time.
+- [Focusgroup](features/focusgroup.md): Any row or list of buttons that work as one control: toolbars, tabs, segmented controls, menus and menu bars.
+- [Rolling Numbers](features/rolling-numbers.md): Counts and prices that change on the page: followers, likes, a price that switches between monthly and yearly, a basket total.
 - [Spacing](features/spacing.md): Every screen: forms, cards, lists, settings. Anything where things sit next to each other.

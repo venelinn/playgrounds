@@ -1,0 +1,75 @@
+/* No JavaScript: the checked radio sets --value, and the matching text copy shows to screen readers */
+.price {
+  --value: 35;
+
+  display: grid;
+  gap: 12px;
+  width: min(100%, 320px);
+  padding: 14px;
+  border: 1px solid light-dark(#e5e7eb, #2c3038);
+  border-radius: 14px;
+  background: light-dark(#fff, #16181d);
+
+  &:has([value="yearly"]:checked) {
+    --value: 28;
+  }
+}
+
+.price__switch {
+  display: flex;
+  justify-self: start;
+  padding: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: light-dark(#f3f4f6, #23262d);
+}
+
+.price__option {
+  --_option-bg: transparent;
+  --_option-color: light-dark(#6b7280, #9ca3af);
+
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--_option-bg);
+  color: var(--_option-color);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:has(:checked) {
+    --_option-bg: light-dark(#fff, #3a3f48);
+    --_option-color: light-dark(#111827, #f9fafb);
+  }
+
+  &:has(:focus-visible) {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+}
+
+.price__input {
+  position: absolute;
+  opacity: 0;
+}
+
+.price__amount {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.price__per {
+  color: light-dark(#6b7280, #9ca3af);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+/* The text copy: only the checked plan's price */
+.price:has([value="yearly"]:checked) .price__monthly,
+.price:has([value="monthly"]:checked) .price__yearly {
+  display: none;
+}

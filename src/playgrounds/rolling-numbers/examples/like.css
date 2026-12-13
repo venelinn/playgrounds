@@ -1,0 +1,59 @@
+.post {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(100%, 320px);
+  padding: 12px 14px;
+  border: 1px solid light-dark(#e5e7eb, #2c3038);
+  border-radius: 14px;
+  background: light-dark(#fff, #16181d);
+}
+
+.post__title {
+  display: grid;
+  font-weight: 600;
+}
+
+.post__time {
+  color: light-dark(#6b7280, #9ca3af);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.like {
+  --_like-fill: none;
+  --_like-color: light-dark(#374151, #d1d5db);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid light-dark(#e5e7eb, #2c3038);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--_like-color);
+  font: 600 0.875rem/1.4 inherit;
+  cursor: pointer;
+
+  &[aria-pressed="true"] {
+    --_like-fill: currentColor;
+    --_like-color: #e11d48;
+  }
+}
+
+/* "Like" for screen readers: the button reads "Like, 942" */
+.like__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.like__heart {
+  width: 1em;
+  height: 1em;
+  fill: var(--_like-fill);
+}

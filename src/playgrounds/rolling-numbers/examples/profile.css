@@ -1,0 +1,51 @@
+.profile {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 320px);
+  padding: 12px 14px;
+  border: 1px solid light-dark(#e5e7eb, #2c3038);
+  border-radius: 14px;
+  background: light-dark(#fff, #16181d);
+}
+
+.profile__avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 60% 45%, light-dark(#fff, #16181d) 0 22%, #2563eb 23%);
+}
+
+.profile__about {
+  display: grid;
+}
+
+.profile__name {
+  font-weight: 600;
+}
+
+.profile__followers {
+  color: light-dark(#6b7280, #9ca3af);
+  font-size: 0.875rem;
+}
+
+.profile__follow {
+  --_follow-bg: #2563eb;
+  --_follow-color: #fff;
+
+  grid-column: 1 / -1;
+  padding: 6px 16px;
+  border: 1px solid #2563eb;
+  border-radius: 999px;
+  background: var(--_follow-bg);
+  color: var(--_follow-color);
+  font: 600 0.875rem/1.4 inherit;
+  cursor: pointer;
+
+  &[aria-pressed="true"] {
+    --_follow-bg: transparent;
+    --_follow-color: #2563eb;
+  }
+}

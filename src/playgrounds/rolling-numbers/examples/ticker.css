@@ -1,0 +1,60 @@
+/* A number whose digits roll, in CSS only. Set --value on .ticker and --place on each digit (1000, 100, 10, 1);
+   the comma takes the place of the digit before it. The text copy is what screen readers and older browsers get. */
+.ticker__digits {
+  display: none;
+}
+
+@supports (scale: round(down, mod(3, 2), 1)) {
+  .ticker__digits {
+    display: inline-flex;
+  }
+
+  .ticker__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Each digit is a window one line tall… */
+.ticker__digit {
+  display: inline-flex;
+  height: 1lh;
+  overflow: clip;
+  font-variant-numeric: tabular-nums;
+}
+
+/* …with a column of 0–9 inside, moved up to the right digit */
+.ticker__digit::before {
+  --count: round(down, var(--value) / var(--place), 1);
+
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+  white-space: pre;
+  translate: 0 calc(mod(var(--count), 10) * -1lh);
+}
+
+/* Digits and commas in front of the number fold away (the ones digit always shows) */
+.ticker__digit,
+.ticker__comma {
+  --reach: calc(max(var(--value), 1) - var(--place) + 1);
+  --show: clamp(0, var(--reach), 1);
+
+  max-width: calc(var(--show) * 1em);
+  opacity: var(--show);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticker__digit::before {
+    transition: translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .ticker__digit,
+  .ticker__comma {
+    transition:
+      max-width 0.6s,
+      opacity 0.6s;
+  }
+}

@@ -4,11 +4,12 @@
 //
 // One source: each src/playgrounds/<name>/guide.md. Its frontmatter is the designer copy (also shown in the
 // "I design" view) and its body is the notes for the AI (use it when, the pattern, pitfalls, ask for it).
-// A guide with notes in its body becomes skill/css-playgrounds/features/<name>.md; SKILL.md lists them.
+// A guide with notes in its body becomes skill/css-playgrounds/features/<name>.md; SKILL.md lists them. Files in
+// the guide's `skillFiles` (a fallback script…) are copied next to it as features/<name>-<file>.
 // Browser support is fetched from webstatus.dev for the guide's `features`, and checked against the
 // WestJet browser targets in src/shared/compat.js, so the skill says where a fallback is needed.
 
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -127,11 +128,15 @@ WestJet browsers: the oldest versions westjetvacations-com supports (${Object.en
 ${g.notes}
 `;
   writeFileSync(join(out, "features", `${g.slug}.md`), md);
+  // Files the notes point to (a fallback script…), next to the feature file as <slug>-<name>
+  for (const file of g.data.skillFiles ?? []) {
+    copyFileSync(join(playgrounds, g.slug, file), join(out, "features", `${g.slug}-${file}`));
+  }
 }
 
 const skill = `---
 name: css-playgrounds
-description: Modern CSS patterns from our CSS Playgrounds, with browser support checked against WestJet's targets. Use when building or reviewing UI with HTML/CSS (accordions, popovers, carousels, cards that adapt to their space, fluid type, colours and tints, shapes, staggered motion), or when someone asks which modern CSS feature to use or whether it's supported.
+description: Modern CSS patterns from our CSS Playgrounds, with browser support checked against WestJet's targets. Use when building or reviewing UI with HTML/CSS (accordions, popovers, carousels, cards that adapt to their space, fluid type, colours and tints, shapes, staggered motion, keyboard arrows in toolbars, tabs and menus), or when someone asks which modern CSS feature to use or whether it's supported.
 ---
 
 # CSS Playgrounds

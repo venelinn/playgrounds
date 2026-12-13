@@ -18,6 +18,7 @@ const guides = defineCollection({
     freeWithIt: z.string(), // what they get without asking
     askForIt: z.string(), // a ready prompt for AI or a design spec
     features: z.array(z.string()).optional(), // webstatus.dev ids, for the AI skill's support table
+    skillFiles: z.array(z.string()).optional(), // files in the playground's folder the skill ships, e.g. a fallback script
   }),
 });
 

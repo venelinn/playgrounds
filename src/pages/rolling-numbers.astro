@@ -1,0 +1,240 @@
+---
+import Control from "../components/Control.astro";
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
+import WildExample from "../components/WildExample.astro";
+import WildSection from "../components/WildSection.astro";
+import Playground from "../layouts/Playground.astro";
+import follow from "../playgrounds/rolling-numbers/examples/follow.js?raw";
+import like from "../playgrounds/rolling-numbers/examples/like.css?raw";
+import likeJs from "../playgrounds/rolling-numbers/examples/like.js?raw";
+import pricing from "../playgrounds/rolling-numbers/examples/pricing.css?raw";
+import profile from "../playgrounds/rolling-numbers/examples/profile.css?raw";
+import ticker from "../playgrounds/rolling-numbers/examples/ticker.css?raw";
+import "../shared/controls.css";
+import "../shared/compat.css";
+import "../shared/tour.css";
+import "../shared/info.css";
+import "../shared/groups.css";
+import "../shared/grid.css";
+import "../shared/wild.css";
+import "../playgrounds/rolling-numbers/style.css";
+
+const START = 1284;
+// The playground's number: six digits, a comma after the thousands (it folds away with the 1000s digit)
+const PLACES = [100000, 10000, 1000, 100, 10, 1];
+const digits = PLACES.map(
+  (place) =>
+    `<span class="digit" style="--place: ${place}"></span>${place === 1000 ? `<span class="comma" style="--place: 1000">,</span>` : ""}`,
+).join("");
+
+// The "In the wild" numbers: the same markup with the ticker__ classes (examples/ticker.css)
+const tick = (value, places) =>
+  `<span class="ticker" style="--value: ${value}"><span class="ticker__text">${value.toLocaleString("en-CA")}</span><span class="ticker__digits" aria-hidden="true">${places
+    .map(
+      (place) =>
+        `<span class="ticker__digit" style="--place: ${place}"></span>${place === 1000 ? `<span class="ticker__comma" style="--place: 1000">,</span>` : ""}`,
+    )
+    .join("")}</span></span>`;
+const pattern = { title: "The rolling number", css: ticker };
+---
+
+<Playground
+  title="Rolling Numbers"
+  views
+  description="Counters whose digits roll to the new number, in CSS only: round() and mod() pick each digit, and the zeros in front fold away."
+  appClass="rolling-playground"
+  tour
+  nav={[
+    { id: "settings", label: "Settings" },
+    { id: "demo", label: "The number" },
+    { id: "code", label: "CSS and the math" },
+    { id: "in-the-wild", label: "In the wild" },
+    { id: "browser-support", label: "Browser support" },
+    { id: "reference", label: "Reference" },
+  ]}
+  features={[
+    {
+      feature: "round-mod-rem",
+      label: "round() and mod()",
+      test: "scale: round(down, mod(3, 2), 1)",
+      caniuse: "css round",
+      note: "Fallback included: without them the plain number shows, it just doesn't roll (@supports)",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/mod",
+    },
+    {
+      feature: "lh",
+      label: "lh unit",
+      test: "width: 1lh",
+      caniuse: "lh unit",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length#lh",
+    },
+  ]}
+  references={[
+    {
+      title: "Ariakit: animated number counters in CSS (video and CodePen)",
+      url: "https://codepen.io/diegohaz/pen/ogWOQWw",
+      source: "Ariakit",
+    },
+    {
+      title: "mod()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/mod",
+      source: "MDN",
+    },
+    {
+      title: "round()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/round",
+      source: "MDN",
+    },
+  ]}
+>
+  <p class="app__intro" slot="intro">
+    A follower count, a price or a like count that <strong>rolls</strong> to the new number, like a car's odometer.
+    Each digit is a column of 0 to 9 in a window one line tall. CSS works out which digit to show from one
+    <code>--value</code>, and the zeros in front fold away. No JavaScript for the motion.
+  </p>
+
+  <ForDesigners slug="rolling-numbers" />
+
+  <div class="groups" id="settings">
+    <fieldset class="group group--number">
+      <legend class="group__title" id="number-title">Number</legend>
+      <div class="controls">
+        <Control id="value" label="Value" min={0} max={999999} step={1} value={START} />
+        <Control id="speed" label="Roll time" min={0} max={2000} step={50} value={600} unit="ms" />
+      </div>
+    </fieldset>
+
+    <fieldset class="group group--pieces">
+      <legend class="group__title" id="pieces-title">Pieces <span class="group__hint">switch one off to see what it's for</span></legend>
+      <div class="pieces">
+        <label class="switch">
+          <input class="switch__input" type="checkbox" id="clip" checked>
+          <span class="switch__label">Window one line tall</span>
+        </label>
+        <label class="switch">
+          <input class="switch__input" type="checkbox" id="zeros" checked>
+          <span class="switch__label">Fold the zeros in front</span>
+        </label>
+        <label class="switch">
+          <input class="switch__input" type="checkbox" id="tabular" checked>
+          <span class="switch__label">Every digit the same width</span>
+        </label>
+      </div>
+    </fieldset>
+  </div>
+
+  <section class="stage" aria-labelledby="stage-title" id="demo">
+    <div class="stage__bar">
+      <h2 class="stage__heading" id="stage-title">The number</h2>
+      <div class="nudges" role="toolbar" focusgroup="toolbar" aria-label="Change the number">
+        <button class="card__button" type="button" data-step="-1">−1</button>
+        <button class="card__button" type="button" data-step="1">+1</button>
+        <button class="card__button" type="button" data-step="1000">+1,000</button>
+        <button class="card__button" type="button" data-step="random">Random</button>
+      </div>
+    </div>
+    <div class="roll-stage" id="roll-stage" data-clip="true">
+      <span class="number" id="number" style={`--value: ${START}`}>
+        <span class="number__text" id="number-text">{START.toLocaleString("en-CA")}</span>
+        <span class="number__digits" aria-hidden="true" set:html={digits} />
+      </span>
+    </div>
+    <p class="stage__hint">Runs on the CSS below. Turn off <strong>Window one line tall</strong> to see the columns move.</p>
+    {/* The number runs on the CSS in the CSS card (the script writes it here). */}
+    <style is:inline id="live-css"></style>
+  </section>
+
+  <ForDevelopers>
+  <div class="compare" id="code">
+    <div class="card card--css">
+      <div class="card__head">
+        <span class="card__title">CSS</span>
+        <button class="card__button card__button--icon tip" type="button" data-copy="css-code" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+      </div>
+      <pre class="card__code"><code id="css-code"></code></pre>
+    </div>
+    <div class="card card--html">
+      <div class="card__head">
+        <span class="card__title">HTML</span>
+        <button class="card__button card__button--icon tip" type="button" data-copy="html-code" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+      </div>
+      <pre class="card__code"><code id="html-code"></code></pre>
+    </div>
+    <div class="card card--math">
+      <div class="card__head"><span class="card__title" id="math-title">Each digit, worked out</span></div>
+      <table class="math">
+        <thead>
+          <tr><th scope="col">--place</th><th scope="col">--count</th><th scope="col">digit</th><th scope="col">--reach</th><th scope="col">--show</th></tr>
+        </thead>
+        <tbody id="math-rows"></tbody>
+      </table>
+      <ul class="tips">
+        <li><strong>--count</strong> is the value ÷ the place, rounded down: 1,284 ÷ 100 = 12.</li>
+        <li><strong>digit</strong> is <code>mod(--count, 10)</code>, the last digit of the count: 2. The column moves up that many lines.</li>
+        <li><strong>--show</strong> is 1 once the value reaches the place, 0 before it, so digits in front of the number fold away.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card__head"><span class="card__title">Good to know</span></div>
+      <ul class="tips">
+        <li><strong>One number to change.</strong> Set <code>--value</code> and every digit follows. The translate changes, so a plain <code>transition</code> rolls it: no keyframes, no <code>@property</code>.</li>
+        <li><strong>Keep a text copy.</strong> The columns are <code>aria-hidden</code> (a screen reader would read 0 to 9 six times). The real number sits next to them, hidden on screen, and is what browsers without <code>round()</code> and <code>mod()</code> show.</li>
+        <li><strong>0 stays visible.</strong> The original hides every digit at 0; <code>max(var(--value), 1)</code> in <code>--reach</code> keeps the ones digit.</li>
+        <li><strong>Whole numbers only.</strong> For $28.50, roll the dollars and cents as two numbers.</li>
+        <li><strong>Reduced motion:</strong> the transitions sit inside <code>prefers-reduced-motion: no-preference</code>, so the number changes at once for people who turn motion off.</li>
+      </ul>
+    </div>
+  </div>
+  </ForDevelopers>
+
+  <WildSection>
+    <WildExample id="follow" title="Follower count" codeLabel="code" parts={[pattern, { title: "The card", css: profile }, { title: "Follow adds one", js: follow }]}>
+      <Fragment slot="text">Follow and the count rolls from 1,284 to 1,285. Only the last digit moves.</Fragment>
+      <div class="profile">
+        <span class="profile__avatar" aria-hidden="true"></span>
+        <span class="profile__about">
+          <span class="profile__name">Sunset Studio</span>
+          <span class="profile__followers"><Fragment set:html={tick(1284, [1000, 100, 10, 1])} /> followers</span>
+        </span>
+        <button class="profile__follow" type="button" aria-pressed="false">Follow</button>
+      </div>
+      <script is:inline set:html={follow} />
+    </WildExample>
+
+    <WildExample id="pricing" title="Monthly or yearly" codeLabel="code" parts={[pattern, { title: "The switch (no JavaScript)", css: pricing }]}>
+      <Fragment slot="text">Both digits roll from $35 to $28. The checked radio sets <code>--value</code> with <code>:has()</code>: no JavaScript at all.</Fragment>
+      <div class="price">
+        <fieldset class="price__switch" aria-label="Billing">
+          <label class="price__option"><input class="price__input" type="radio" name="billing" value="monthly" checked>Monthly</label>
+          <label class="price__option"><input class="price__input" type="radio" name="billing" value="yearly">Yearly</label>
+        </fieldset>
+        <p class="price__amount">
+          <span class="ticker"><span class="ticker__text"><span class="price__monthly">$35</span><span class="price__yearly">$28</span></span><span class="ticker__digits" aria-hidden="true">$<span class="ticker__digit" style="--place: 10"></span><span class="ticker__digit" style="--place: 1"></span></span></span>
+          <span class="price__per">per month</span>
+        </p>
+      </div>
+    </WildExample>
+
+    <WildExample id="like" title="Like count" codeLabel="code" parts={[pattern, { title: "The post", css: like }, { title: "Like adds one", js: likeJs }]}>
+      <Fragment slot="text">942 to 943. The heart fills, and the count rolls a line up.</Fragment>
+      <div class="post">
+        <span class="post__title">Sunset over the bay <span class="post__time">2h ago</span></span>
+        <button class="like" type="button" aria-pressed="false">
+          <svg class="like__heart" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+          <span class="like__label">Like,</span>
+          <Fragment set:html={tick(942, [100, 10, 1])} />
+        </button>
+      </div>
+      <script is:inline set:html={likeJs} />
+    </WildExample>
+  </WildSection>
+
+  <script>
+    import "../shared/compat.js";
+    import "../shared/tour.js";
+    import "../shared/info.js";
+    import "../shared/wild.js";
+    import "../playgrounds/rolling-numbers/script.js";
+  </script>
+</Playground>

@@ -12,7 +12,7 @@ Every screen: forms, cards, lists, settings. Anything where things sit next to e
 | --- | --- | --- | --- | --- | --- | --- |
 | Flexbox gap | Widely available (Apr 2021) | 84 | 84 | 63 | 14.1 | ✓ All |
 | round(), mod(), and rem() | Widely available (May 2024) | 125 | 125 | 118 | 17.2 | Fallback needed: Chrome < 125 |
-| text-box | Limited availability | 133 | 133 | no | 18.2 | Fallback needed: Chrome < 133, Firefox |
+| text-box | Newly available (Aug 2026) | 133 | 133 | 154 | 18.2 | Fallback needed: Chrome < 133, Firefox < 154 |
 
 WestJet browsers: the oldest versions westjetvacations-com supports (chrome 105, edge 138, firefox 140, safari 18.4, chrome android 139, safari ios 18.4). Where a fallback is needed, the page must still work without the feature.
 

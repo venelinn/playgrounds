@@ -1,0 +1,98 @@
+/* Rolling Numbers playground. Tokens, panel, controls, groups and stage come from ../shared/.
+   The number itself runs on the CSS the script writes (shown in the CSS card, classes .number, .digit, .comma);
+   this file is the stage around it, the switches and the table.
+
+   The script sets on #roll-stage: data-clip="false" when the window switch is off (shows the columns). */
+
+.rolling-playground {
+  --app-width: 1200px;
+  --wild-min: 300px; /* three examples in a row (shared/wild.css) */
+  --compare-card-min: 340px;
+}
+
+/* ---------- Controls ---------- */
+
+.group--number {
+  --controls-min: 200px;
+}
+
+.pieces {
+  display: grid;
+  gap: var(--spacing-3);
+}
+
+/* ---------- Stage ---------- */
+
+.nudges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-1);
+}
+
+.roll-stage {
+  --_mask: none;
+  --_window: transparent;
+
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  padding-block: 0.6lh; /* room for the digits above and below when the window is off */
+  color: var(--text);
+  font-size: clamp(3rem, 2rem + 6vw, 6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  mask-image: var(--_mask);
+
+  /* Window off: the columns spill out, faded above and below, and each window gets an outline */
+  &[data-clip="false"] {
+    --_mask: linear-gradient(transparent, #000 0.6lh, #000 calc(100% - 0.6lh), transparent);
+    --_window: color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+
+  & .digit {
+    outline: 1px dashed var(--_window);
+  }
+}
+
+/* ---------- The math ---------- */
+
+.math {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--type-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+
+  & th {
+    padding: var(--spacing-1) var(--spacing-2);
+    border-block-end: 1px solid var(--line);
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  & td {
+    padding: var(--spacing-0-5) var(--spacing-2);
+  }
+}
+
+.math__row {
+  --_row-color: var(--text);
+
+  color: var(--_row-color);
+
+  &[data-hidden] {
+    --_row-color: var(--text-muted);
+  }
+}
+
+.math__digit {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.card--math {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-3);
+}
