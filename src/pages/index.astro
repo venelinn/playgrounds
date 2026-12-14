@@ -119,12 +119,26 @@ const badge = (slug) => {
       <label class="filter filter--video"><input class="filter__input" type="radio" name="category" value="video"> <span class="filter__play" aria-hidden="true"></span>With video <span class="filter__count">{videos}</span></label>
       <label class="filter filter--enhance"><input class="filter__input" type="radio" name="category" value="enhance"> <span class="filter__enhance" aria-hidden="true"></span>Progressive enhancement <span class="filter__count">{enhanced}</span></label>
     </fieldset>
+    <div class="home__tools">
     <fieldset class="sort">
       <legend class="sr-only">Sort the playgrounds</legend>
       <label class="sort__option tip" aria-label="Newest first"><input class="sort__input" type="radio" name="sort" value="newest" aria-label="Newest first" checked><span class="sort__icon sort__icon--newest" aria-hidden="true"></span></label>
       <label class="sort__option tip" aria-label="Featured"><input class="sort__input" type="radio" name="sort" value="featured" aria-label="Featured"><span class="sort__icon sort__icon--featured" aria-hidden="true"></span></label>
       <label class="sort__option tip tip--end" aria-label="A to Z"><input class="sort__input" type="radio" name="sort" value="az" aria-label="A to Z"><span class="sort__icon sort__icon--az" aria-hidden="true"></span></label>
     </fieldset>
+    <fieldset class="sort">
+      <legend class="sr-only">Show the playgrounds as</legend>
+      <label class="sort__option tip" aria-label="Grid"><input class="sort__input view__input" type="radio" name="view" value="grid" aria-label="Grid" checked><span class="sort__icon sort__icon--grid" aria-hidden="true"></span></label>
+      <label class="sort__option tip tip--end" aria-label="List"><input class="sort__input view__input" type="radio" name="view" value="list" aria-label="List"><span class="sort__icon sort__icon--list" aria-hidden="true"></span></label>
+    </fieldset>
+    {/* Brings back the view picked last time (home.js saves it, this browser only). Inline and before the tiles,
+        so they never show in the other view first. */}
+    <script is:inline>
+      try {
+        if (localStorage.getItem("home-view") === "list") document.querySelector('.view__input[value="list"]').checked = true;
+      } catch {}
+    </script>
+    </div>
   </div>
 
   <ul class="home__grid">

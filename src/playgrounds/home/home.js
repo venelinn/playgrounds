@@ -39,3 +39,13 @@ if (grid && sort) {
   sort.addEventListener("change", (event) => apply(event.target.value));
   apply(sort.querySelector(":checked")?.value);
 }
+
+// Grid or list: the layout is CSS (home.css, "List view"); this only remembers the choice for next time
+// (read back by the inline script next to the switch, in src/pages/index.astro).
+for (const input of document.querySelectorAll(".view__input")) {
+  input.addEventListener("change", () => {
+    try {
+      localStorage.setItem("home-view", input.value);
+    } catch {}
+  });
+}

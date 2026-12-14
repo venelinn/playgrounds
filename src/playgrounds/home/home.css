@@ -16,8 +16,8 @@
 
 .home__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: var(--spacing-4);
+  grid-template-columns: var(--_tiles-columns, repeat(auto-fill, minmax(min(100%, 280px), 1fr)));
+  gap: var(--_tiles-gap, var(--spacing-4));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -27,8 +27,8 @@
    line up their names, text and tags. The <li> sits between grid and tile, so it needs it too. */
 .home__item {
   display: var(--_item-display, grid);
-  grid-row: span 4;
-  grid-template-rows: subgrid;
+  grid-row: var(--_item-row, span 4);
+  grid-template-rows: var(--_item-rows, subgrid);
   row-gap: 0;
 }
 
@@ -88,13 +88,23 @@ body:has(.home) {
    level with their first row */
 .home__toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: var(--spacing-4);
 }
 
+/* Sort and grid / list, side by side. When the filters can't keep 20rem next to them (phones), they drop under
+   the filters, on the right. */
+.home__tools {
+  display: flex;
+  flex: none;
+  gap: var(--spacing-2);
+  margin-inline-start: auto;
+}
+
 .filters {
   display: flex;
-  flex: 1;
+  flex: 1 1 20rem;
   flex-wrap: wrap;
   justify-content: flex-start;
   gap: calc(var(--spacing-1) * 1.5);
@@ -332,6 +342,14 @@ body:has(.home) {
   --_sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
 }
 
+.sort__icon--grid {
+  --_sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='3.5' y='3.5' width='7' height='7' rx='1.5'/%3E%3Crect x='13.5' y='3.5' width='7' height='7' rx='1.5'/%3E%3Crect x='3.5' y='13.5' width='7' height='7' rx='1.5'/%3E%3Crect x='13.5' y='13.5' width='7' height='7' rx='1.5'/%3E%3C/svg%3E");
+}
+
+.sort__icon--list {
+  --_sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'/%3E%3C/svg%3E");
+}
+
 .sort__icon--az {
   --_sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11 6.5 3 10 11M4.3 8h4.4M3 14h7l-7 7h7M17 4v16M13.5 16.5 17 20l3.5-3.5'/%3E%3C/svg%3E");
 }
@@ -373,11 +391,15 @@ body:has(.home) {
 
   position: relative;
   display: grid;
-  grid-row: span 4;
-  grid-template-rows: subgrid;
-  row-gap: 0;
+  grid-row: var(--_item-row, span 4);
+  grid-template-rows: var(--_tile-rows, subgrid);
+  grid-template-columns: var(--_tile-columns, none);
+  grid-template-areas: var(--_tile-areas, none);
+  align-items: var(--_tile-align, normal);
+  gap: var(--_tile-gap, 0);
+  padding: var(--_tile-padding, 0);
   border: 1px solid var(--_tile-border, var(--_tile-line, var(--line)));
-  border-radius: 16px;
+  border-radius: var(--_tile-radius, 16px);
   /* stronger in dark: the same tint reads much weaker on a dark card */
   background: light-dark(
     color-mix(in oklab, var(--_cat, var(--card)) 3%, var(--card)),
@@ -391,7 +413,7 @@ body:has(.home) {
   &:hover,
   &:focus-visible {
     --_tile-border: var(--_cat, var(--accent));
-    --_tile-lift: -3px;
+    --_tile-lift: var(--_tile-hover-lift, -3px);
     --_arrow-shift: 4px;
   }
 
@@ -414,12 +436,18 @@ body:has(.home) {
   --_accent-gradient: linear-gradient(90deg, var(--accent), var(--accent2));
 
   display: flex;
+  grid-area: var(--_area-preview, auto);
   align-items: var(--_preview-align, center);
   justify-content: var(--_preview-justify, center);
   gap: var(--_preview-gap, var(--spacing-2));
+  width: var(--_preview-width, auto);
   height: 140px;
   padding: var(--_preview-padding, var(--spacing-5));
-  border-block-end: 1px solid var(--line);
+  border: solid var(--line);
+  border-width: var(--_preview-border, 0 0 1px);
+  border-radius: var(--_preview-radius, 0);
+  overflow: var(--_preview-overflow, visible);
+  zoom: var(--_preview-zoom, 1);
   background:
     radial-gradient(circle, --transparent(var(--text), 9%) 1px, transparent 1.5px) 0 0 / 16px 16px,
     radial-gradient(
@@ -444,18 +472,23 @@ body:has(.home) {
 }
 
 .tile__name {
-  padding: var(--spacing-4) var(--spacing-4) var(--spacing-2);
-  font: var(--type-title-lg);
+  grid-area: var(--_area-name, auto);
+  padding: var(--_name-padding, var(--spacing-4) var(--spacing-4) var(--spacing-2));
+  font: var(--_name-font, var(--type-title-lg));
 }
 
 .tile__text {
-  padding-inline: var(--spacing-4);
+  grid-area: var(--_area-text, auto);
+  overflow: hidden;
+  padding-inline: var(--_text-padding, var(--spacing-4));
   font: var(--type-body);
   color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: var(--_text-wrap, normal);
 }
 
 .tile__footer {
-  display: flex;
+  display: var(--_footer-display, flex);
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-3);
@@ -463,6 +496,7 @@ body:has(.home) {
 }
 
 .tile__tags {
+  grid-area: var(--_area-tags, auto);
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-2);
@@ -478,7 +512,9 @@ body:has(.home) {
 
 .tile__arrow {
   flex: 0 0 auto;
-  align-self: end;
+  display: var(--_arrow-display, block);
+  grid-area: var(--_area-arrow, auto);
+  align-self: var(--_arrow-align, end);
   color: var(--_cat, var(--accent));
   font-size: var(--text-lg);
   line-height: 1.2;
@@ -486,6 +522,59 @@ body:has(.home) {
 
   @media (prefers-reduced-motion: no-preference) {
     transition: translate 0.2s ease;
+  }
+}
+
+/* ---------- List view ----------
+   The grid / list switch next to sort. One row per playground: a preview (the tile's own, zoomed out), the name,
+   one line of text, the tags with the support note after them, then the badges and the arrow. Only variables change
+   here; each part of the tile reads them, with its grid value as the fallback. The footer steps aside
+   (display: contents), so its tags and arrow take their own places in the row. */
+.home:has(.view__input[value="list"]:checked) {
+  --_tiles-columns: minmax(0, 1fr);
+  --_tiles-gap: var(--spacing-5);
+  --_item-row: auto;
+  --_item-rows: none;
+  --_tile-rows: none;
+  /* the tags take what they need, the support note sits right after them */
+  --_tile-columns: auto auto minmax(0, 1fr) auto auto;
+  --_tile-areas: "preview name name    corner arrow" "preview text text    corner arrow"
+    "preview tags support corner arrow";
+  --_tile-align: center;
+  --_tile-gap: var(--spacing-2) var(--spacing-5);
+  --_tile-padding: var(--spacing-4) var(--spacing-5);
+  --_tile-radius: 14px;
+  --_tile-hover-lift: -1px;
+  --_area-preview: preview;
+  --_area-name: name;
+  --_area-text: text;
+  --_area-tags: tags;
+  --_area-support: support;
+  --_area-corner: corner;
+  --_area-arrow: arrow;
+  /* 256 × 140 at 60%: about 154 × 84, everything inside it scaled the same */
+  --_preview-width: 256px;
+  --_preview-zoom: 0.6;
+  --_preview-border: 1px;
+  --_preview-radius: 20px;
+  --_preview-overflow: clip;
+  --_name-padding: 0;
+  --_name-font: var(--type-title-lg);
+  --_text-padding: 0;
+  --_text-wrap: nowrap;
+  --_footer-display: contents;
+  --_badge-position: static;
+  --_arrow-align: center;
+
+  /* Phones: the support note, then the badges, each on a line of their own under the tags */
+  @media (width < 600px) {
+    --_tiles-gap: var(--spacing-3);
+    --_tile-columns: auto minmax(0, 1fr);
+    --_tile-areas: "preview name" "preview text" "preview tags" "preview support" "preview corner";
+    --_tile-gap: var(--spacing-1) var(--spacing-3);
+    --_tile-padding: var(--spacing-3);
+    --_preview-zoom: 0.45;
+    --_arrow-display: none;
   }
 }
 
@@ -547,8 +636,9 @@ body:has(.home) {
 
 /* Top right: "New" and "▶ Video", side by side when a tile has both */
 .tile__corner {
-  position: absolute;
+  position: var(--_badge-position, absolute);
   z-index: 1;
+  grid-area: var(--_area-corner, auto);
   inset-block-start: var(--spacing-3);
   inset-inline-end: var(--spacing-3);
   display: flex;
@@ -623,11 +713,14 @@ body:has(.home) {
 
 /* Where the main feature works, on tiles whose feature isn't Baseline yet (limited in src/pages/index.astro) */
 .tile__support {
-  position: absolute;
+  position: var(--_badge-position, absolute);
   z-index: 1;
+  grid-area: var(--_area-support, auto);
+  display: inline-flex;
+  justify-self: start;
+  white-space: nowrap;
   inset-block-start: var(--spacing-3);
   inset-inline-start: var(--spacing-3);
-  display: inline-flex;
   align-items: center;
   gap: var(--spacing-2);
   padding: var(--spacing-0-5) var(--spacing-2);
