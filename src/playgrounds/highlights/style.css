@@ -1,0 +1,91 @@
+/* Highlights playground. Tokens, panel, controls, groups and stage come from ../shared/.
+   The highlights themselves run on the CSS the script writes (shown in the CSS card): ::highlight(search-results)
+   and ::highlight(current-result), or mark rules when "Wrap in <mark>" is on. This file is the stage around them. */
+
+.highlights-playground {
+  --app-width: 1200px;
+  --wild-min: 300px; /* three examples in a row (shared/wild.css) */
+}
+
+/* ---------- Controls ---------- */
+
+.group--method {
+  grid-column: 1 / -1;
+}
+
+.pieces {
+  display: grid;
+  gap: var(--spacing-3);
+}
+
+.find-field {
+  display: grid;
+  gap: var(--spacing-1);
+}
+
+.find-field__label {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.find-field__input {
+  --_field-line: var(--line);
+
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 1px solid var(--_field-line);
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--text);
+  font: var(--type-body);
+
+  &:focus-visible {
+    --_field-line: var(--accent);
+
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+}
+
+/* ---------- Stage ---------- */
+
+.find-nav {
+  display: flex;
+  gap: var(--spacing-1);
+}
+
+.find-status {
+  margin: 0;
+  color: var(--text-muted);
+  font: var(--type-mono);
+
+  & strong {
+    color: var(--text);
+  }
+}
+
+.find-text {
+  display: grid;
+  gap: var(--spacing-3);
+  max-inline-size: 68ch;
+  padding: var(--spacing-4) var(--spacing-5);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  font: var(--type-body);
+  font-size: var(--text-lg);
+  line-height: 1.7;
+
+  & p {
+    margin: 0;
+  }
+}
+
+.find-dom {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+
+  & strong {
+    color: var(--text);
+  }
+}

@@ -109,6 +109,30 @@ The team lead's point: "we need to make sure we know those options exist in the 
 
 Not more features. 15 minutes, one slide: the education goal → what exists today → the next step (shared skill + prompts).
 
+## Next up: home page
+
+| #   | Task       | Notes                                                             | Status |
+| --- | ---------- | ----------------------------------------------------------------- | ------ |
+| 1   | **Search** | Filter the tiles as you type, designer words included (see below) | ⬜     |
+
+### Search (task 1)
+
+**Why:** 22 playgrounds and about one a day lately. The category filters only narrow it to about 7. People look for a
+feature (`has`, `clamp`, `mod()`) or a need ("tabs", "price", "corners"), and neither is a category. Ctrl+F jumps but
+doesn't hide the rest, and can't find the designer words that aren't on the tile. Not worth it if we stay under about
+30 playgrounds for our own team only; what tips it is searching the designer words in `guide.md`.
+
+**How:** a small filter as you type, not a search engine.
+
+- A `<search>` with `<input type="search">` at the start of the toolbar: on the filters' line on laptops, its own line
+  on phones.
+- Matches each tile's name, text and tags, plus its `guide.md` "Use it for" and "You can ask for" (so "price" finds
+  Rolling Numbers), plus a few extra words per tile in `index.astro` (`has` → `:has()`, "color" → Colour).
+- Works with the category filter (both must match), the sort and grid / list.
+- A count ("3 playgrounds", in a polite live region), an empty state with a Clear button, `/` to focus, Esc to clear,
+  `?q=` in the URL so a filtered list can be shared.
+- Without JavaScript the box stays hidden and the page works as now. About 40 lines in `home.js`.
+
 ## Done
 
 | Date       | What                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |

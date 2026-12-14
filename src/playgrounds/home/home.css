@@ -1515,3 +1515,27 @@ body:has(.home) {
   margin-block: -1lh;
   mask-image: linear-gradient(transparent, #000 40%, #000 60%, transparent);
 }
+
+/* Highlights: two matches in a sentence, the current one stronger (spans here; the playground uses ::highlight()) */
+.hl-mini {
+  max-inline-size: 16ch;
+  color: var(--text);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.hl-mini__match {
+  --_match-bg: light-dark(oklch(92% 0.08 85), oklch(40% 0.09 85));
+  --_match-color: inherit;
+
+  border-radius: 3px;
+  background: var(--_match-bg);
+  color: var(--_match-color);
+}
+
+.hl-mini__match--current {
+  --_match-bg: light-dark(oklch(78% 0.16 85), oklch(70% 0.16 85));
+  --_match-color: black;
+}

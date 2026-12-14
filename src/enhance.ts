@@ -15,4 +15,5 @@ export const ENHANCE: Record<string, string> = {
   focusgroup: "Without it every button is its own Tab stop",
   "display-transitions": "Without it the element still opens and closes, just without the motion",
   "rolling-numbers": "Without round() and mod() the number just changes, without rolling",
+  highlights: "Without it the text shows without the colours",
 };

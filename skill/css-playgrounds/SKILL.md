@@ -21,5 +21,6 @@ supported. Generated from the playgrounds' guides (`node scripts/build-skill.mjs
 
 - [Accordion](features/accordion.md): FAQs, filters, booking steps, settings. Anything people scan and open one part at a time.
 - [Focusgroup](features/focusgroup.md): Any row or list of buttons that work as one control: toolbars, tabs, segmented controls, menus and menu bars.
+- [Highlights](features/highlights.md): Search results, find on the page, matched letters in a search box, code colours, tracked changes, read-along text.
 - [Rolling Numbers](features/rolling-numbers.md): Counts and prices that change on the page: followers, likes, a price that switches between monthly and yearly, a basket total.
 - [Spacing](features/spacing.md): Every screen: forms, cards, lists, settings. Anything where things sit next to each other.

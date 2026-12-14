@@ -1,0 +1,29 @@
+/* Syntax colours with no <span> around each word: the code stays one text node, so copying it is plain text */
+::highlight(code-selector) {
+  color: light-dark(oklch(48% 0.17 300), oklch(78% 0.12 300));
+}
+
+::highlight(code-property) {
+  color: light-dark(oklch(48% 0.14 240), oklch(78% 0.11 240));
+}
+
+::highlight(code-value) {
+  color: light-dark(oklch(50% 0.14 150), oklch(80% 0.12 150));
+}
+
+::highlight(code-comment) {
+  color: light-dark(#6b7280, #8b93a1);
+  text-decoration: none;
+}
+
+.snippet {
+  width: min(100%, 320px);
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border: 1px solid light-dark(#e5e7eb, #2c3038);
+  border-radius: 12px;
+  background: light-dark(#f9fafb, #111318);
+  color: light-dark(#374151, #d1d5db);
+  font: 0.8125rem/1.6 ui-monospace, "SF Mono", Menlo, monospace;
+}

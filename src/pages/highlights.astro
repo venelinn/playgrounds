@@ -1,0 +1,234 @@
+---
+import Control from "../components/Control.astro";
+import ForDesigners from "../components/ForDesigners.astro";
+import ForDevelopers from "../components/ForDevelopers.astro";
+import WildExample from "../components/WildExample.astro";
+import WildSection from "../components/WildSection.astro";
+import Playground from "../layouts/Playground.astro";
+import changes from "../playgrounds/highlights/examples/changes.css?raw";
+import changesJs from "../playgrounds/highlights/examples/changes.js?raw";
+import code from "../playgrounds/highlights/examples/code.css?raw";
+import codeJs from "../playgrounds/highlights/examples/code.js?raw";
+import destinations from "../playgrounds/highlights/examples/destinations.css?raw";
+import destinationsJs from "../playgrounds/highlights/examples/destinations.js?raw";
+import "../shared/controls.css";
+import "../shared/compat.css";
+import "../shared/tour.css";
+import "../shared/info.css";
+import "../shared/groups.css";
+import "../shared/grid.css";
+import "../shared/wild.css";
+import "../playgrounds/highlights/style.css";
+
+const PLACES = [
+  ["Puerto Plata", "Dominican Republic"],
+  ["Punta Cana", "Dominican Republic"],
+  ["Cancún", "Mexico"],
+  ["Puerto Vallarta", "Mexico"],
+  ["Montego Bay", "Jamaica"],
+  ["Varadero", "Cuba"],
+];
+const SNIPPET = `/* A brand button */
+.button {
+  color: white;
+  background: var(--brand);
+  border-radius: 999px;
+}`;
+---
+
+<Playground
+  title="Highlights"
+  views
+  description="Colour any piece of text from JavaScript without wrapping it in an element: find on the page, search results, code colours, tracked changes."
+  appClass="highlights-playground"
+  tour
+  nav={[
+    { id: "settings", label: "Settings" },
+    { id: "demo", label: "Find on the page" },
+    { id: "code", label: "CSS and JS" },
+    { id: "in-the-wild", label: "In the wild" },
+    { id: "browser-support", label: "Browser support" },
+    { id: "reference", label: "Reference" },
+  ]}
+  features={[
+    {
+      feature: "highlight",
+      label: "Custom highlights",
+      test: "dom:highlight",
+      caniuse: "css highlight api",
+      note: "Without it the text shows without the colours: the search still finds and counts",
+      mdn: "https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API",
+    },
+  ]}
+  references={[
+    {
+      title: "::highlight()",
+      url: "https://css-tricks.com/almanac/pseudo-selectors/h/highlight/",
+      source: "CSS-Tricks",
+    },
+    {
+      title: "CSS Custom Highlight API",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API",
+      source: "MDN",
+    },
+    {
+      title: "How to style the new ::search-text and other highlight pseudo-elements",
+      url: "https://css-tricks.com/how-to-style-the-new-search-text-and-other-highlight-pseudo-elements/",
+      source: "CSS-Tricks",
+    },
+  ]}
+>
+  <p class="app__intro" slot="intro">
+    Colour a word, a match or a whole sentence <strong>without wrapping it</strong> in a <code>&lt;mark&gt;</code> or
+    <code>&lt;span&gt;</code>. JavaScript says which text (a <code>Range</code>), CSS says how it looks
+    (<code>::highlight()</code>). The page itself never changes, so nothing gets rebuilt, selected text stays whole,
+    and frameworks don't notice.
+  </p>
+
+  <ForDesigners slug="highlights" />
+
+  <div class="groups" id="settings">
+    <fieldset class="group group--find">
+      <legend class="group__title" id="find-title">Find</legend>
+      <label class="find-field">
+        <span class="find-field__label">Text to find</span>
+        <input class="find-field__input" type="search" id="query" value="sun" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="pieces">
+        <label class="switch">
+          <input class="switch__input" type="checkbox" id="match-case">
+          <span class="switch__label">Match case</span>
+        </label>
+        <label class="switch">
+          <input class="switch__input" type="checkbox" id="whole-word">
+          <span class="switch__label">Whole words only</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="group group--look">
+      <legend class="group__title" id="look-title">Look</legend>
+      <div class="controls">
+        <Control id="hue" label="Colour (hue)" min={0} max={360} step={5} value={85} unit="°" />
+      </div>
+      <div class="choices">
+        <label class="choice">
+          <input class="choice__input" type="radio" name="look" value="fill" checked>
+          <span class="choice__name">Fill</span>
+          <span class="choice__text">background-color</span>
+        </label>
+        <label class="choice">
+          <input class="choice__input" type="radio" name="look" value="underline">
+          <span class="choice__name">Underline</span>
+          <span class="choice__text">text-decoration</span>
+        </label>
+        <label class="choice">
+          <input class="choice__input" type="radio" name="look" value="wavy">
+          <span class="choice__name">Wavy</span>
+          <span class="choice__text">like a spelling error</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="group group--method">
+      <legend class="group__title" id="method-title">How it's done <span class="group__hint">switch one to see what it's for</span></legend>
+      <div class="pieces">
+        <label class="switch">
+          <input class="switch__input" type="checkbox" id="use-mark">
+          <span class="switch__label">Wrap each match in &lt;mark&gt; instead (the old way)</span>
+        </label>
+        <label class="switch">
+          <input class="switch__input" type="checkbox" id="priority" checked>
+          <span class="switch__label">Current match on top (<code>priority = 1</code>)</span>
+        </label>
+      </div>
+    </fieldset>
+  </div>
+
+  <section class="stage" aria-labelledby="stage-title" id="demo">
+    <div class="stage__bar">
+      <h2 class="stage__heading" id="stage-title">Find on the page</h2>
+      <div class="find-nav" role="toolbar" focusgroup="toolbar" aria-label="Matches">
+        <button class="card__button" type="button" id="prev" aria-label="Previous match">↑ Previous</button>
+        <button class="card__button" type="button" id="next" aria-label="Next match">↓ Next</button>
+      </div>
+    </div>
+    <p class="find-status" id="find-status" aria-live="polite"></p>
+    <div class="find-text" id="find-text">
+      <p>Our first morning in Puerto Plata started with the sun coming up over the bay. By eight the beach was warm, and the sunbeds by the water were already taken.</p>
+      <p>We spent the afternoon in the shade, then walked to the old town for dinner. Sunset from the fort is worth the climb: go about an hour before the sun goes down.</p>
+      <p>Pack sunscreen, a hat and water. The sun is strong at midday, even when it's cloudy, and the sea breeze makes it easy to forget.</p>
+    </div>
+    <p class="find-dom" id="find-dom"></p>
+    {/* The page's highlights run on the CSS in the CSS card (the script writes it here). */}
+    <style is:inline id="live-css"></style>
+  </section>
+
+  <ForDevelopers>
+  <div class="compare" id="code">
+    <div class="card card--css">
+      <div class="card__head">
+        <span class="card__title">CSS</span>
+        <button class="card__button card__button--icon tip" type="button" data-copy="css-code" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+      </div>
+      <pre class="card__code"><code id="css-code"></code></pre>
+    </div>
+    <div class="card card--js">
+      <div class="card__head">
+        <span class="card__title">JavaScript</span>
+        <button class="card__button card__button--icon tip" type="button" data-copy="js-code" aria-label="Copy"><span class="card__icon" aria-hidden="true"></span></button>
+      </div>
+      <pre class="card__code"><code id="js-code"></code></pre>
+    </div>
+    <div class="card">
+      <div class="card__head"><span class="card__title">Good to know</span></div>
+      <ul class="tips">
+        <li><strong>Only text styles.</strong> <code>color</code>, <code>background-color</code>, <code>text-decoration</code> (and its parts), <code>text-shadow</code>. No padding, borders or font changes: a highlight can't move anything.</li>
+        <li><strong>Overlaps:</strong> where two highlights cover the same letters, the higher <code>priority</code> is painted on top. With the same priority, the one registered last wins. Switch off <strong>Current match on top</strong> to see the current match disappear under the others.</li>
+        <li><strong>Ranges follow the page.</strong> A <code>Range</code> moves with its text when the DOM changes; use <code>StaticRange</code> for text you know won't change (cheaper).</li>
+        <li><strong>Screen readers don't hear highlights</strong>, like they don't hear colours. Say what matters in text: the match count above is a live region.</li>
+        <li><strong>Scope it like any pseudo-element:</strong> <code>.review ::highlight(cut)</code> only colours inside <code>.review</code>. The Tracked changes example uses that for a CSS-only on/off switch.</li>
+      </ul>
+    </div>
+  </div>
+  </ForDevelopers>
+
+  <WildSection>
+    <WildExample id="destinations" title="Search as you type" codeLabel="code" parts={[{ title: "The highlight and the list", css: destinations }, { title: "Filter and highlight", js: destinationsJs }]}>
+      <Fragment slot="text">Type "pu" or "an". The matching letters are coloured, but each name stays one piece of text: nothing is rebuilt as you type.</Fragment>
+      <div class="places">
+        <input class="places__input" type="search" placeholder="Where to?" aria-label="Where to?" autocomplete="off">
+        <ul class="places__list">
+          {PLACES.map(([name, country]) => (
+            <li class="places__item"><span class="places__name">{name}</span><span class="places__country">{country}</span></li>
+          ))}
+          <li class="places__empty" hidden>No destinations match</li>
+        </ul>
+      </div>
+      <script is:inline set:html={destinationsJs} />
+    </WildExample>
+
+    <WildExample id="code-colours" title="Code colours, no spans" codeLabel="code" parts={[{ title: "The colours", css: code }, { title: "Finding the tokens", js: codeJs }]}>
+      <Fragment slot="text">One highlight per kind of token. Select and copy the code: you get plain text, because there's nothing in it but text.</Fragment>
+      <pre class="snippet"><code>{SNIPPET}</code></pre>
+      <script is:inline set:html={codeJs} />
+    </WildExample>
+
+    <WildExample id="changes" title="Tracked changes" codeLabel="code" parts={[{ title: "The look, and a CSS-only switch", css: changes }, { title: "Marking the changes", js: changesJs }]}>
+      <Fragment slot="text">Cut words struck through, new ones underlined, from the CSS-Tricks example. "Show changes" turns the colours off with CSS alone.</Fragment>
+      <div class="review">
+        <p class="review__text">Your stay is three nights four nights at the beach resort, room and breakfast all-inclusive, with an airport transfer.</p>
+        <label class="review__switch"><input class="review__toggle" type="checkbox" checked> Show changes</label>
+      </div>
+      <script is:inline set:html={changesJs} />
+    </WildExample>
+  </WildSection>
+
+  <script>
+    import "../shared/compat.js";
+    import "../shared/tour.js";
+    import "../shared/info.js";
+    import "../shared/wild.js";
+    import "../playgrounds/highlights/script.js";
+  </script>
+</Playground>

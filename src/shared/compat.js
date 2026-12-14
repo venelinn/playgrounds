@@ -409,6 +409,19 @@
         safari_ios: { version: "18.2" },
       },
     },
+    highlight: {
+      name: "Custom highlights",
+      baseline: { status: "newly", low_date: "2026-03-24" },
+      browser_implementations: {
+        chrome: { version: "105" },
+        edge: { version: "105" },
+        firefox: { version: "149" },
+        safari: { version: "17.2" },
+        chrome_android: { version: "105" },
+        firefox_android: { version: "149" },
+        safari_ios: { version: "17.2" },
+      },
+    },
     "round-mod-rem": {
       name: "round(), mod(), and rem()",
       baseline: { status: "widely", low_date: "2024-05-17", high_date: "2026-11-17" },
@@ -519,6 +532,7 @@
     "details-name": () => "name" in HTMLDetailsElement.prototype,
     "details-content": () => CSS.supports("selector(::details-content)"),
     has: () => CSS.supports("selector(:has(a))"),
+    highlight: () => "highlights" in CSS,
     scrollend: () => "onscrollend" in window,
     // CSS.supports can't test an @container condition: set a property on a parent and see if a child's query matches.
     "style-queries": () => {

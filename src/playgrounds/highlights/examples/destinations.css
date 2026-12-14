@@ -1,0 +1,54 @@
+/* The matched letters in each name: no <mark>, the names stay one text node */
+::highlight(destination-match) {
+  background-color: light-dark(oklch(92% 0.1 85), oklch(45% 0.1 85));
+  color: light-dark(oklch(25% 0.05 85), oklch(97% 0.02 85));
+}
+
+.places {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 300px);
+}
+
+.places__input {
+  padding: 8px 12px;
+  border: 1px solid light-dark(#d1d5db, #3a3f48);
+  border-radius: 10px;
+  background: light-dark(#fff, #16181d);
+  color: inherit;
+  font: inherit;
+}
+
+.places__list {
+  display: grid;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid light-dark(#e5e7eb, #2c3038);
+  border-radius: 12px;
+  background: light-dark(#fff, #16181d);
+  list-style: none;
+}
+
+.places__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 8px;
+  border-radius: 8px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.places__country {
+  color: light-dark(#6b7280, #9ca3af);
+  font-size: 0.8125rem;
+}
+
+.places__empty {
+  margin: 0;
+  padding: 6px 8px;
+  color: light-dark(#6b7280, #9ca3af);
+  font-size: 0.875rem;
+}
